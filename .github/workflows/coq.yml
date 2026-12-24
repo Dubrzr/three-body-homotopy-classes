@@ -1,0 +1,28 @@
+# Compiles the whole Coq proof on a GitHub machine and prints the axioms. About 4.5 hours of computation, spread over 4 cores.
+name: Coq
+on:
+  push:
+    paths: ['coq/**', 'numerics/**', '.github/workflows/coq.yml']
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
+      - name: Versions
+        run: coqc --version; dpkg -l | grep -i "coquelicot\|bignums"
+      - name: Compile the proof
+        shell: bash
+        run: bash coq/verify.sh -j 4 2>&1 | grep -v "^Warning\|^New coercion\|ambiguous-paths"
+  numerics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y python3-numpy python3-scipy
+      - run: python3 numerics/check.py 12 --save orbit.csv
+      - run: python3 numerics/replay.py orbit.csv
+      - run: python3 numerics/check.py 2323

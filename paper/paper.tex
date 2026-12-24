@@ -1,0 +1,186 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,graphicx,booktabs,microtype,xcolor}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum},pdfauthor={Julien Dubiel},pdfkeywords={three-body problem, zero angular momentum, free homotopy classes, syzygy sequences, brake orbits, symbolic dynamics, computer-assisted proof, Coq}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\code}[1]{\texttt{#1}}
+\title[Free homotopy classes at zero angular momentum]{Every free homotopy class\\ of the planar three-body problem with equal masses\\ is realized at zero angular momentum}
+\author{Julien Dubiel}
+\date{24 December 2026. Preliminary version, not peer reviewed.}
+\subjclass[2020]{70F07, 37B10, 37C27, 65G20, 68V15}
+\keywords{three-body problem, syzygy sequence, free homotopy class, brake orbit, symbolic dynamics, computer-assisted proof, Coq}
+\begin{document}
+\begin{abstract}
+Consider three equal masses in the plane, attracted by Newton's law, with zero angular momentum. We show that every free homotopy class of loops in the shape sphere minus the three binary collisions is realized by a collision-free solution that is periodic up to a rotation. For equal masses, this answers the case left open by Moeckel and Montgomery in 2015, stated as Open Question~3.2 in the public draft of Montgomery's book. We also show that every bi-infinite syzygy sequence is followed, up to a fixed detour. The proof is computer assisted. Four pieces of orbit attached to one hyperbolic periodic orbit generate all the classes; one of them passes through a state of rest and provides the inverses. The proof of both theorems, including the rigorous integration of the differential equations, is checked by the Coq proof assistant.
+\end{abstract}
+\maketitle
+\vspace{-1.2em}
+\begin{center}\fbox{\begin{minipage}{.93\textwidth}\small\smallskip
+\textbf{Who did what.} The mathematics, the programs, the Coq development and this text were produced by Claude, an artificial intelligence (Claude Opus~5.6, Anthropic), at the request and under the direction of Julien Dubiel, who publishes this work and answers for it. No specialist of celestial mechanics has reviewed it yet. Coq guarantees that the theorems follow from the definitions written in one short file; whether these definitions say what is meant, and whether the result is new, is for readers to judge. Corrections are welcome.\smallskip
+\end{minipage}}\end{center}
+
+\section{Statements}
+
+Let $q_1,q_2,q_3\in\R^2$ be three bodies of mass $1$ with $\ddot q_i=\sum_{j\neq i}(q_j-q_i)/|q_j-q_i|^3$, centre of mass at rest, zero angular momentum and negative energy. A \emph{syzygy} of type $k$ is an instant at which the bodies lie on a line, with body $k$ strictly between the two others.
+
+Triangles up to translation, rotation and scaling form the \emph{shape sphere}. Collinear triangles form its equator, on which the three binary collisions cut out three arcs, one for each middle body. Let $S^*$ be the sphere minus these three points. A loop in $S^*$ that crosses the equator transversally writes a cyclic word of even length in the letters $1,2,3$. Both hemispheres are discs, so erasing two equal neighbours does not change the free homotopy class, and a class is given by a cyclically reduced word together with the hemisphere in which the reading starts. A reflection of the plane exchanges the two hemispheres. This dictionary is due to Montgomery \cite{Mo98,MoBook}.
+
+\begin{theorem}\label{main}
+Let $u$ be a non-empty word of even length in the letters $1,2,3$, and let $N\geq0$. There are a solution $q$ with equal masses, zero angular momentum and negative energy, defined for all times and without collision, a period $P>0$ and an angle $a$ such that:
+\begin{itemize}
+\item[(i)] $q(t+P)$ is $q(t)$ rotated by the angle $a$, for all $t$;
+\item[(ii)] the syzygies of $q$ occur at the times of an increasing sequence $(\tau_l)_{l\in\Z}$, and the signed area of the triangle changes sign at each of them;
+\item[(iii)] the word $v$ of the syzygies over one period has at least $N$ letters, and it becomes $u$ by erasing pairs of equal neighbours, $v$ being read cyclically.
+\end{itemize}
+\end{theorem}
+
+\begin{corollary}\label{classes}
+Every free homotopy class of loops in $S^*$ is realized by a collision-free solution of the planar three-body problem with equal masses, zero angular momentum and negative energy, periodic up to a rotation.
+\end{corollary}
+\begin{proof}
+Let $u$ be a cyclically reduced word of the class, or $u=11$ for the trivial class. The solution $q$ of Theorem~\ref{main} realizes the class or its mirror image. In the second case, reflect $q$.
+\end{proof}
+
+The second theorem concerns infinite words. Let $w=1231321321323123$ and let $g=w^8\,1231321$, a word of $135$ letters. We write $g^{-1}$ for $g$ read backwards.
+
+\begin{theorem}\label{infinite}
+For every sequence $(u_i)_{i\in\Z}$ of letters $1,2,3$ there are a solution $q$ with equal masses, zero angular momentum and negative energy, defined for all times and without collision, which satisfies \textup{(ii)}, and increasing integers $(k_i)_{i\in\Z}$, such that for all $i\in\Z$ and $n\geq1$ the syzygies numbered $k_i,\dots,k_{i+n}-1$ write a word that becomes $g\,u_iu_{i+1}\cdots u_{i+n-1}\,g^{-1}$ by erasing pairs of equal neighbours.
+\end{theorem}
+
+\subsection*{Context} Wu-Yi Hsiang asked in the 1990s whether every class is realized \cite{MoA}. Montgomery proved it for almost all classes when the attraction is stronger than Newton's at short distance \cite{Mo98}. For Newton's law, Moeckel and Montgomery \cite{MM} realized all classes, with masses equal or nearly equal and angular momentum small but \emph{not} zero. Their solutions pass close to triple collision and are lost in the limit; the case of zero angular momentum is Open Problem~1 of their paper. Some classes were known to be realized in this case, such as $123123$ by the figure eight \cite{CM}. In an expository note \cite{MoB}, Montgomery conjectured that the answer would be negative, the expected obstruction being the tight binary classes, such as $u=12$. Theorem~\ref{main} realizes them as well. We found no published answer to the question (arXiv, the web, and OpenAI's public \href{https://github.com/openai/math}{catalogue} of mathematical manuscripts, searched on 24 December 2026). Symbolic dynamics obtained from covering relations certified by computer is a well established method, see \cite{WZ,ZG} for a restricted three-body problem and for the general theory.
+
+\section{Four loops that generate all the words}
+
+\subsection{Flights between syzygies} By scaling we fix the energy to $-1$. Let $\Sigma$ be the set of states, up to rotation, in which body $3$ is strictly between bodies $1$ and $2$ and the signed area is decreasing. Such a state is determined by the four numbers
+\[ \Bigl(\,|q_1-q_3|^{-1},\ |q_2-q_3|^{-1},\ (q_1-q_3)\cdot(\dot q_1-\dot q_3),\ (q_2-q_3)\cdot(\dot q_2-\dot q_3)\Bigr), \]
+since the velocities across the line follow from the energy and the angular momentum. Follow the solution up to the next syzygy, of type $k$. The area is now increasing. Exchanging the names $k$ and $3$ if $k\neq3$, or $1$ and $2$ if $k=3$, brings the state back to $\Sigma$. We call this a \emph{flight of type $k$} from one point of $\Sigma$ to another.
+
+Two symmetries reverse time: $\rho(w_1,w_2,w_3,w_4)=(w_2,w_1,-w_4,-w_3)$, which also exchanges the names $1$ and $2$, and $\mu(w_1,w_2,w_3,w_4)=(w_1,w_2,-w_3,-w_4)$, which also reflects the plane in the line of the bodies. If there is a flight of type $k$ from $z$ to $z'$, there is one of type $r(k)$ from $\rho(z')$ to $\rho(z)$, where $r$ exchanges $1$ and $2$, and one of type $k$ from $\mu(z')$ to $\mu(z)$. Hence $\delta=\rho\mu$ maps flights of type $k$ to flights of type $r(k)$, forward in time.
+
+\subsection{Words with names} Let $\Gamma=(\Z/2*\Z/2*\Z/2)\rtimes S_3$: its elements are pairs $(m,\sigma)$, where $m$ is a word in $1,2,3$ up to erasing equal neighbours and $\sigma$ a permutation of the names, with $(m,\sigma)(m',\sigma')=(m\,\sigma(m'),\sigma\sigma')$. A chain of flights defines an element of $\Gamma$: $m$ is the word of its syzygies, the first state excluded, in the true names of the bodies, and $\sigma(i)$ is the true name of the body called $i$ at the end. A flight of type $k$ gives $e_k=(k,\tau_k)$, with $\tau_1=(1\,3)$, $\tau_2=(2\,3)$, $\tau_3=(1\,2)$, and putting chains end to end multiplies their elements.
+
+Fix a point $p\in\Sigma$ with $\rho(p)=p$. A \emph{loop} is a chain of flights from $p$ either to $p$ or to its mirror image $\delta(p)=\mu(p)$. After a loop of the second kind, we continue with the image under $\delta$ of what follows, and we multiply its element on the right by $(\varnothing,(1\,2))$. Since $\delta$ acts on elements as the conjugation by $(\varnothing,(1\,2))$, loops can be composed, and their elements multiply. Put $s=(3,\id)$ and $\iota=(3,(1\,2))$; both are involutions.
+
+\begin{lemma}\label{turn}
+Let $c\in\Gamma$ be the element of a chain of flights from $p$ to a point $z$.
+\begin{itemize}
+\item[(a)] If there is a flight of type $3$ from $z$ to $\rho(z)$, continue with it and with the image of the chain under $\rho$. This is a loop, and its element is $\iota$, whatever $c$.
+\item[(b)] If $\mu(z)=z$, continue with the image of the chain under $\mu$. This is a loop from $p$ to $\mu(p)$, and its element is $c\,s\,c^{-1}\,\iota$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+One checks that $\iota e_k^{-1}\iota=e_{r(k)}$ and $s\,e_k^{-1}s=e_k$. So the image of the chain has the element $\iota c^{-1}\iota$ in case (a) and $s\,c^{-1}s$ in case (b). The loop has the element $c\cdot\iota\cdot\iota c^{-1}\iota=\iota$ in case (a). In case (b) it has the element $c\cdot s\,c^{-1}s\cdot(\varnothing,(1\,2))=c\,s\,c^{-1}\iota$.
+\end{proof}
+
+Case (a) occurs when the motion comes to rest between two syzygies: it then goes back along its own path. Case (b) occurs when the three velocities are perpendicular to the line of the bodies.
+
+\subsection{The four loops}\label{loops} They were found numerically. The accuracy with which they start from the same point $p$ is dealt with in Section~\ref{true}.
+
+\begin{itemize}
+\item[$T$,] a \emph{lap}: one turn of a hyperbolic periodic orbit, with word $w$ and no exchange of names. In the scale where $q_1=(-1,0)$, $q_2=(1,0)$, $q_3=0$ it starts with $\dot q_1=\dot q_2=(0.617818158662,\ 0.331482079288)$ and $\dot q_3=-2\dot q_1$, and lasts $23.4406$. Its multipliers are about $15.2$ and $-680$.
+\item[$F$,] a passage through rest: after $132$ syzygies, which write $w^7\,12312312132131321321$, the three bodies stop, at energy $-1$, on a triangle with sides $r_{12}=2.047048$, $r_{23}=4.531440$, $r_{13}=3.438655$ (true names). By Lemma~\ref{turn}(a) its element is $\iota$. It has $2\cdot132+1=265$ syzygies.
+\item[$A$,] a turn of kind (b) at the state $(0.543477,\,0.452800,\,0,\,0)$ of $\Sigma$, after $136$ syzygies that write $g\,3$ and leave the names unchanged. Its element is $g\,3\,g^{-1}\,\iota$, and it has $272$ syzygies.
+\item[$B$,] a turn of kind (b) at the state $(1.402339,\,0.296401,\,0,\,0)$, after $137$ syzygies that write $g\,31$ and exchange the names $1$ and $3$. Its element is $(g31)\,1\,(g31)^{-1}\iota=g\,313\,g^{-1}\,\iota$, and it has $274$ syzygies.
+\end{itemize}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{pieces.pdf}
+\caption{Bodies $1$, $2$, $3$ in blue, orange and green. From left to right: one lap from the point $p$; the last $14$ syzygies before rest; the last $8$ before the turning point of $A$; the last $9$ before that of $B$. Dots mark the bodies at $p$, at rest and at the turning points, where the velocities (arrows) are perpendicular to the line.}\label{fig}
+\end{figure}
+
+\begin{proposition}\label{letters}
+For each letter $a$ there is a composition $X_a$ of these loops with element $g\,a\,g^{-1}$, namely
+\[ X_3=A\,F,\qquad X_1=X_3\,(B\,F)\,X_3,\qquad X_2=S\,X_1\,S^{-1}\ \text{ with }\ S=X_3\,T^{17}F,\quad S^{-1}=T^{17}F\,X_3. \]
+\end{proposition}
+\begin{proof}
+Since $\iota^2=1$, the elements of $X_3$ and $BF$ are $g\,3\,g^{-1}$ and $g\,313\,g^{-1}$, so that of $X_1$ is $g\,3\,313\,3\,g^{-1}=g\,1\,g^{-1}$. Let $h=1231321$, a palindrome. As $w=h\,3\,r(h)\,3$, we get $w\iota=(h\,3\,r(h),(1\,2))=h\,\iota\,h^{-1}$. This is an involution, so $\iota w^{-1}=w\iota$ and $w^{17}\iota=w^8(w\iota)w^{-8}=g\,\iota\,g^{-1}$. Hence $S$ gives $g\,3\,\iota\,g^{-1}=g\,(1\,2)\,g^{-1}$, an involution that conjugates $g\,1\,g^{-1}$ into $g\,2\,g^{-1}$. Finally $S^{-1}$ is the composition given, because $X_3$ and $T^{17}F$ give involutions.
+\end{proof}
+
+In $\Gamma$ one may insert pairs of equal letters as well as erase them. Here erasing is enough: the word written by $X_a$ becomes $g\,a\,g^{-1}$ by erasing alone. For $a=2$ and $a=3$ this word is reduced, hence it is what remains when everything possible is erased. For $a=1$ the three factors of $X_1$ become $g\,3\,g^{-1}$, $g\,313\,g^{-1}$ and $g\,3\,g^{-1}$, whose product becomes $g\,3\,313\,3\,g^{-1}$ and then $g\,1\,g^{-1}$. In the same way, the words of $X_{u_1},\dots,X_{u_n}$ put end to end become $g\,u_1\cdots u_n\,g^{-1}$ by erasing alone, and then $u$ when they are read cyclically.
+
+For a word $u=u_1\cdots u_n$, the loop $X_u=X_{u_1}\cdots X_{u_n}$ has the element $g\,u\,g^{-1}$. The loops $X_3$, $X_1$, $X_2$ contain $1$, $3$ and $5$ turns of kind (b), so $X_u$ comes back to $p$, and not to its mirror image, when $n$ is even. Then the names are restored as well, and the syzygies of $X_u$ write a cyclic word that reduces to $u$. The loops $X_3$, $X_1$, $X_2$ have $537$, $1\,613$ and $3\,761$ syzygies.
+
+\section{From loops to true solutions}\label{true}
+
+The chains leading to rest and to the turning points only start \emph{near} $p$: they are parts of orbits homoclinic to the periodic orbit, cut after a finite number of laps. They are replaced by true solutions as follows.
+
+A \emph{box} is an affine map $b$ from $[-1,1]^2\times[-1,1]^2$ to $\R^4\supset\Sigma$, written $b(x,y)$; the flow expands the directions $x$ and contracts the directions $y$. A \emph{link} of type $k$ from a box $b$ to a box $b'$ is a map
+\[ N:\ [-1,1]^4\times[-1,1]^4\times[-1,1]\ \longrightarrow\ [-1,1]^2\times[-1,1]^2\times[-1,1] \]
+which multiplies distances, in the maximum norm, by at most $63/64$, and such that whenever $N\bigl((x,y),(x',y'),t\bigr)=(x,y',t)$ there is a flight of type $k$ from $b(x,y)$ to $b'(x',y')$, whose duration depends on $t$ only and is at least $2^{-18}$. In other words, the expanded coordinates are determined by the future and the contracted ones by the past.
+
+\begin{lemma}\label{chain}
+Let $(b_l)_{l\in\Z}$ be boxes, with a link from $b_l$ to $b_{l+1}$ for every $l$. There is one and only one sequence of points $z_l\in[-1,1]^4$ and parameters $t_l$ solving the equations of all the links. It gives a solution of the three-body problem, defined for all times, whose successive syzygies are the states $b_l(z_l)$. If the boxes and links repeat with period $n$, so does the sequence $(z_l)$.
+\end{lemma}
+\begin{proof}
+The links define a map of the complete space of bounded sequences $(z_l,t_l)$ into itself that contracts by $63/64$. Its fixed point is the sequence wanted, and uniqueness gives the periodicity.
+\end{proof}
+
+A link from $b$ to $b'$ has images under the symmetries: since $\rho$ and $\mu$ reverse time, they exchange the roles of $x$ and $y$.
+
+\begin{proposition}[checked by computer]\label{links}
+There is a box $b_0$, invariant under $\rho$ up to the exchange of $x$ and $y$, and there are chains of boxes starting at $b_0$, joined by links, that follow the first half of $T$ ($8$ links, ending at a box invariant under $\rho$), the first halves of $A$ ($136$ links) and $B$ ($137$ links), each ending at a box invariant under $\mu$, and the first half of $F$ ($132$ links), whose last box is linked to its image under $\rho$ by a link of type $3$. This makes $414$ links in all.
+\end{proposition}
+
+The half-widths of $b_0$ are at most $7.3\cdot10^{-10}$: all the solutions constructed here pass again and again through the same tiny region of phase space.
+
+\begin{proof}[Proof of Theorems~\ref{main} and~\ref{infinite}]
+Replace the loops $T$, $F$, $A$, $B$ by the corresponding chains of boxes, their images under $\rho$, $\mu$ and $\delta$ included. For Theorem~\ref{main}, the chain of $X_u$ closes up, and Lemma~\ref{chain} gives a solution whose state comes back up to a rotation after one turn. The area does not vanish inside a flight and vanishes with a non-zero derivative at its ends, which gives (ii). The word depends only on the types of the links, so it becomes $u$ by erasing alone, as explained at the end of Section~\ref{loops}. To get at least $N$ letters, apply this to $u\,(11)^N$: this word becomes $u$ by erasing, and erasing never adds letters. For Theorem~\ref{infinite}, use the infinite chain $\cdots X_{u_{-1}}X_{u_0}X_{u_1}\cdots$.
+\end{proof}
+
+\section{What the computer checks}
+
+\subsection*{Coq} The whole argument, from Newton's equations to Theorems~\ref{main} and~\ref{infinite}, is formalized in the proof assistant Coq (now called Rocq), version 8.18, with the libraries Coquelicot \cite{Coq,BLM} and Bignums. For each link, the solution through the centre of the box and its variations in the four directions are enclosed by Taylor expansions with rigorous bounds on the remainders, in $114\,178$ steps for the $414$ links. The orders are $34$ for the centre and $10$ for the variations, except in $18$ links (orders $24$ and $10$ in eleven of them, $34$ and $16$ in six, $42$ and $16$ in the link through rest). The arithmetic is done on balls with integer centres and radii, at $124$ binary digits ($148$ for the link through rest), inside the kernel of Coq. External programs only propose the boxes, the step sizes and the matrices used in the contraction test; they are not trusted. The reductions of words in Proposition~\ref{letters} are also computed by the kernel. The only axioms are those of Coq's classical real numbers, functional extensionality, the excluded middle, and the arithmetic of 63-bit machine integers.
+
+A reader who trusts Coq has one file to check, \code{AllFamilies.v}: it states the two theorems with every notion defined from the real numbers and the derivative, in about eighty lines. The corollary is deduced from it by hand, as above. As a test of the test, sixteen altered versions of the proof were submitted to Coq (a box moved by $2^{-30}$, a wrong letter, one lap missing, a final velocity not perpendicular, and so on). All were rejected.
+
+\subsection*{A check without Coq} The program \code{check.py}, in plain floating point, chains the pieces for a given word $u$, finds by Newton's method a periodic orbit near the chain, and reads its syzygies. For $u=12$ it gives a solution of period $8\,159.844$ with $5\,374$ syzygies, and closest approach $0.0054$, whose word reduces to $12$. A second program, \code{replay.py}, integrates such an orbit again with a standard integrator.
+
+\section{Two complements proved by hand}
+
+These two statements are not covered by the Coq proof.
+
+\begin{proposition}\label{near}
+There is $\varepsilon>0$ such that every free homotopy class is still realized, by a collision-free solution of energy $-1$ periodic up to a rotation, as soon as each mass is within $\varepsilon$ of $1$ and the angular momentum is smaller than $\varepsilon$ in absolute value.
+\end{proposition}
+\begin{proof}
+The six ways to name the bodies, the reflection and the reversal of time turn the $414$ links into a finite list of links between boxes, which contains all those used above. For other masses and another angular momentum these symmetries are lost, but each link of the list can be followed separately. Its map $N$ is built from the flow along a flight that stays away from collisions and arrives transversally, so $N$ is defined on a neighbourhood of the unit box, where it contracts by some $\kappa<1$, and it depends continuously, together with its first derivatives, on the masses and on the angular momentum. Consider the box of radius $1+\eta$, with $\eta$ small. After a small change of the parameters, $N$ still contracts by some $\kappa<1$ and has moved by at most $(1-\kappa)\eta$, so it maps this larger box into itself. One $\varepsilon$ is enough for the finite list. Lemma~\ref{chain} then applies to all chains, whatever their length, and the syzygies are the same. For the mirror class, follow the mirror chain, whose links are also in the list.
+\end{proof}
+
+For non-zero angular momentum this is the theorem of \cite{MM}, with other solutions.
+
+\begin{proposition}
+If $u$ does not reduce cyclically to the empty word, Theorem~\ref{main} gives infinitely many solutions, no two of which are the same motion.
+\end{proposition}
+\begin{proof}
+Suppose that one motion is obtained twice, with words $v$ and $v'$ of different lengths. The times $P$ for which it repeats up to a rotation are the multiples of a smallest one, so $v$ and $v'$ are, up to a change of starting point, powers $v_0^{\,\alpha}$ and $v_0^{\,\beta}$ of one word $v_0$, of even length because a rotation preserves the sign of the area. The cyclically reduced length of $v_0^{\,\alpha}$ is $\alpha$ times that of $v_0$. As $v$ and $v'$ both reduce to $u$, which is not trivial, $\alpha=\beta$, a contradiction. Taking $N$ larger and larger gives the result.
+\end{proof}
+
+\section{Limits, and how to verify}
+
+These solutions are very long and very unstable. The theorem says nothing about the shortest solution in a class, nor about the words that can be realized exactly, without erasing anything. It does not cover masses that are far from equal, and Proposition~\ref{near} gives no value of $\varepsilon$. It is an existence theorem and gives no formula for the motion: in the usual sense of the words, the three-body problem is not solved.
+
+The files are distributed with this note. In the directory \code{coq}, \code{sh verify.sh} compiles the $488$ files of the proof and prints the axioms; this takes about four and a half hours of computation, less with several cores. In the directory \code{numerics}, \code{python3 check.py 12} takes about a minute; any other word of even length can be given.
+
+\begin{thebibliography}{99}\small
+\bibitem{BLM} S.~Boldo, C.~Lelay, G.~Melquiond, \emph{Coquelicot: a user-friendly library of real analysis for Coq}, Math. Comput. Sci. \textbf{9} (2015), 41--62.
+\bibitem{CM} A.~Chenciner, R.~Montgomery, \emph{A remarkable periodic solution of the three-body problem in the case of equal masses}, Ann. of Math. \textbf{152} (2000), 881--901.
+\bibitem{Coq} The Coq Development Team, \emph{The Coq proof assistant}, version 8.18, 2023.
+\bibitem{MM} R.~Moeckel, R.~Montgomery, \emph{Realizing all reduced syzygy sequences in the planar three-body problem}, Nonlinearity \textbf{28} (2015), 1919--1935. \href{https://arxiv.org/abs/1412.2263}{arXiv:1412.2263}.
+\bibitem{Mo98} R.~Montgomery, \emph{The $N$-body problem, the braid group, and action-minimizing periodic solutions}, Nonlinearity \textbf{11} (1998), 363--376.
+\bibitem{MoA} R.~Montgomery, \emph{Blow-up for realizing homotopy classes in the three-body problem}, 2015. \href{https://arxiv.org/abs/1507.07982}{arXiv:1507.07982}.
+\bibitem{MoB} R.~Montgomery, \emph{Blow-up, homotopy and existence for periodic solutions of the planar three-body problem}, expository note, \href{https://peopleweb.prd.web.aws.ucsc.edu/~rmont/papers/Blowup13.pdf}{author's web page}.
+\bibitem{MoBook} R.~Montgomery, \emph{Four open questions for the $N$-body problem}, Cambridge University Press, 2024. Public draft: \href{https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf}{CRM Barcelona}, chapter~3.
+\bibitem{WZ} D.~Wilczak, P.~Zgliczy\'nski, \emph{Heteroclinic connections between periodic orbits in planar restricted circular three-body problem: a computer assisted proof}, Comm. Math. Phys. \textbf{234} (2003), 37--75.
+\bibitem{ZG} P.~Zgliczy\'nski, M.~Gidea, \emph{Covering relations for multidimensional dynamical systems}, J. Differential Equations \textbf{202} (2004), 32--58.
+\end{thebibliography}
+\end{document}
