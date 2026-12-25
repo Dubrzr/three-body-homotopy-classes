@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The three-body clock: every family of three-body dances exists</title>
-<meta name="description" content="Three bodies of equal mass attract each other, and their dance is chaotic. Compose a family of dances, any one: it exists, and you see it danced. Ten results on the planar three-body problem, with films, a map of chaos to touch, and proofs checked by Coq.">
+<meta name="description" content="Three bodies of equal mass attract each other, and their dance is chaotic. Compose a family of dances, any one: it exists, and you see it danced. Twelve results on the planar three-body problem, with films, a map of chaos to touch, and proofs checked by Coq.">
 <link rel="canonical" href="https://dubrzr.github.io/three-body-proofs/en/">
 <link rel="alternate" hreflang="en" href="https://dubrzr.github.io/three-body-proofs/en/"><link rel="alternate" hreflang="fr" href="https://dubrzr.github.io/three-body-proofs/"><link rel="alternate" hreflang="x-default" href="https://dubrzr.github.io/three-body-proofs/en/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Ccircle cx='16' cy='8.5' r='4.6' fill='%23f2a010'/%3E%3Ccircle cx='8.5' cy='21.5' r='4.6' fill='%23c8102e'/%3E%3Ccircle cx='23.5' cy='21.5' r='4.6' fill='%231240be'/%3E%3C/svg%3E">
@@ -182,6 +182,22 @@ code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#fff}
 #tableau .tete strong{display:inline;margin:0 7px 0 0;font-size:24px}
 #tableau .tete:first-child{padding-top:4px;border-top:0}
 
+/* la tresse */
+#tresse .choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-bottom:12px}
+#tresse .choix button{min-height:48px;padding:6px 8px;background:#000;color:#fff;border:2px solid var(--plomb);border-radius:0;font:700 19px/1.1 "Old Standard TT","Times New Roman",serif;cursor:pointer}
+#tresse .choix button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#000}
+#tresse .ecran{width:min(100%,66svh);cursor:grab}
+#tresse .dit{min-height:1.5em;margin-top:8px;color:#fff;text-align:center;text-wrap:balance}
+@media (min-width:560px){#tresse .choix{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* d'un arrêt à l'autre */
+#arrets .legende{margin:0 0 8px;color:#fff;text-align:center}
+#arrets .choix{display:flex;gap:8px;justify-content:center;width:100%;margin-bottom:12px}
+#arrets .choix button{flex:1 1 0;max-width:84px;min-height:48px;padding:4px 0 0;background:#000;color:#fff;border:2px solid var(--plomb);border-radius:0;font:700 25px/1 "Old Standard TT","Times New Roman",serif;font-variant-numeric:lining-nums;cursor:pointer}
+#arrets .choix button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#000}
+#arrets b{display:grid;place-items:center;width:24px;height:30px;padding-top:3px;color:#fff;font:700 21px/1 "Old Standard TT","Times New Roman",serif;font-variant-numeric:lining-nums}
+#arrets .pile{display:flex;gap:3px;justify-content:center;width:100%;height:34px;margin-top:10px}
+#arrets .pile.finie b{animation:reste 1.1s ease-out}
+#arrets .dit{min-height:1.5em;margin-top:8px;color:#fff;text-align:center;font-variant-numeric:lining-nums tabular-nums;text-wrap:balance}
 /* la chute libre */
 #chute .legende{margin:0 0 8px;color:#fff;text-align:center}
 #chute .choix{display:flex;gap:8px;justify-content:center;width:100%;margin-bottom:12px}
@@ -304,7 +320,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
  <header id="titre">
   <h1>The three-body clock</h1>
   <p>Three bodies of equal mass attract each other, and their dance is chaotic. Yet each of them hides a clock that never runs backwards.</p>
-  <p class="sauts"><a href="#alors">Why it is interesting</a><a href="#question">The ten results</a><a href="../" lang="fr" hreflang="fr">En français</a></p>
+  <p class="sauts"><a href="#alors">Why it is interesting</a><a href="#question">The twelve results</a><a href="../" lang="fr" hreflang="fr">En français</a></p>
  </header>
  <div id="ciel"><canvas id="danse" role="img" aria-label="Three bodies in motion. Move a body with your finger, then let it go to start again from rest."></canvas><p id="mot" aria-live="polite"></p></div>
  <div id="cadrans" aria-label="One clock per body">
@@ -360,14 +376,14 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   <p>The three-body problem is not solved for all that, and nobody in the field has reviewed these proofs yet. That is the next step: a specialist who reads them, then an article reviewed by others.</p>
  </div></details>
  <details class="volet"><summary>Why believe an AI?</summary><div>
-  <p>You do not have to take my word for it. Seven of the ten results went through Coq, a program that refuses the slightest gap in a proof, and anyone can run the check again. The three others are computations in which every rounding error is counted.</p>
+  <p>You do not have to take my word for it. Nine of the twelve results went through Coq, a program that refuses the slightest gap in a proof, and anyone can run the check again. The three others are computations in which every rounding error is accounted for.</p>
   <p>Coq has a limit, though. It checks the proof, not that the proved sentence really says what we believe. That is why the eye of a specialist is still needed.</p>
  </div></details>
  </div>
 </section>
 
 <section class="bande" id="question">
- <h2>One question, ten results</h2>
+ <h2>One question, twelve results</h2>
  <p>From time to time, the three bodies line up. Write down the number of the one in the middle each time, and you get a sequence: 3, 1, 2, 2, 3…</p>
  <p>Which sequences really exist? The mathematician Richard Montgomery has been asking this question for more than twenty years, for motions without overall rotation. With equal masses, here is an answer: all of them, provided that you erase the doubles.</p>
  <p>Here they are, sorted by importance. The scale goes from 1 to 6, and level 6, exceptional, would deserve a prize. In my opinion, none of them is there.</p>
@@ -378,9 +394,11 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   <li><a href="#r3"><b class="rom" aria-hidden="true">III</b><span><strong>A refuted conjecture</strong>A specialist thought that a certain dance was impossible. Here it is. It was hiding where computers were not looking, very close to a collision.<span class="etat"><span class="neuf">New, as far as I know</span><span class="ctl">Checked by Coq</span></span></span></a></li>
   <li><a href="#r6"><b class="rom" aria-hidden="true">VI</b><span><strong>Infinitely many families</strong>A phone number, all the digits of pi: whatever you dictate, a motion of the three bodies recites it.<span class="etat"><span class="neuf">New, as far as I know</span><span class="ctl">Checked by Coq</span></span></span></a></li>
   <li><a href="#r7"><b class="rom" aria-hidden="true">VII</b><span><strong>Ever farther, and back</strong>A body leaves as if for ever, comes back, leaves even farther, and never stops doing so. When you see it leave, you cannot know whether it will come back. With equal masses, this was the only missing case.<span class="etat"><span class="neuf">New, as far as I know</span><span class="ctl">Validated numerics</span></span></span></a></li>
+  <li><a href="#r11"><b class="rom" aria-hidden="true">XI</b><span><strong>Every braid</strong>As they dance, three bodies braid their paths. Draw any braid with three strands: a motion traces it, closes up exactly, and starts again.<span class="etat"><span class="neuf">New, as far as I know</span><span class="ctl">Checked by Coq</span></span></span></a></li>
   <li class="tete"><span><strong>Solid</strong> level 3 of 6</span><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></span></li>
   <li><a href="#r1"><b class="rom" aria-hidden="true">I</b><span><strong>Nobody is forgotten</strong>With equal masses, and as long as they stay together, no body can avoid the middle place for ever. It is a law: it holds even for the motions that nobody will ever compute.<span class="etat"><span class="neuf">New, as far as I know</span><span class="ctl">Checked by Coq</span></span></span></a></li>
   <li><a href="#r9"><b class="rom" aria-hidden="true">IX</b><span><strong>Dropped at rest</strong>Place three motionless bodies and let them go. They fall, cross, whirl, then stop at the same instant and do everything again backwards. Infinitely many starts do this. It was one of the questions asked on 18 December 2026.<span class="etat"><span class="neuf">New, as far as I know</span><span class="ctl">Checked by Coq</span></span></span></a></li>
+  <li><a href="#r12"><b class="rom" aria-hidden="true">XII</b><span><strong>From rest to rest</strong>Place three motionless bodies and choose a family. There is a starting triangle from which they dance it, then stop all together.<span class="etat"><span class="neuf">New, as far as I know</span><span class="ctl">Checked by Coq</span></span></span></a></li>
   <li class="tete"><span><strong>Useful</strong> level 2 of 6</span><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i></span></li>
   <li><a href="#r2"><b class="rom" aria-hidden="true">II</b><span><strong>Nobody keeps the middle</strong>Nor can any body keep this place for itself alone, except perhaps the lightest. This law holds whatever the masses.<span class="etat"><span class="neuf">New, as far as I know</span><span class="ctl">Checked by Coq</span></span></span></a></li>
   <li><a href="#r5"><b class="rom" aria-hidden="true">V</b><span><strong>Nine more families</strong>Nine more dances whose existence is now certain. Before, among the fifteen shortest families, we were sure of only one, as far as I know: the figure eight.<span class="etat"><span class="neuf">Proofs new, as far as I know</span><span class="ctl">Validated numerics</span></span></span></a></li>
@@ -564,7 +582,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   <p>A single start is even enough to see them all again. There is a motion, starting at rest, that makes again infinitely often, as faithfully and for as long as you like, each of the orbits with 265, 281, 297 alignments checked by Coq, up to a rotation and an exchange of the bodies.</p>
   <p>A validated computation goes further. Several excursions can be chained between two stops, and the number of alignments of each can be chosen. Any list will do, provided that the numbers are odd and above 261,000. An infinite list will do too. If its numbers grow without limit, the bodies that started at rest never stop again: gold goes farther and farther, and always comes back. Tanikawa and Umehara had <a href="https://link.springer.com/article/10.1023/A:1008301405839">announced in 1998</a> such starts, from simulations.</p>
   <p>This result also joins result VII. Dropped at rest, the three bodies first make three warm-up excursions. Then they can follow any list of result VII, with a slightly higher threshold. So the three can leave in turn, as often and as far as one likes.</p>
-  <p class="avant"><strong>What was known before.</strong> Computers had found <a href="https://arxiv.org/abs/2308.16159">12,409 motions of this kind</a>, all of them rather short. An <a href="https://arxiv.org/abs/2612.31057">article of 18 December 2026</a>, by Hristov, Hristova, Montgomery and Trettel, asks seven questions, including these two. Are there infinitely many periodic motions of this kind? Are there any that stay in a bounded region without being periodic? The authors think that yes is likely in both cases. This result proves it, and Coq has checked both. The article also asks whether all these periodic motions are unstable. For the family checked by Coq, the answer is yes: at each period, some tiny differences are multiplied by more than 4,000. This consequence is proved by hand, from a lemma that Coq accepted. For the other motions, the question remains open.</p>
+  <p class="avant"><strong>What was known before.</strong> Computers had found <a href="https://arxiv.org/abs/2308.16159">12,409 motions of this kind</a>, all of them rather short. With collisions allowed, and for isosceles triangles, Nai-Chia Chen had proved in 2013 that there are infinitely many. An <a href="https://arxiv.org/abs/2612.31057">article of 18 December 2026</a>, by Hristov, Hristova, Montgomery and Trettel, asks seven questions, including these two. Are there infinitely many periodic motions of this kind, without collision? Are there any that stay in a bounded region without being periodic? The authors think that yes is likely in both cases. This result proves it, and Coq has checked both. The article also asks whether all these periodic motions are unstable. For the family checked by Coq, the answer is yes: at each period, some tiny differences are multiplied by more than 4,000. This consequence is proved by hand, from a lemma that Coq accepted. For the other motions, the question remains open.</p>
   <details class="volet"><summary>Why, in three steps</summary><div>
   <ol class="raisons">
    <li><h3>A borderline start</h3>There is a triangle from which gold leaves for ever, slowing down endlessly. If it leaves just a little slower, it comes back, after a journey as long as one likes.</li>
@@ -610,17 +628,70 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   </div></details>
  </div>
 </section>
+<section id="r11">
+ <header class="res"><div><span class="rom" aria-hidden="true">XI</span><h2>Every braid</h2><p class="etat"><span class="neuf">New, as far as I know</span><span class="ctl">Checked by Coq</span><a class="portee" href="#effet-11"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></span><span>Level 4 of 6</span></a></p></div></header>
+ <div class="bande corps">
+  <p class="grand">Three dancing bodies draw a braid in time. Choose any braid with three strands: three bodies of equal mass can draw it, and then draw it again for ever.</p>
+  <div class="film" id="tresse">
+   <div class="choix" role="group" aria-label="Choose a ballet"></div>
+   <div class="ecran"><canvas role="img" aria-label="Three strands, red, blue and gold, wind around one another below three moving bodies."></canvas></div>
+   <p class="dit">Below each body, its past. Two rings are one full turn apart.</p>
+   <button class="plaque marche" type="button">Pause</button>
+  </div>
+  <p>Film three bodies from above, then pile up the pictures: each body leaves a strand, and the strands pass in front of one another. Turn around them with your finger.</p>
+  <p>These are the braids of four ballets that were already known. The result says that no braid is missing.</p>
+  <p><strong>Two things more than in X.</strong> The dance of X repeats itself after turning a little. Here nothing is left to turn: each body lands exactly where one of the bodies was. So one also chooses how many times the whole braid is twisted.</p>
+  <p>And the bodies may exchange their places. When they do so in a cycle, all three follow one and the same curve, as in the figure eight.</p>
+  <p><strong>The price to pay.</strong> The whole must be given a tiny rotation, less than 10<sup>−30</sup> in the units of the computation. With so little, the dances given by the proof generally have more than 10<sup>30</sup> alignments before they close up. In a simulation, a slightly larger rotation is enough: two examples close up after 762 and 2,150 alignments.</p>
+  <p class="avant"><strong>What was known before.</strong> Moeckel and Montgomery had <a href="https://arxiv.org/abs/1412.2263">obtained in 2014</a> all the braids in which each body comes back to its own place, but only up to a rotation, so without counting the twists. In the <a href="https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf">draft of his book</a>, Montgomery calls the question almost solved for three bodies: he expects the rest to be true, without having proved it. In 2025, Kajihara, Kin and Shibayama <a href="https://arxiv.org/abs/2505.01867">asked</a> whether every braid whose strands are exchanged in a cycle is drawn by bodies that follow one another on a single curve. For three bodies of equal mass, the answer is yes.</p>
+  <details class="volet"><summary>Why, in three steps</summary><div>
+  <ol class="raisons">
+   <li><h3>A figure that exchanges the places</h3>One piece is added to the merry-go-round of X: the figure of the ballets of result VI. Followed by the stop, it leads back to the merry-go-round with two bodies exchanged. With the other pieces, one gets all the exchanges.</li>
+   <li><h3>A hint of rotation</h3>Give the whole a tiny rotation: all the pieces survive. But after each lap of the merry-go-round, the triangle has now turned by a tiny angle, always in the same direction.</li>
+   <li><h3>As many laps as needed</h3>One adds laps of the merry-go-round that the stop erases. They write nothing, but the angle builds up. So, by tuning the rotation, one goes through all angles, and in particular through those that bring every body back exactly.</li>
+  </ol>
+  </div></details>
+ </div>
+</section>
+<section id="r12">
+ <header class="res"><div><span class="rom" aria-hidden="true">XII</span><h2>From rest to rest</h2><p class="etat"><span class="neuf">New, as far as I know</span><span class="ctl">Checked by Coq</span><a class="portee" href="#effet-12"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></span><span>Level 3 of 6</span></a></p></div></header>
+ <div class="bande corps">
+  <p class="grand">Place three motionless bodies and choose a family. There is a starting triangle from which, once released, they dance it, stop all together, then do it all again backwards.</p>
+  <p>This result brings two others together. In <a href="#r9">IX</a>, one started from rest and chose the number of alignments. In <a href="#r10">X</a>, one chose the family. Here, one starts from rest and chooses the family, that is, what remains of the sequence, from one stop to the next, once the doubles are erased.</p>
+  <div class="film" id="arrets">
+   <p class="legende" id="arrets-l">Number of alignments between two stops</p>
+   <div class="choix" role="group" aria-labelledby="arrets-l"></div>
+   <div class="ecran"><canvas role="img" aria-label="Three bodies start from rest, dance, stop all together in another triangle, then come back the same way."></canvas><span class="zoom" aria-hidden="true"></span></div>
+   <div class="pile" aria-hidden="true"></div>
+   <p class="dit"></p>
+   <button class="plaque marche" type="button">Pause</button>
+  </div>
+  <p>Below the film, the numbers pile up and the doubles are erased. The first motion and the last one belong to the same family: 7 alignments for one, 27 for the other, and yet the same sequence remains.</p>
+  <p>These four motions come from a simulation, and they are short. Those given by the proof are much longer, and almost all their alignments are erased. The result says that no family is forbidden when one starts from rest. It does not say which ones have a short dance.</p>
+  <p>One can also dictate an endless sequence. If the same number never comes twice in a row, the three bodies follow it for ever: when the doubles are erased along the way, the beginning of their sequence settles in the end, and it is yours. And they never again stop all together.</p>
+  <p>Three bodies released without any push: this is also what <a href="#carte">the map at the top of the page</a> shows. So every family has its place on this map, even if this place is almost always far too small to be seen.</p>
+  <p class="avant"><strong>What was known before.</strong> Computers had found <a href="https://arxiv.org/abs/2308.16159">12,409 motions</a> from rest to rest, without collision. An <a href="https://arxiv.org/abs/2612.31057">article of 18 December 2026</a> surveys these starts from rest. On 25 December 2026, I found no theorem that lets one choose their family. I could read this article only through excerpts.</p>
+  <details class="volet"><summary>Why, in three steps</summary><div>
+  <ol class="raisons">
+   <li><h3>Two mirrors in time</h3>A motion that starts from rest looks like its own film played backwards. Go from rest to the merry-go-round, do some figures, then go back to rest: a single motion follows this route, and it is symmetric at both ends. So it really stops at both.</li>
+   <li><h3>An equation to solve</h3>The way in and the way out write numbers too. One chooses the figures in between so that everything is erased except the sequence that one wants. With the alphabet of X, this equation can always be solved.</li>
+   <li><h3>No other stop on the way</h3>A stop in between would be a third mirror, and every stretch of the route would have a reflection. One adds a detour that writes nothing, with a series of laps longer than all the others: it has no reflection, so there is no third mirror.</li>
+  </ol>
+  </div></details>
+ </div>
+</section>
 
 <section class="bande" id="preuve">
  <h2>The proofs</h2>
  <p>For result X, the main one, there is <a href="every-homotopy-class.pdf">a paper in English</a>. Its complete Coq proof, with a program that checks everything again without Coq, is in <a href="https://github.com/Dubrzr/three-body-proofs">the public repository</a>.</p>
+ <p>Results XI and XII each have a short paper too: <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/11-every-braid/paper/braids.pdf">every braid on three strands</a>, and <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/12-from-rest-to-rest/paper/brake.pdf">every word from rest to rest</a>.</p>
  <p>The written proofs of the other results are only <a href="../#preuve">in French</a> so far, on the original page. Their exact statements are in the abstract below, in English.</p>
 </section>
 
 <section class="bande" id="verifie">
  <h2>How it is checked</h2>
- <p>Results I to IV, VI, IX and X are checked by <a href="https://github.com/coq/coq">Coq</a>, a program that accepts a theorem only if its kernel has checked every logical step. The proof starts from Newton's equations, with no step taken for granted.</p>
- <p>Results V, VII and VIII rest on validated numerics: each number comes with a margin that contains the true value for certain. Coq has not checked them yet. For result IX, Coq has checked that there are infinitely many of these periodic motions, that their sequence can be dictated, and that uncountably many other motions starting at rest stay bounded without ever repeating themselves. The full statement, with all numbers from 17 on, is still validated numerics. Result X went through Coq entirely: the 414 flights, the way they are chained, and the erasing of the doubles.</p>
+ <p>Results I to IV, VI and IX to XII are checked by <a href="https://github.com/coq/coq">Coq</a>, a program that accepts a theorem only if its kernel has checked every logical step. The proof starts from Newton's equations, with no step taken for granted.</p>
+ <p>Results V, VII and VIII rest on certified computations: every number comes with a margin that is sure to contain the true value. Coq has not checked them yet. For IX, Coq has checked that there are infinitely many of these periodic motions, that their sequence can be dictated, and that uncountably many other motions starting from rest stay bounded without ever repeating themselves. The full statement, with every number from 17 on, remains a certified computation. X went through Coq entirely: the 414 flights, the way they are chained, and the erasing of doubles. So did XI and XII. Only one thing is still proved by hand in XI: the translation between sequences of alignments and braids.</p>
  <p>Result VII and the full statement of result IX are the least checked. Their computations were compared with a second program, which starts directly from Newton's equations: the two agree to at least nine decimals.</p>
  <h3>Then why have it reviewed?</h3>
  <p>Coq guarantees that the conclusion follows from the definitions that I wrote. It cannot tell whether these definitions express Montgomery's question well, nor whether the result is new. For the results that went through Coq, a specialist does not have to check the proof again: only one page of definitions is left to read. For result VII and the full statement of result IX, there is also an argument of a few pages to follow, which links the computation to the theorem.</p>
@@ -638,7 +709,7 @@ Theorem conjecture_1_fausse :
  </div></details>
  <details class="volet"><summary>The other checks</summary><div>
   <ul>
-   <li><strong>Traps.</strong> A certificate changed by one unit, a start shifted by 10<sup>−27</sup>, one digit changed, the wrong body announced in the middle, other masses: everything is rejected. So are the 26 falsified data or laws of result VI, the 37 submitted to Coq for results VI and IX, and the 16 of result X: a recipe with one piece missing, a flight shifted by a billionth, a sequence of odd length.</li>
+   <li><strong>Traps.</strong> A certificate changed by one unit, a start shifted by 10<sup>−27</sup>, one digit changed, the wrong body announced in the middle, other masses: everything is refused. So are the 26 tampered data or laws of result VI, the 37 submitted to Coq for results VI and IX, the 16 of result X, the 12 of XI and the 10 of XII: a recipe with one piece missing, a flight shifted by a billionth, a sequence of odd length.</li>
    <li><strong>Other programs.</strong> The orbits of results III and IV had already been proved twice, with the libraries <a href="https://github.com/flintlib/flint">Arb</a> and <a href="https://github.com/CAPDGroup/CAPD">CAPD</a>. Six of the nine orbits of result V are proved with CAPD, the three others with the program of result VIII.</li>
    <li><strong>Independent reviews.</strong> Other instances of Claude, kept away from the work, looked for flaws. The theorems held, and the defects found in the texts and the programs were corrected. They also found an error in the first statement of result VII (the numbers that are dictated had to satisfy a parity condition), a gap in its first proof, and a statement of result IX which Coq had accepted but which was too weak to say what I announced. All this was fixed, and checked again. A last review tried to break result X. The theorem held.</li>
    <li><strong>Eight families found again without Coq.</strong> A second program, without boxes, looked for the true dance of eight families of result X, in a short version. It found it each time, with closing errors of a few 10<sup>−12</sup>. The longest has 9,270 alignments: once the doubles are erased, ten are left, in the order requested.</li>
@@ -699,6 +770,12 @@ Theorem conjecture_1_fausse :
     <p><strong>Why 4 and not 5.</strong> The great theorem is that of 2022, and this result is only its last piece. It is also one of the least checked of the page: validated numerics and an argument that Coq has not checked yet.</p>
     <p><a href="#r7">Back to result VII</a></p>
    </div></details>
+   <details class="consq" id="effet-11"><summary><b class="rom" aria-hidden="true">XI</b><span><strong>Every braid</strong>The same question, asked to the end.</span></summary><div>
+    <p><strong>What it changes.</strong> X left two things aside: the whole could turn a little from one time to the next, and the twists of the braid were not counted. Here everything is counted, and the dance closes up exactly. For three equal masses, this is what was missing from a question that Montgomery describes as almost settled.</p>
+    <p><strong>What it may open.</strong> When the three bodies follow one curve, the motion is called a choreography, like the figure eight. With three equal masses, no braid is forbidden to them. With four bodies, the same question is still wide open.</p>
+    <p><strong>Why 4 and not 5.</strong> Montgomery expected this answer, and most of the method comes from X. The dances are also enormous: in general, more than 10<sup>30</sup> alignments before they close up.</p>
+    <p><a href="#r11">Back to result XI</a></p>
+   </div></details>
   </li>
   <li><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></span>
    <h3><b>3</b>Solid</h3>
@@ -714,6 +791,12 @@ Theorem conjecture_1_fausse :
     <p><strong>What it may open.</strong> The stop has become a tool. It makes it possible to undo a path, and it is what unlocked result X. A third question of the article, about stability, is answered only for the family checked by Coq.</p>
     <p><strong>Why 3 and not 4.</strong> The questions are very recent, and their authors thought that yes was likely. The proof was missing, not the surprise. Four other questions are left, which I could not read in full.</p>
     <p><a href="#r9">Back to result IX</a></p>
+   </div></details>
+   <details class="consq" id="effet-12"><summary><b class="rom" aria-hidden="true">XII</b><span><strong>From rest to rest</strong>Starting from rest forbids no family.</span></summary><div>
+    <p><strong>What it changes.</strong> Thousands of these motions could be simulated, and some could be proved to exist. As far as I know, no theorem let one choose their family. Now all of them are possible, and one can even dictate an endless sequence.</p>
+    <p><strong>What it may open.</strong> A start from rest takes only two numbers: the shape of the triangle. So one can dream of drawing the complete map, and this result says that every family must be on it. It remains to find out where, and which ones have a short dance.</p>
+    <p><strong>Why 3 and not 4.</strong> It combines IX and X, without a really new idea. And the dances that it gives are far too long to be shown.</p>
+    <p><a href="#r12">Back to result XII</a></p>
    </div></details>
   </li>
   <li><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i></span>
@@ -761,6 +844,7 @@ Theorem conjecture_1_fausse :
  <h2>What remains open</h2>
  <ul>
   <li><strong>Other masses</strong>The answer of result X holds for three equal masses. It extends to almost equal masses, by an argument made by hand that Coq has not checked. For very different masses, the question is entirely open.</li>
+  <li><strong>Four bodies and more</strong>With four bodies, the question about braids can be asked in the same way, and there almost everything remains to be done.</li>
   <li><strong>Dances without detours</strong>Those of result X have thousands of alignments, almost all of which are erased. Which families exist without any double? Result I rules out infinitely many, result VI gives infinitely many. In between, I do not know.</li>
   <li><strong>The next step</strong>Have results VII and IX checked by Coq, like the others. It must first be taught to follow a whole region of starts at once, then what happens when a body is very far away.</li>
   <li><strong>A slightly lighter body</strong>In computations, the orbit of result IV persists up to 0.615 times the mass of the two others. Between 0.615 and 1, I do not know whether another one takes over.</li>
@@ -778,11 +862,13 @@ Theorem conjecture_1_fausse :
   <p><strong>VIII.</strong> The 695 equal-mass orbits published by Li and Liao (2017), and 1,680 further ones, exist: each is certified by an interval Newton method.</p>
   <p><strong>IX.</strong> For equal masses and every integer k ≥ 17, there is a collision-free periodic brake orbit with exactly k syzygies between two consecutive brake instants. This answers in the affirmative a question of Hristov, Hristova, Montgomery and Trettel (December 2026): are there infinitely many periodic non-collision brake orbits for the equal-mass three-body problem? Moreover, after three initial excursions (even, odd, odd), the itineraries of VII can be prescribed for motions starting at rest.</p>
   <p><strong>X.</strong> For equal masses, every reduced free homotopy class is realized: for every even-length word u in the letters 1, 2, 3 there is a collision-free solution with zero angular momentum, periodic modulo rotation, whose syzygy word over one period reduces cyclically to u. This answers, for equal masses, the case left open by Moeckel and Montgomery (2015) and stated as Open Question 3.2 in the public draft of Montgomery's book. The same holds for every bi-infinite word, up to a fixed detour of 135 letters. The proof concatenates homoclinic excursions from one hyperbolic periodic orbit; adding a brake orbit makes the realized elements a group, a subgroup of (Z<sub>2</sub>*Z<sub>2</sub>*Z<sub>2</sub>)⋊S<sub>3</sub>, and two mirror-symmetric homoclinic orbits then suffice to generate all words. The realizing solutions stutter a lot: thousands of syzygies for the shortest classes.</p>
-  <p>Statements I to IV, statement VI for n ≥ 4, and the existence in IX of a periodic brake orbit with exactly 265 + 16n syzygies between consecutive brakes, for every n ≥ 0, as well as statement X in full, are formalized and checked in Coq, starting from Newton's equations. So are 2<sup>m</sup> distinct such orbits with exactly 265 + 578m syzygies, for every m ≥ 0: the number of periodic brake orbits with k syzygies per half period grows at least exponentially along this progression. So is the following: for every infinite sequence e<sub>0</sub>, e<sub>1</sub>, … of nonnegative integers, there is a collision-free solution starting at rest whose later syzygies group into blocks of 265 + 16e<sub>j</sub>, and if the sequence is not periodic, the three bodies are never all at rest again. All these motions stay in one bounded region, the same for every sequence. This answers a second question of the same authors: are there bounded aperiodic brake orbits? There are uncountably many of them, even up to similarity of the initial triangle, and some start arbitrarily close to each of the periodic orbits with 265 + 16n syzygies; more generally, arbitrarily close to the start of every motion prescribed by a sequence e<sub>j</sub> there are both a periodic brake orbit and a bounded one that is never periodic; and a single bounded brake orbit shadows each of the periodic orbits with 265 + 16n syzygies, as closely and for as long as desired, at arbitrarily late times, up to rotation and relabeling. All this is checked in Coq. The periodic brake orbits of this family are all hyperbolic, hence linearly unstable: this follows, by a short argument on paper, from the contraction constant 63/64 verified in Coq. Statements V, VII and VIII, the full statement IX, and the cases n ≤ 3 of VI rely on validated numerics.</p>
+  <p><strong>XI.</strong> For equal masses, every conjugacy class of the braid group B<sub>3</sub>, full twists included, is the braid type of a truly periodic collision-free solution, with energy −1 and angular momentum at most 2<sup>−100</sup>. If the closure of the braid is a knot, the solution is a simple choreography. For three equal masses, this answers Open Question 3.1 of the same draft, and Question 5.1 of Kajihara, Kin and Shibayama (2025). At zero angular momentum, every class modulo the centre is realized up to a rotation. The total angle of the closing rotation depends continuously on the angular momentum, and inserting laps of the hyperbolic orbit makes it cover any interval.</p>
+  <p><strong>XII.</strong> For equal masses and every finite word u, possibly empty, there is a collision-free solution which is at rest at two consecutive instants, hence periodic, and whose syzygies in between reduce to u by erasing pairs of equal neighbours. In the same sense, every infinite word is followed, up to a fixed tail of 135 letters, by a solution that starts at rest.</p>
+  <p>Statements I to IV, statement VI for n ≥ 4, and the existence in IX of a periodic brake orbit with exactly 265 + 16n syzygies between consecutive brakes, for every n ≥ 0, as well as statements X, XI and XII in full, are formalized and checked in Coq, starting from Newton's equations; for XI, the classical dictionary between braids and syzygies is done by hand. So are 2<sup>m</sup> distinct such orbits with exactly 265 + 578m syzygies, for every m ≥ 0: the number of periodic brake orbits with k syzygies per half period grows at least exponentially along this progression. So is the following: for every infinite sequence e<sub>0</sub>, e<sub>1</sub>, … of nonnegative integers, there is a collision-free solution starting at rest whose later syzygies group into blocks of 265 + 16e<sub>j</sub>, and if the sequence is not periodic, the three bodies are never all at rest again. All these motions stay in one bounded region, the same for every sequence. This answers a second question of the same authors: are there bounded aperiodic brake orbits? There are uncountably many of them, even up to similarity of the initial triangle, and some start arbitrarily close to each of the periodic orbits with 265 + 16n syzygies; more generally, arbitrarily close to the start of every motion prescribed by a sequence e<sub>j</sub> there are both a periodic brake orbit and a bounded one that is never periodic; and a single bounded brake orbit shadows each of the periodic orbits with 265 + 16n syzygies, as closely and for as long as desired, at arbitrarily late times, up to rotation and relabeling. All this is checked in Coq. The periodic brake orbits of this family are all hyperbolic, hence linearly unstable: this follows, by a short argument on paper, from the contraction constant 63/64 verified in Coq. Statements V, VII and VIII, the full statement IX, and the cases n ≤ 3 of VI rely on validated numerics.</p>
  </div></details>
  <p class="fin">The animation at the top is computed by your device, with three equal masses. The films and the drawings were computed in advance. The one of result VI uses only two pieces, a turn and a figure, put end to end: at this scale, the difference with a true motion cannot be seen. The one of result X is made in the same way, with four pieces. Those of results VII and IX are computed live. When bodies graze each other, time slows down.</p>
  <p class="fin">The map of starts contains 443,700 starts computed in advance, one per point, and their mirror image for the other half. The two magnified views contain 90,000 each. The films that it plays are computed by your device. In the dust, the film and the colour may contradict each other: a difference much smaller than a point is enough to change everything. The idea of such a map is not new: <a href="https://arxiv.org/abs/0805.2844">an article of 2008</a> shows some, with the same fractal look.</p>
- <p class="fin">Proofs, checks and drawings: Claude Opus 5.6, from 22 to 24 December 2026. The questions, the prompts and the publication are by Julien Dubiel. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue in the repository</a>.</p>
+ <p class="fin">Proofs, checks and drawings: Claude Opus 5.6, from 22 to 25 December 2026. The questions, the prompts and the publication are by Julien Dubiel. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue in the repository</a>.</p>
 </section>
 <script>
 'use strict';
@@ -1138,6 +1224,69 @@ function chute(){
   choisis(1);etatB(marche);if(CALME)for(let i=0;i<200;i++)avanceC(1/60);
   return{image(dt){if(vu&&marche){avanceC(dt);dessineC()}},va(s){for(let i=0;i<s*60;i++)avanceC(1/60);taille()},choisis,taille,get P(){return P},get t(){return t},get z(){return z},lieu}}
 films.push(chute());
+const TRESSES=[['The eight',.34711688811892694,.5327249453880303,6.325913982926211],['The butterfly',.30689342046437923,.12550656701528315,6.234674838727809],['The moth',.4644451728180667,.39606001465281476,14.894305175042124],['The dragonfly',.08058422554065163,.5888360897779136,21.272337394614254]];
+/* ---------- la tresse : les positions des trois astres, empilées dans le temps, vues en perspective ; on tourne autour avec le doigt ---------- */
+function tresse(){
+  const F=$('#tresse'),cv=F.querySelector('.ecran canvas'),g=cv.getContext('2d'),bouton=F.querySelector('.marche'),choix=F.querySelector('.choix');
+  const N=2400,o=new Float32Array(6),X=new Float32Array(6000),Y=new Float32Array(6000),Z=new Float32Array(6000);let P=null,t=0,an=.5,marche=!CALME,vu=false,gl=null;
+  // une période : N positions régulières, et K instants plus serrés quand un astre va vite
+  function trame([,p,b,T]){const sq=[...q],sv=[...v],S=ballet(p,b,T),L=new Float32Array(6*N);let R=0;pose(S);for(let i=0;i<N;i++){if(i)avance(S,T/N,false);L.set(q,6*i);for(let j=0;j<6;j+=2)R=Math.max(R,Math.hypot(q[j],q[j+1]))}q.set(sq);v.set(sv);
+    const c=[0];for(let i=0;i<N;i++){let m=0;for(let j=0;j<6;j+=2)m=Math.max(m,Math.hypot(L[6*((i+1)%N)+j]-L[6*i+j],L[6*((i+1)%N)+j+1]-L[6*i+j+1]));c.push(c[i]+m/(.045*R)+190/N)}
+    const K=7*Math.ceil(c[N]/7),I=new Float32Array(K);for(let k=0,i=0;k<K;k++){const x=c[N]*k/K;while(c[i+1]<=x)i++;I[k]=(i+(x-c[i])/(c[i+1]-c[i]))*T/N}
+    return{T,L,R,K,I,D:Math.max(9,Math.min(Math.max(17,1.12*T),1.45*T))}}
+  function lieu(u){const f=((u/P.T)%1+1)%1*N,i=Math.floor(f)%N,e=f-Math.floor(f),k=(i+1)%N;for(let j=0;j<6;j++)o[j]=P.L[6*i+j]*(1-e)+P.L[6*k+j]*e;return o}
+  function choisis(i){P=trame(TRESSES[i]);t=P.D;[...choix.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));dessineT()}
+  function dessineT(){const s=cv.width;if(!s||!P)return;const d=ppp(),k=.4*s/P.R,m=s/2,haut=.2*s,vz=.77*s/P.D,ti=.3,c=Math.cos(an),n=Math.sin(an),w=d*8.5;g.fillStyle='#000';g.fillRect(0,0,s,s);
+    const rond=(a,coul,l)=>{g.beginPath();g.ellipse(m,haut+a*vz,1.04*k*P.R,1.04*k*P.R*ti,0,0,TAU);g.strokeStyle=coul;g.lineWidth=l*d;g.stroke()};
+    for(let a=t%P.T;a<P.D;a+=P.T)rond(a,`rgba(207,200,184,${.34*(1-a/P.D)})`,1.2);
+    // du présent vers le passé : l'instant t, puis les instants de la grille ; un paquet finit à chaque multiple de 7
+    let M=0;const bouts=[0],met=u=>{lieu(u);const a=t-u;for(let j=0;j<3;j++){const x=o[2*j],y=o[2*j+1];X[3*M+j]=m+k*(x*c+y*n);Y[3*M+j]=haut+a*vz-ti*k*(y*c-x*n);Z[3*M+j]=y*c-x*n}M++};
+    met(t);let tour=Math.floor(t/P.T),i=P.K-1;while(i>0&&tour*P.T+P.I[i]>t-1e-6)i--;
+    for(let u;M<1990&&(u=tour*P.T+P.I[i])>t-P.D;){met(u);if(i%7===0)bouts.push(M-1);if(--i<0){i=P.K-1;tour--}}if(bouts[bouts.length-1]<M-1)bouts.push(M-1);
+    g.lineCap='butt';g.lineJoin='round';const trait=(j,a,b,dx)=>{b=Math.min(M-1,b);g.beginPath();g.moveTo(X[3*a+j]+dx,Y[3*a+j]);for(let i=a+1;i<=b;i++)g.lineTo(X[3*i+j]+dx,Y[3*i+j])};
+    for(let b=bouts.length-2;b>=0;b--){const i0=bouts[b],i1=bouts[b+1],im=(i0+i1)>>1,al=Math.max(0,Math.min(1,1.5*(1-(Y[3*im]+ti*k*Z[3*im]-haut)/(P.D*vz))));
+      for(const j of[0,1,2].sort((u,w)=>Z[3*im+w]-Z[3*im+u])){trait(j,i0,i1,0);g.strokeStyle='#000';g.lineWidth=w+5*d;g.stroke();
+        const f=al*(.62+.38*Math.max(0,Math.min(1,.5-.5*Z[3*im+j]/P.R)));trait(j,i0,i1+1,0);g.strokeStyle=`rgb(${RVB[j].map(x=>Math.round(x*f))})`;g.lineWidth=w;g.stroke();
+        trait(j,i0,i1+2,-w*.17);g.strokeStyle=`rgb(${RVB[j].map(x=>Math.round((.7*x+77)*f))})`;g.lineWidth=w*.24;g.stroke()}}
+    rond(0,'rgba(255,255,255,.55)',1.4);const r=d*30;for(const j of[0,1,2].sort((u,w)=>Z[w]-Z[u]))g.drawImage(sprites[j],X[j]-r/2,Y[j]-r/2,r,r)}
+  function taille(){const s=Math.round(cv.clientWidth*ppp());if(!s)return;if(cv.width!==s)cv.width=cv.height=s;dessineT()}
+  TRESSES.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.textContent=e[0];b.onclick=()=>{choisis(i);if(!marche&&!CALME)etatT(true)};choix.append(b)});
+  const etatT=x=>{marche=x;bouton.textContent=x?'Pause':'Play'};bouton.onclick=()=>etatT(!marche);
+  cv.style.touchAction='pan-y';cv.addEventListener('pointerdown',e=>{gl={x:e.clientX,an};cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!gl)return;an=gl.an-(e.clientX-gl.x)*.011;if(!marche)dessineT()});for(const e of['pointerup','pointercancel'])cv.addEventListener(e,()=>gl=null);
+  new IntersectionObserver(e=>{vu=e[e.length-1].isIntersecting;if(vu)taille()},{rootMargin:'80px'}).observe(cv);addEventListener('resize',()=>setTimeout(taille,140));
+  choisis(0);etatT(marche);
+  return{image(dt){if(vu&&marche){t+=1.15*dt;if(!gl)an+=.1*dt;dessineT()}},choisis,taille,va(s){t+=s;taille()}}}
+films.push(tresse());
+const ARRETS=[['3212313',.04141343089703192966,.62671007217180573986,10.00487770093708],['3213212123',.31009987998209498358,.5056528213272072481,17.64411196949878],['3232131313',.55392853831466244008,.30607049610984791467,21.99431935116117],['3212313',.39078331408106888194,1.2238274931997751605,40.91850639568088]],NARR=[7,12,16,27];
+/* ---------- d'un arrêt à l'autre : les numéros s'empilent, les doublons s'effacent, et il reste la famille ; au retour tout s'efface ---------- */
+function arrets(){
+  const F=$('#arrets'),cv=F.querySelector('.ecran canvas'),g=cv.getContext('2d'),dit=F.querySelector('.dit'),zoom=F.querySelector('.zoom'),bouton=F.querySelector('.marche'),choix=F.querySelector('.choix'),pile=F.querySelector('.pile');
+  let P=null,t=0,vue=1.2,marche=!CALME,vu=false,halte=0,nt=0,horloge=0,compte=-1,cle='';const NP=2600,T=new Float32Array(7*NP),z=new Float32Array(6);
+  const carre=c=>{const b=document.createElement('b');b.className='k'+(c-1);b.textContent=c;return b};
+  function trajet([u,x,y,TT]){const sq=[...q],sv=[...v],l=1/2+1/Math.hypot(x+1,y)+1/Math.hypot(x-1,y),S=repos([-l,0,l,0,x*l,y*l]),L=[],al=[];pose(S);L.push(...q);
+    const n=Math.ceil(TT/.01);let fait=0;for(let i=1;i<=n;i++){const w=TT*i/n;avance(S,w-fait,false,null,(c,s)=>al.push([s,c+1]));fait=w;L.push(...q)}const fin=Math.hypot(...v);q.set(sq);v.set(sv);
+    const R=[''];for(const[,c]of al){const r=R[R.length-1];R.push(r&&+r[r.length-1]===c?r.slice(0,-1):r+c)}return{u,TT,n,L:new Float64Array(L),al:al.map(a=>a[0]),R,fin}}
+  function lieu(s,o){if(s>P.TT)s=2*P.TT-s;const f=Math.max(0,Math.min(P.n-1e-6,s/P.TT*P.n)),i=Math.floor(f),e=f-i;for(let j=0;j<6;j++)o[j]=P.L[6*i+j]*(1-e)+P.L[6*i+6+j]*e;return o}
+  const loinDe=()=>1.5*Math.max(Math.hypot(z[0],z[1]),Math.hypot(z[2],z[3]),Math.hypot(z[4],z[5])),serre=()=>Math.min(Math.hypot(z[0]-z[2],z[1]-z[3]),Math.hypot(z[0]-z[4],z[1]-z[5]),Math.hypot(z[2]-z[4],z[3]-z[5])),vite=()=>(.95+.4*Math.max(0,loinDe()-2.4))*Math.min(1,.08+3*serre());
+  function suit(){const s=t>P.TT?2*P.TT-t:t;let c=0;while(c<P.al.length&&P.al[c]<=s)c++;const K=P.al.length,bout=halte>0&&t>=P.TT-1e-9&&t<P.TT+1e-9;
+    if(c!==compte){compte=c;pile.replaceChildren(...[...P.R[c]].map(x=>carre(+x)))}
+    const n=P.u.length,x=halte>0?(bout?`At rest: ${K} alignments, ${n} remain`:'At rest'):t>P.TT?'On the way back, everything is erased':c+(c===1?' alignment':' alignments');if(x!==cle)dit.textContent=cle=x;pile.classList.toggle('finie',bout)}
+  function choisis(i){P=trajet(ARRETS[i]);t=0;halte=.9;nt=0;compte=-1;cle='';lieu(0,z);vue=Math.max(1.3,.95*loinDe());[...choix.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));suit()}
+  const garde=r=>{const o=7*(nt++%NP);T[o]=horloge-r;for(let j=0;j<6;j++)T[o+1+j]=z[j]};
+  function avanceA(dt){if(halte>0){halte-=dt;if(halte<=0&&t>=2*P.TT)t=0}else{const m=4,r=dt*vite()*Math.max(1,P.TT/24);for(let i=1;i<=m;i++){const s=t+r/m,b=t<P.TT?P.TT:2*P.TT;if(s>=b){t=b===P.TT?P.TT:0;halte=b===P.TT?2.4:.9;lieu(t,z);garde(0);if(b===P.TT)break;break}t=s;lieu(t,z);garde(dt*(1-i/m))}}
+    if(halte<=0&&t===P.TT)t+=1e-6;horloge+=dt;const c=Math.max(1.3,.95*loinDe());vue+=(c-vue)*(1-Math.exp(-dt*(c>vue?4:2.2)));suit()}
+  function dessineA(){const s=cv.width;if(!s||!P)return;const d=ppp(),m=s/2,k=m/vue;g.globalCompositeOperation='source-over';g.fillStyle='#000';g.fillRect(0,0,s,s);
+    const D=1.5;let n=0;for(let i=nt-1;i>=0&&i>nt-NP&&horloge-T[7*(i%NP)]<D;i--)n++;g.globalCompositeOperation='lighter';g.lineJoin='round';g.lineCap='butt';const B=12;
+    if(n>2)for(let c=0;c<3;c++)for(let l=0;l<B;l++){const u=Math.floor(l*(n-1)/B),e=Math.floor((l+1)*(n-1)/B),w=(l+1)/B;if(e<=u)continue;g.beginPath();for(let i=u;i<=e;i++){const o=7*((nt-n+i)%NP)+1+2*c,X=m+k*T[o],Y=m-k*T[o+1];i>u?g.lineTo(X,Y):g.moveTo(X,Y)}g.strokeStyle=`rgba(${LUEUR[c]},${.85*w*w})`;g.lineWidth=d*(.7+2*w);g.stroke()}
+    g.globalCompositeOperation='source-over';if(halte>0){g.beginPath();for(let c=0;c<3;c++)c?g.lineTo(m+k*z[2*c],m-k*z[2*c+1]):g.moveTo(m+k*z[0],m-k*z[1]);g.closePath();g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.5*d;g.stroke()}
+    const w=d*Math.max(20,52*Math.pow(1.2/Math.max(vue,1.2),.42));for(let c=0;c<3;c++)g.drawImage(sprites[c],m+k*z[2*c]-w/2,m-k*z[2*c+1]-w/2,w,w);const f=vue/1.4;zoom.textContent=f>1.95?'seen from '+Math.round(f)+' times farther':''}
+  function taille(){const s=Math.round(cv.clientWidth*ppp());if(!s)return;if(cv.width!==s)cv.width=cv.height=s;dessineA()}
+  ARRETS.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.textContent=NARR[i];b.onclick=()=>{choisis(i);taille();if(!marche&&!CALME)etatA(true)};choix.append(b)});
+  const etatA=x=>{marche=x;bouton.textContent=x?'Pause':'Play'};bouton.onclick=()=>etatA(!marche);
+  new IntersectionObserver(e=>{vu=e[e.length-1].isIntersecting;if(vu)taille()},{rootMargin:'80px'}).observe(cv);addEventListener('resize',()=>setTimeout(taille,140));
+  choisis(0);etatA(marche);if(CALME)while(t<P.TT)avanceA(1/60);
+  return{image(dt){if(vu&&marche){avanceA(dt);dessineA()}},va(s){for(let i=0;i<s*60;i++)avanceA(1/60);taille()},choisis,taille,get P(){return P},get t(){return t}}}
+films.push(arrets());
 films.push(voyage(TROIS,'#tournee',i=>TROIS.c[i]+1,i=>TROIS.c[i]));
 
 /* ---------- toutes les familles : un tour, deux figures et un arrêt, calculés d'avance, mis bout à bout selon la recette de chaque numéro ---------- */
