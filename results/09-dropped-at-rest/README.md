@@ -16,7 +16,7 @@ Three equal masses in the plane, released without velocity.
 
 12,409 such periodic motions were known numerically. With binary collisions allowed, infinitely many were known in the isosceles problem (N.-C. Chen, Nonlinearity 26, 2013). On 18 December 2026, Hristov, Hristova, Montgomery and Trettel ([arXiv:2612.31057](https://arxiv.org/abs/2612.31057)) asked seven questions about brake orbits. Two of these are answered here for equal masses: there are infinitely many periodic ones without collision, and there are bounded aperiodic ones. The authors expected both answers.
 
-Result [XII](../12-from-rest-to-rest) goes further: the whole reduced word between two rests can be chosen. Its [note](../12-from-rest-to-rest/paper/brake.pdf) also covers the present result. We could read their paper only through excerpts.
+Result [XII](../12-from-rest-to-rest) goes further: the whole reduced word between two rests can be chosen. Its [note](../12-from-rest-to-rest/paper/brake.pdf) also covers the present result. Result [XV](../15-seven-questions) answers another question of the same article.
 
 ## Status
 

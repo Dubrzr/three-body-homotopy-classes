@@ -2,7 +2,13 @@
 name: Coq
 on:
   push:
-    paths: ['results/**', '.github/workflows/coq.yml']
+    paths:              # only what the jobs below use
+      - 'results/**'
+      - '!results/**/*.md'
+      - '!results/**/*.tex'
+      - '!results/**/*.pdf'
+      - '!results/14-a-proven-map/**'
+      - '!results/15-seven-questions/**'
   workflow_dispatch:
 concurrency:            # a new push replaces the run of the previous one
   group: proofs

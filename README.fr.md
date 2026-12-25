@@ -1,15 +1,15 @@
-# Trois astres, une IA et treize résultats
+# Trois astres, une IA et quatorze résultats
 
 [English](README.md) | **Français**
 
 [![Trois astres sur leur ballet, et la suite de numéros qu'ils écrivent](page/apercu.jpg)](https://dubrzr.github.io/three-body-proofs/)
 
-**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient treize résultats sur cette question et ses voisines, avec leurs preuves. Ils ont été trouvés par une IA, Claude, en décembre 2026.
+**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient quatorze résultats sur cette question et ses voisines, avec leurs preuves. Ils ont été trouvés par une IA, Claude, en décembre 2026.
 
 | Vous êtes curieux | Vous êtes mathématicien |
 |---|---|
 | [Jouez avec les trois astres](https://dubrzr.github.io/three-body-proofs/) | [L'article, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [Les treize résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
+| [Les quatorze résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
 | [Ce qui est sûr, et ce qui ne l'est pas](#ce-quil-faut-savoir-avant-dy-croire) | [Le dossier du résultat principal](results/10-every-family) |
 | | [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -25,6 +25,7 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 | [VII](results/07-ever-farther-and-back) | Un astre peut partir de plus en plus loin, et toujours revenir. | calcul certifié | 4 |
 | [XI](results/11-every-braid) | **Toutes les tresses existent.** Dans l'espace-temps, trois astres peuvent tracer n'importe quelle tresse à trois brins, et revenir exactement à leur place. | Coq | 4 |
 | [XIII](results/13-the-ending) | **Pour certains départs, la fin est imprévisible.** Aussi près qu'on regarde, chacun des trois astres peut être celui qui est chassé. | Coq | 4 |
+| [XV](results/15-seven-questions) | **Lâchés sans élan, et stables.** Trois astres de masses 8, 12 et 15, lâchés de l'arrêt, reviennent s'arrêter sans fin, sans se toucher, et au premier ordre une petite perturbation ne grandit pas. C'est la réponse à l'une des sept questions posées le 18 décembre 2026. | Coq | 3 |
 | [I](results/01-nobody-is-forgotten) | Aucun des trois ne peut éviter le milieu pour toujours. | Coq | 3 |
 | [IX](results/09-dropped-at-rest) | Lâchés sans élan, ils peuvent danser, s'arrêter ensemble et recommencer, d'une infinité de façons. | Coq | 3 |
 | [XII](results/12-from-rest-to-rest) | Lâchés sans élan, ils peuvent danser la famille que l'on veut, puis s'arrêter tous ensemble. | Coq | 3 |
@@ -33,12 +34,12 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 | [VIII](results/08-2375-catalogue-orbits) | 2 375 danses trouvées par ordinateur existent bel et bien. | calcul certifié | 2 |
 | [IV](results/04-a-light-body-can-be-forgotten) | S'il est deux fois plus léger, un astre peut éviter le milieu pour toujours. | Coq | 1 |
 
-Le niveau va de 1 à 6, où 6 mériterait un prix. C'est l'avis de l'IA, pas celui d'un spécialiste.
+Le niveau va de 1 à 6, où 6 mériterait un prix. C'est l'avis de l'IA, pas celui d'un spécialiste. Le numéro XIV est en préparation.
 
 ## Ce qu'il faut savoir avant d'y croire
 
 - **Tout a été fait par une IA** : les mathématiques, les programmes, les preuves et ces textes sont de Claude (Claude Opus 5.6, Anthropic), à la demande de Julien Dubiel, qui les publie.
-- **Dix résultats sur treize sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
+- **Onze résultats sur quatorze sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
 - **Aucun mathématicien ne les a relus à ce jour.** Coq garantit que la conclusion découle des définitions. Il ne dit pas si ces définitions traduisent bien la question, ni si le résultat est nouveau.
 - **Le problème des trois corps n'est pas résolu.** Il n'existe toujours aucune formule utilisable.
 

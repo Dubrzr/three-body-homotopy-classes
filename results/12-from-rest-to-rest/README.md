@@ -23,7 +23,7 @@ Erasing is necessary: by result [I](../01-nobody-is-forgotten), each body is in 
 - With binary collisions allowed, infinitely many periodic brake orbits were known in the isosceles problem (N.-C. Chen, Nonlinearity 26, 2013).
 - Without collision, 12,409 were known numerically for equal masses. Result [IX](../09-dropped-at-rest) gives infinitely many, with prescribed numbers of syzygies.
 - Result [X](../10-every-family) prescribes the reduced word of periodic motions, but says nothing about rest.
-- Brake orbits of three bodies are surveyed by Hristov, Hristova, Montgomery and Trettel ([18 December 2026](https://arxiv.org/abs/2612.31057)). We could read this paper only through excerpts. We know of no earlier theorem that prescribes the reduced word between two stops.
+- Brake orbits of three bodies are surveyed by Hristov, Hristova, Montgomery and Trettel ([18 December 2026](https://arxiv.org/abs/2612.31057)). We know of no earlier theorem that prescribes the reduced word between two stops.
 
 ## How it works
 
