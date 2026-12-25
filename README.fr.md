@@ -25,7 +25,7 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 | [VII](results/07-ever-farther-and-back) | Un astre peut partir de plus en plus loin, et toujours revenir. | calcul certifié | 4 |
 | [XI](results/11-every-braid) | **Toutes les tresses existent.** Dans l'espace-temps, trois astres peuvent tracer n'importe quelle tresse à trois brins, et revenir exactement à leur place. | Coq | 4 |
 | [XIII](results/13-the-ending) | **Pour certains départs, la fin est imprévisible.** Aussi près qu'on regarde, chacun des trois astres peut être celui qui est chassé. | Coq | 4 |
-| [XV](results/15-seven-questions) | **Lâchés sans élan, et stables.** Trois astres de masses 8, 12 et 15, lâchés de l'arrêt, reviennent s'arrêter sans fin, sans se toucher, et au premier ordre une petite perturbation ne grandit pas. C'est la réponse à l'une des sept questions posées le 18 décembre 2026. | Coq | 3 |
+| [XV](results/15-seven-questions) | **Lâchés sans élan, et stables.** Trois astres de masses 8, 12 et 15, lâchés de l'arrêt, reviennent s'arrêter sans fin, sans se toucher, et au premier ordre aucune petite perturbation ne grandit de façon exponentielle. C'est la réponse à l'une des sept questions posées le 18 décembre 2026. | Coq | 3 |
 | [I](results/01-nobody-is-forgotten) | Aucun des trois ne peut éviter le milieu pour toujours. | Coq | 3 |
 | [IX](results/09-dropped-at-rest) | Lâchés sans élan, ils peuvent danser, s'arrêter ensemble et recommencer, d'une infinité de façons. | Coq | 3 |
 | [XII](results/12-from-rest-to-rest) | Lâchés sans élan, ils peuvent danser la famille que l'on veut, puis s'arrêter tous ensemble. | Coq | 3 |

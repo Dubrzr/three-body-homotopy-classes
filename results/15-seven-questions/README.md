@@ -2,7 +2,7 @@
 
 # XV. Released from rest, and stable
 
-**Three bodies are released without velocity. They fly around each other, stop all together, go back, and start again for ever. And this motion is stable: to first order, a small disturbance does not grow.**
+**Three bodies are released without velocity. They fly around each other, stop all together, go back, and start again for ever. And this motion is stable: to first order, no small disturbance grows exponentially.**
 
 ## Statement
 
