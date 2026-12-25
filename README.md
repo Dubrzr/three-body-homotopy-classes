@@ -1,15 +1,15 @@
-# Three bodies, one AI, twelve results
+# Three bodies, one AI, thirteen results
 
 **English** | [Français](README.fr.md)
 
 [![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds twelve results on this question and its neighbours, with their proofs. They were found by an AI, Claude, in December 2026.
+**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds thirteen results on this question and its neighbours, with their proofs. They were found by an AI, Claude, in December 2026.
 
 | You are curious | You are a mathematician |
 |---|---|
 | [Play with the three bodies](https://dubrzr.github.io/three-body-proofs/en/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [The twelve results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
+| [The thirteen results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
 | | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -24,6 +24,7 @@ When three bodies are on a line, one of them is in the middle. Write down its nu
 | [VI](results/06-any-list-of-numbers) | Dictate any list of numbers, a motion recites it. | Coq | 4 |
 | [VII](results/07-ever-farther-and-back) | A body can leave farther and farther, and always come back. | validated numerics | 4 |
 | [XI](results/11-every-braid) | **Every braid exists.** In space-time, three bodies can draw any braid with three strands, and come back exactly. | Coq | 4 |
+| [XIII](results/13-the-ending) | **For some starts, the ending cannot be foretold.** However close one looks, each of the three bodies can be the one that is expelled. | Coq | 4 |
 | [I](results/01-nobody-is-forgotten) | None of the three can avoid the middle for ever. | Coq | 3 |
 | [IX](results/09-dropped-at-rest) | Dropped at rest, they can dance, stop together and start again, in infinitely many ways. | Coq | 3 |
 | [XII](results/12-from-rest-to-rest) | Dropped at rest, they can dance any family that one chooses, then stop together. | Coq | 3 |
@@ -37,7 +38,7 @@ Levels go from 1 to 6, where 6 would deserve a prize. They are the AI's own opin
 ## Before you believe it
 
 - **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), at the request of Julien Dubiel, who publishes them.
-- **Nine results out of twelve are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
+- **Ten results out of thirteen are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
 

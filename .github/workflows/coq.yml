@@ -4,6 +4,9 @@ on:
   push:
     paths: ['results/**', '.github/workflows/coq.yml']
   workflow_dispatch:
+concurrency:            # a new push replaces the run of the previous one
+  group: proofs
+  cancel-in-progress: true
 jobs:
   coq:
     name: ${{ matrix.result }}
@@ -25,8 +28,8 @@ jobs:
             run: cd results/09-dropped-at-rest/coq && bash verifier.sh
           - result: X and XII
             run: cd results/10-every-family && bash coq/verify.sh -j 4 && cd ../12-from-rest-to-rest && bash coq/verify.sh
-          - result: XI
-            run: (cd results/10-every-family && bash coq/verify.sh -j 4) && cd results/11-every-braid && bash coq/verify.sh -j 4
+          - result: XI and XIII
+            run: for r in 10-every-family 11-every-braid 12-from-rest-to-rest 13-the-ending; do bash results/$r/coq/verify.sh -j 4 || exit 1; done
     steps:
       - uses: actions/checkout@v4
       - name: Install Coq
