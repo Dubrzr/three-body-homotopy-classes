@@ -23,8 +23,10 @@ jobs:
             run: cd results/06-any-list-of-numbers/coq && bash verifier.sh
           - result: IX
             run: cd results/09-dropped-at-rest/coq && bash verifier.sh
-          - result: X
-            run: cd results/10-every-family && bash coq/verify.sh -j 4
+          - result: X and XII
+            run: cd results/10-every-family && bash coq/verify.sh -j 4 && cd ../12-from-rest-to-rest && bash coq/verify.sh
+          - result: XI
+            run: (cd results/10-every-family && bash coq/verify.sh -j 4) && cd results/11-every-braid && bash coq/verify.sh -j 4
     steps:
       - uses: actions/checkout@v4
       - name: Install Coq

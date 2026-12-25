@@ -20,11 +20,13 @@ For equal masses, this answers Open Problem 1 of Moeckel and Montgomery, *Realiz
 ([Nonlinearity 28, 2015](https://arxiv.org/abs/1412.2263)), stated as Open Question 3.2 in the
 [public draft](https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf) of Montgomery's book *Four Open Questions for the N-Body Problem*.
 
+**Going further.** Result [XI](../11-every-braid) treats every braid: the bodies may exchange their places, and nothing is left to rotate. Result [XII](../12-from-rest-to-rest) prescribes the word between two instants of rest.
+
 **Read the paper: [paper/paper.pdf](paper/paper.pdf)** (6 pages).
 
-**Play with it: [the three-body clock](https://dubrzr.github.io/three-body-proofs/)**, an interactive page for everyone (in French). Compose a
-word on the keypad and watch three bodies dance it, or drop three bodies on a map of chaos. It also presents the nine other results of this
-repository.
+**Play with it: [the three-body clock](https://dubrzr.github.io/three-body-proofs/en/)**, an interactive page for everyone (also
+[in French](https://dubrzr.github.io/three-body-proofs/)). Compose a word on the keypad and watch three bodies dance it, or drop three bodies on
+a map of chaos. It also presents the eleven other results of this repository.
 
 ## Status, 24 December 2026
 

@@ -1,0 +1,125 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Brake orbits of three equal masses realizing every reduced syzygy word},pdfauthor={Julien Dubiel},pdfkeywords={three-body problem, brake orbit, free-fall orbit, syzygy sequence, periodic orbit, symbolic dynamics, computer-assisted proof, Coq}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\code}[1]{\texttt{#1}}
+\title[Brake orbits realizing every reduced word]{Brake orbits of three equal masses\\ realizing every reduced syzygy word}
+\author{Julien Dubiel}
+\date{25 December 2026. Preliminary version, not peer reviewed.}
+\subjclass[2020]{70F07, 37B10, 37C27, 65G20, 68V15}
+\emergencystretch=2em
+\begin{document}
+\begin{abstract}
+Three equal masses are released at rest in the plane and attract each other by Newton's law. We show that, for every finite word $u$ in the letters $1,2,3$, there is a collision-free periodic solution which is at rest at two consecutive instants, and whose syzygies in between write a word that becomes $u$ when pairs of equal neighbours are erased. In the same sense, and up to a fixed tail, every infinite word is followed by a solution that starts at rest. We also show that there are infinitely many periodic brake orbits without collision, with exactly $265+16n$ syzygies between two consecutive brakes for every $n\geq0$, that their number grows at least exponentially along a progression, and that uncountably many brake orbits are bounded and never periodic. The last two statements answer, for equal masses, two of the questions asked by Hristov, Hristova, Montgomery and Trettel in December 2026. The proofs are computer assisted and checked by the Coq proof assistant.
+\end{abstract}
+\maketitle
+\vspace{-1.2em}
+\begin{center}\fbox{\begin{minipage}{.93\textwidth}\small\smallskip
+\textbf{Who did what.} The mathematics, the programs, the Coq development and this text were produced by Claude, an artificial intelligence (Claude Opus~5.6, Anthropic), at the request and under the direction of Julien Dubiel, who publishes this work and answers for it. No specialist has reviewed it yet. Corrections are welcome. This note uses the notation and the results of \cite{X}.\smallskip
+\end{minipage}}\end{center}
+
+\section{Statements}
+
+Three bodies of mass $1$ move in the plane under Newton's law, with centre of mass at rest. A \emph{brake instant} is an instant at which the three velocities vanish, and a \emph{brake orbit} is a solution which has one. Its angular momentum is zero and its energy negative. If $q$ is at rest at the time $0$, then $q(-t)=q(t)$, by uniqueness. If it is also at rest at the time $P>0$, then $q(P+t)=q(P-t)$, so $q$ is periodic, of period $2P$: the bodies go back and forth between two triangles.
+
+A \emph{syzygy} of type $k$ is an instant at which the bodies lie on a line with body $k$ strictly between the two others. The sign of the area of the triangle $123$ says in which hemisphere of the shape sphere the motion is; it changes at each syzygy of the solutions below. All of them are free of collisions.
+
+\begin{theorem}\label{word}
+Choose a hemisphere. \textup{(a)} Let $u$ be a finite word in the letters $1,2,3$, possibly empty, and let $N\geq0$. There are a solution $q$ and a time $P>0$ such that $q$ is at rest at the times $0$ and $P$ and at no time in between, $q(0)$ is in the chosen hemisphere, and the syzygies of $q$ between $0$ and $P$, at least $N$ in number, write a word that becomes $u$ by erasing pairs of equal neighbours.
+
+\textup{(b)} Let $u_0,u_1,\dots$ be an infinite sequence of letters. There are a solution $q$, at rest at the time $0$ in the chosen hemisphere, and integers $k_0<k_1<\cdots$, such that for every $n\geq0$ the first $k_n$ syzygies after the time $0$ write a word that becomes $u_0u_1\cdots u_{n-1}\,g^{-1}$ by erasing pairs of equal neighbours, where $g$ is a fixed word of $135$ letters. If $u_i\neq u_{i+1}$ for all $i$, then $q$ is never at rest again.
+\end{theorem}
+
+Two equal neighbours correspond to two passages that can be undone by a deformation without collision. So, by (a), every homotopy class of paths in the shape sphere minus the three binary collisions, whose end points are free to move in the open hemispheres, is drawn by half a period of a periodic brake orbit. The whole period goes there and back: its class as a loop is trivial. In (b), the construction gives $k_{n+1}-k_n\leq3761$. So, when $u_i\neq u_{i+1}$ for all $i$, the first letters of the reduced word settle one after the other, and they are those of $u$. This last remark is not part of the statement checked by Coq.
+
+Without erasing, the statement would be false: by result~I of the same repository, each body is in the middle at least once between two consecutive brake instants. So a word like $1212$ can only be obtained by erasing.
+
+\begin{theorem}\label{many}
+\textup{(a)} For every $n\geq0$ there is a periodic brake orbit with exactly $265+16n$ syzygies between two consecutive brake instants.
+\textup{(b)} Let $N(k)$ be the number of periodic brake orbits with $k$ syzygies between two consecutive brake instants, up to similarity. Then $N(265+578m)\geq2^m$ for every $m\geq0$.
+\end{theorem}
+
+\begin{theorem}\label{bounded}
+There is a constant $M$ such that, for every infinite sequence $e=(e_0,e_1,\dots)$ of non-negative integers, there is a solution $q_e$, at rest at the time $0$ and of energy $-1$, whose coordinates stay between $-M$ and $M$ for all times, and whose syzygies after the time $0$ group into packets of $265+16e_0$, $265+16e_1$, \dots\ syzygies: a packet ends when the same body is in the middle twice in a row. If $q_e$ is at rest a second time, then $e$ is periodic. The initial triangles of the solutions $q_e$ which are never at rest again have uncountably many shapes.
+\end{theorem}
+
+So there are infinitely many periodic brake orbits without collision, and there are bounded brake orbits which are not periodic. These are the first and the third of the seven questions of \cite{HHMT}, for equal masses; the authors expected both answers. Coq also checks that, arbitrarily close to the initial triangle of each $q_e$, there are both a periodic brake orbit and a bounded one which is never periodic, and that a single bounded brake orbit comes back, at arbitrarily late times and as closely as wanted, to each of the orbits of Theorem~\ref{many}~(a), up to a rotation and a relabelling.
+
+The second question of \cite{HHMT} is whether every periodic brake orbit is linearly unstable. The answer is yes for the orbits of Theorem~\ref{many}~(a) and~(b) that we construct and for the periodic orbits among the $q_e$: at fixed energy and angular momentum, and up to rotations, their four Floquet multipliers satisfy $|\lambda|\geq(64/63)^{2k}$ or $|\lambda|\leq(63/64)^{2k}$, where $k$ is the number of syzygies between two brakes. This is proved by hand from the contraction constant $63/64$ of Lemma~\ref{chain}, which Coq checks. The same proof applies to Theorem~\ref{word}~(a).
+
+\subsection*{Context} Brake orbits of three bodies are also called free-fall orbits. In the isosceles problem, where the motions have binary collisions, Moeckel, Montgomery and Venturelli \cite{MMV} obtained periodic brake orbits from a study of the map from the brake to the first syzygy, and Chen \cite{Ch} proved that there are infinitely many. Without collision, Li and Liao \cite{LL} computed $30$ periodic brake orbits for equal masses, and Hristov, Hristova, Dmitra\v{s}inovi\'c and Tanikawa \cite{HHDT} found $12{,}409$. We know of no earlier proof that there are infinitely many collision-free ones, nor of a result which prescribes their reduced words (search of 25 December 2026). We could read \cite{HHMT} only through excerpts: the questions quoted above come from them. A computation with rigorous error bounds, not checked by Coq and available in the same repository, gives a collision-free periodic brake orbit for every number $k\geq17$ of syzygies between two brakes.
+
+\section{Chains that stop}
+
+We use the objects of \cite[Section~2]{X}. A hyperbolic periodic orbit, the merry-go-round, has a state $p$ at a syzygy, with body $3$ in the middle. Around it there is a network of $414$ certified links, which are flights from one syzygy to the next. A \emph{chain} is a sequence of links such that each one starts in the box where the previous one ends.
+
+\begin{lemma}[{\cite[Lemma~6]{X}}]\label{chain}
+For every chain indexed by $\Z$ there is one and only one sequence of states and flight times which solves the equations of all its links. It is followed by a solution of the three-body problem, defined for all times. It is the fixed point of a map that contracts distances by the factor $63/64$.
+\end{lemma}
+
+The network is invariant under time reversal: to each link corresponds the link which runs it backwards. Four paths starting at $p$ are used below: the lap $T$, of $16$ links, the passage through rest $F$, of $265$ links, and two figures $A$ and $B$ of $272$ and $274$ links. The first two come back to $p$. The last two end at the image of $p$ in a mirror; what follows them is then replaced by its mirror image. The path $F$ is made of a path $\varphi$ of $132$ links, of one link $b$ which is its own reversal, and of $\varphi$ run backwards. The type of a link $b$ is the same at both ends: it is the only flight of the network between two syzygies with the same body in the middle.
+
+\begin{lemma}\label{two}
+Let $W$ be a chain from $p$ to $p$, and let $H=\varphi^{-1}\,W\,\varphi$. The solution that follows the periodic chain $\cdots b\,H\,b\,H^{-1}\,b\,H\,b\,H^{-1}\cdots$ is at rest in the middle of each link $b$ shown here.
+\end{lemma}
+\begin{proof}
+The chain is symmetric about each of these links $b$. Run the solution backwards from the middle of $b$: the states met form a sequence that solves the equations of the same chain. For the links that come in pairs this is the definition of the reversed link. For $b$ it requires a converse, which Coq checks too: a flight between its two boxes, whose duration lies in the prescribed interval, solves the equations of $b$. By the uniqueness in Lemma~\ref{chain}, the solution satisfies $q(s-t)=\rho\,q(s+t)$, where $s$ is the middle of the flight and $\rho$ a rotation. At $t=0$ the triangle, which is not degenerate, is fixed by $\rho$, so $\rho=\id$, and the velocities vanish.
+\end{proof}
+
+With $W=T^n$ this gives $1+132+16n+132=265+16n$ syzygies between two brakes, that is Theorem~\ref{many}~(a). With $W=T^{e_0}FT^{e_1}F\cdots$ one dictates the numbers of syzygies between the links $b$; this gives the solutions of Theorem~\ref{bounded}, which are bounded because the boxes are finitely many.
+
+\begin{lemma}\label{gap}
+Consider the intervals between consecutive links of type $b$ in $b\,H\,b$. If one of their lengths occurs only once, the solution of Lemma~\ref{two} is not at rest between the two brakes given by the ends of $b\,H\,b$.
+\end{lemma}
+\begin{proof}
+At a rest, the motion is its own reversal. It is not a syzygy, otherwise the bodies would stay on a line. So the sequence of the types of the syzygies is symmetric about the middle of a flight, whose two ends have the same type: this flight is a link $b$. Count the places along the chain in links, with the two brakes at the places $0$ and $h$. The set of the places of the links $b$ is symmetric about $0$ and $h$, and also about the place $i$ of the third rest, with $0<i<h$. Let $I$ be the interval whose length occurs only once, and $m$ its centre, $0<m<h$. The intervals of the same length along the whole chain are the images of $I$ under the symmetries about $0$ and $h$; their centres are the numbers $\pm m+2kh$, $k\in\Z$. The symmetry about $i$ sends $I$ to one of them, so $2i-m=\pm m+2kh$, that is $i=m+kh$ or $i=kh$. The second case is excluded, and the first one gives $i=m$, which is not possible since there is no link $b$ inside $I$.
+\end{proof}
+
+For Theorem~\ref{many}~(b), take the exponents $0$, then $m$ blocks chosen among $1,2$ and $2,1$. The intervals have $265$ links, once, then $281$ and $297$ links, $m$ times each. Lemma~\ref{gap} applies, and there are $265+578m$ syzygies between two brakes. These $2^m$ choices give orbits which are not similar to each other: the first interval has $265$ links when the orbit is read from one of the two brakes, and at least $281$ when it is read from the other one, so the syzygies tell which brake is the first, and then what the blocks are.
+
+\section{Every word}
+
+Let $\Gamma=(\Z/2*\Z/2*\Z/2)\rtimes S_3$, where a permutation acts on the letters. A path in the network has an element $(v,\sigma)$ in $\Gamma$: $v$ is the word of its syzygies, the first one excluded, and $\sigma$ the relabelling of the bodies. When paths are chained their elements are multiplied, and the unique reduced form of a word is reached by erasing alone. By \cite[Proposition~5]{X} there are paths $X_1,X_2,X_3$, made of $A$, $B$, $F$ and $T$, with elements $g\,a\,g^{-1}$ for $a=1,2,3$, where $g$ is a fixed word of $135$ letters. Each of them contains an odd number of figures $A$ and $B$, so it goes from $p$ to its mirror image. The path $S=X_3\,T^{17}F$ has the element $g\,(1\,2)\,g^{-1}$: up to the conjugation by $g$, it only exchanges two bodies. It also goes from $p$ to its mirror image.
+
+\begin{proof}[Proof of Theorem~\ref{word}]
+Between two brakes, the solution of Lemma~\ref{two} writes the word $\bar\varphi\,W\,\varphi$, where $\bar\varphi$ is the word of the path that leaves the brake. Let $u$ be any word. Put $W=X_{v_1}\cdots X_{v_l}$, followed by $S$ if $l$ is odd, with the word
+\[ v=d\;u\;\sigma(d'),\qquad d=(\bar\varphi\,g)^{-1},\quad d'=(g^{-1}\varphi)^{-1}, \]
+where $\sigma$ is the relabelling at the end of $W$: it is $\id$ or $(1\,2)$ according to the parity of $l$. The number of mirror images is even, so $W$ ends at $p$, and
+\[ \bar\varphi\;\bigl(g\,v\,\sigma(g^{-1})\bigr)\;\sigma(\varphi)=u . \]
+Erasing pairs of equal neighbours leads from the word of the syzygies to $u$. Every $X_a$ starts with $A$ and ends with $F$, and in between one goes from a link $b$ to the next one through $A$, $B$ or $T^{17}$. So the intervals between consecutive links $b$ have $265+272=537$ or $265+274=539$ links, except the last one, which has $265$. By Lemma~\ref{gap}, there is no other brake. For at least $N$ syzygies, add $2N$ letters $1$ at the end of $u$. The two hemispheres are exchanged by a reflection of the plane. This proves (a).
+
+For (b), one follows after the link $b$ the infinite chain $\varphi^{-1}X_{d_1}\cdots X_{d_j}X_{u_0}X_{u_1}\cdots$, where $d_1\cdots d_j=d$, and before $b$ the same chain backwards. The solution is at rest in the middle of $b$, and at the end of $X_{u_{n-1}}$ its syzygies have written $\bar\varphi\,g\,d\,u_0\cdots u_{n-1}\,g^{-1}$. A second rest would make the sequence of the syzygies periodic, each period being a word followed by its reversal. The lengths of the reduced words of the first syzygies would be bounded; but they grow when $u$ has no two equal neighbours.
+\end{proof}
+
+\begin{remark}
+The words $d$ and $d'$ have $268$ and $35$ letters once reduced, and a letter of $v$ costs $537$, $1613$ or $3761$ syzygies. These orbits are extremely long: for $u$ empty there are $578{,}998$ syzygies between two brakes. The Coq development starts $W$ with a further detour $T^MFT^{M+1}FT$, whose element is trivial, and uses its longest interval instead of the shortest one; its orbits are longer still. The theorem says that no reduced word is excluded. It does not say which ones are written by short orbits. Short examples exist in simulations: two orbits, with $7$ and $27$ syzygies between two brakes, both reduce to $3212313$.
+\end{remark}
+
+\section{What Coq checks}
+
+Theorem~\ref{word} is made of the statements \code{from\_rest\_to\_rest} and \code{from\_rest\_for\_ever} of the file \code{EveryBrake.v}. With \code{AllFamilies.v} from \cite{X}, this file defines every notion from the real numbers and the derivative. The proof takes seven short files, and relies on the certified flights of \cite{X}. The other theorems are in the folder of the repository devoted to bodies dropped at rest: \code{ChuteLibre9.v} for Theorem~\ref{many}~(a), \code{Expo9.v} for (b), \code{DicteeLibre9.v}, \code{Bornes9.v} and \code{Continuum9.v} for Theorem~\ref{bounded}, \code{Dense9.v} and \code{Univers9.v} for the two complements which follow it. In (b), Coq builds the $2^m$ orbits and proves that they can be told apart by their syzygies; that they are therefore not similar is the remark made by hand after Lemma~\ref{gap}. The axioms are those listed in \cite{X}.
+
+A simulation in floating point, without boxes, was also made. It tests the two rests, not the choice of a word: for $W=AB$, the solution of the closed chain has $811$ syzygies between two brakes, none of which is erased, and all velocities are below $10^{-10}$ at both of them. The words of Theorem~\ref{word} were recomputed by an independent program, for $70$ words $u$.
+
+\subsection*{Limits} The masses are equal, all the periodic orbits constructed here are linearly unstable, and the constant $M$ of Theorem~\ref{bounded} is not explicit.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{X} J.~Dubiel, \emph{Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum}, 2026, \href{https://github.com/Dubrzr/three-body-proofs}{github.com/Dubrzr/three-body-proofs}.
+\bibitem{Ch} N.-C.~Chen, \emph{Periodic brake orbits in the planar isosceles three-body problem}, Nonlinearity \textbf{26} (2013), 2875--2898.
+\bibitem{HHDT} I.~Hristov, R.~Hristova, V.~Dmitra\v{s}inovi\'c, K.~Tanikawa, \emph{Three-body periodic collisionless equal-mass free-fall orbits revisited}, Celest. Mech. Dyn. Astron. \textbf{136} (2024), 7. \href{https://arxiv.org/abs/2308.16159}{arXiv:2308.16159}.
+\bibitem{HHMT} I.~Hristov, R.~Hristova, R.~Montgomery, S.~Trettel, \emph{Surveying three-body brake orbits}, 18 December 2026, \href{https://arxiv.org/abs/2612.31057}{arXiv:2612.31057}.
+\bibitem{LL} X.~Li, S.~Liao, \emph{Collisionless periodic orbits in the free-fall three-body problem}, New Astronomy \textbf{70} (2019), 22--26. \href{https://arxiv.org/abs/1805.07980}{arXiv:1805.07980}.
+\bibitem{MMV} R.~Moeckel, R.~Montgomery, A.~Venturelli, \emph{From brake to syzygy}, Arch. Ration. Mech. Anal. \textbf{204} (2012), 1009--1060. \href{https://arxiv.org/abs/1109.1089}{arXiv:1109.1089}.
+\end{thebibliography}
+\end{document}
