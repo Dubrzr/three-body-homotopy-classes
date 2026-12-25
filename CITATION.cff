@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 title: "Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum"
 message: "If you use this work, please cite it as below."
-type: article
+type: software
 authors:
   - family-names: Dubiel
     given-names: Julien
@@ -29,3 +29,13 @@ abstract: >-
   Open Questions for the N-Body Problem". The proof is computer assisted and checked by Coq. The mathematics, the programs, the Coq development
   and the text were produced by Claude (Claude Opus 5.6, Anthropic), at the request and under the direction of Julien Dubiel. Preliminary
   version, not peer reviewed.
+preferred-citation:
+  type: unpublished
+  title: "Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum"
+  authors:
+    - family-names: Dubiel
+      given-names: Julien
+  year: 2026
+  month: 12
+  url: "https://github.com/Dubrzr/three-body-homotopy-classes"
+  notes: "Mathematics, programs and Coq proof produced by Claude (Anthropic). Preliminary version, not peer reviewed."
