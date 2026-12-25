@@ -20,8 +20,8 @@ For equal masses, this answers Open Problem 1 of Moeckel and Montgomery, *Realiz
 
 **Read the paper: [paper/paper.pdf](paper/paper.pdf)** (6 pages).
 
-**Play with it: [the three-body clock](https://dubrzr.github.io/three-body-homotopy-classes/)**, an interactive page for everyone (in French). Compose a
-word on the keypad and watch three bodies dance it, or drop three bodies on a map of chaos. It also presents nine related results, with their proofs to
+**Play with it: [the three-body clock](https://dubrzr.github.io/three-body-homotopy-classes/en/)**, an interactive page for everyone (also
+[in French](https://dubrzr.github.io/three-body-homotopy-classes/)). Compose a word on the keypad and watch three bodies dance it, or drop three bodies on a map of chaos. It also presents nine related results, with their proofs to
 download.
 
 ## Status, 24 December 2026
