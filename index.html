@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>L'horloge des trois corps</title>
 <meta name="description" content="Trois astres de même masse s'attirent, et leur danse est chaotique. Composez une famille de danses, n'importe laquelle : elle existe, et vous la voyez dansée. Dix résultats sur le problème à trois corps, avec films, carte du chaos à toucher, démonstrations et preuves vérifiées par Coq.">
-<link rel="canonical" href="https://dubrzr.github.io/three-body-homotopy-classes/">
-<link rel="alternate" hreflang="fr" href="https://dubrzr.github.io/three-body-homotopy-classes/"><link rel="alternate" hreflang="en" href="https://dubrzr.github.io/three-body-homotopy-classes/en/"><link rel="alternate" hreflang="x-default" href="https://dubrzr.github.io/three-body-homotopy-classes/en/">
+<link rel="canonical" href="https://dubrzr.github.io/three-body-proofs/">
+<link rel="alternate" hreflang="fr" href="https://dubrzr.github.io/three-body-proofs/"><link rel="alternate" hreflang="en" href="https://dubrzr.github.io/three-body-proofs/en/"><link rel="alternate" hreflang="x-default" href="https://dubrzr.github.io/three-body-proofs/en/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Ccircle cx='16' cy='8.5' r='4.6' fill='%23f2a010'/%3E%3Ccircle cx='8.5' cy='21.5' r='4.6' fill='%23c8102e'/%3E%3Ccircle cx='23.5' cy='21.5' r='4.6' fill='%231240be'/%3E%3C/svg%3E">
-<meta property="og:type" content="article"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://dubrzr.github.io/three-body-homotopy-classes/">
+<meta property="og:type" content="article"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://dubrzr.github.io/three-body-proofs/">
 <meta property="og:title" content="L'horloge des trois corps"><meta property="og:description" content="Composez une danse, n'importe laquelle : trois astres peuvent la danser. À toucher, à regarder, et prouvé.">
-<meta property="og:image" content="https://dubrzr.github.io/three-body-homotopy-classes/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Trois astres et leurs trajectoires, sur fond noir">
+<meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Trois astres et leurs trajectoires, sur fond noir">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(polices/alegreya-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -593,7 +593,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
    <p class="idees">Essayez aussi <button type="button" data-u="123123">le huit</button>, <button type="button" data-u="2323">2, 3, 2, 3</button> ou <button type="button" data-u="12123123">la plus rebelle</button>.</p>
   </div>
   <p>À chaque alignement, on note le numéro de l'astre du milieu. Quand le même revient deux fois de suite, on efface les deux. Ce qui reste, c'est la famille. Il y en a une infinité, et Montgomery demande si toutes se dansent. À masses égales, la réponse est oui.</p>
-  <p>Pour les spécialistes, l'article en anglais, la preuve Coq complète et un programme de contrôle sont dans <a href="https://github.com/Dubrzr/three-body-homotopy-classes">un dépôt public</a>.</p>
+  <p>Pour les spécialistes, l'article en anglais, la preuve Coq complète et un programme de contrôle sont dans <a href="https://github.com/Dubrzr/three-body-proofs">un dépôt public</a>.</p>
   <p>Tout repose sur le manège du résultat VI et sur trois morceaux : deux figures, A et B, et l'arrêt du résultat IX.</p>
   <p><strong>L'arrêt sert de gomme.</strong> Les astres se figent, à un cheveu près, puis refont le chemin à l'envers, et tout ce qu'ils viennent d'écrire s'efface. Mais une figure suivie de la gomme laisse une trace, au bout d'un détour. Avec la figure A, c'est un 3. Avec la figure B, c'est 3, 1, 3. En enchaînant ces morceaux dans le bon ordre, les détours s'effacent à leur tour, et il reste à volonté un 1, un 2 ou un 3. C'est un alphabet, et avec un alphabet on écrit tout.</p>
   <p>Ces danses sont longues. Un 3 coûte 537 alignements, un 1 en coûte 1 613, un 2 en coûte 3 761, et presque tous s'effacent. Le film est abrégé : autour de chaque figure, il fait deux tours de manège, là où la preuve en fait huit.</p>
@@ -1074,7 +1074,7 @@ Theorem conjecture_1_fausse :
  </div></details>
  <p class="fin">L'animation du haut est calculée par votre appareil, avec trois masses égales. Les films et les dessins ont été calculés d'avance. Celui du résultat VI n'utilise que deux morceaux, un tour et une figure, mis bout à bout : à cette échelle, la différence avec un vrai mouvement ne se voit pas. Celui du résultat X est fait de la même façon, avec quatre morceaux. Ceux des résultats VII et IX sont calculés en direct. Quand des astres se frôlent, le temps ralentit.</p>
  <p class="fin">La carte des départs compte 443 700 départs calculés d'avance, un par point, et leur image dans un miroir pour l'autre moitié. Les deux vues grossies en comptent 90 000 chacune. Les films qu'elle lance sont calculés par votre appareil. Dans la poussière, le film et la couleur peuvent se contredire : un écart bien plus petit qu'un point suffit à tout changer. L'idée d'une telle carte n'est pas nouvelle : <a href="https://arxiv.org/abs/0805.2844">un article de 2008</a> en montre, avec le même aspect fractal.</p>
- <p class="fin">Preuves, vérifications et dessin : Claude Opus 5.6, du 22 au 24 décembre 2026. Les questions, les relances et la mise en ligne sont de Julien Dubiel. Pour signaler une erreur ou poser une question, ouvrez <a href="https://github.com/Dubrzr/three-body-homotopy-classes/issues">un message sur le dépôt</a>.</p>
+ <p class="fin">Preuves, vérifications et dessin : Claude Opus 5.6, du 22 au 24 décembre 2026. Les questions, les relances et la mise en ligne sont de Julien Dubiel. Pour signaler une erreur ou poser une question, ouvrez <a href="https://github.com/Dubrzr/three-body-proofs/issues">un message sur le dépôt</a>.</p>
 </section>
 <script>
 'use strict';

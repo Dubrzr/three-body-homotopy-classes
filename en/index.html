@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The three-body clock: every family of three-body dances exists</title>
 <meta name="description" content="Three bodies of equal mass attract each other, and their dance is chaotic. Compose a family of dances, any one: it exists, and you see it danced. Ten results on the planar three-body problem, with films, a map of chaos to touch, and proofs checked by Coq.">
-<link rel="canonical" href="https://dubrzr.github.io/three-body-homotopy-classes/en/">
-<link rel="alternate" hreflang="en" href="https://dubrzr.github.io/three-body-homotopy-classes/en/"><link rel="alternate" hreflang="fr" href="https://dubrzr.github.io/three-body-homotopy-classes/"><link rel="alternate" hreflang="x-default" href="https://dubrzr.github.io/three-body-homotopy-classes/en/">
+<link rel="canonical" href="https://dubrzr.github.io/three-body-proofs/en/">
+<link rel="alternate" hreflang="en" href="https://dubrzr.github.io/three-body-proofs/en/"><link rel="alternate" hreflang="fr" href="https://dubrzr.github.io/three-body-proofs/"><link rel="alternate" hreflang="x-default" href="https://dubrzr.github.io/three-body-proofs/en/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Ccircle cx='16' cy='8.5' r='4.6' fill='%23f2a010'/%3E%3Ccircle cx='8.5' cy='21.5' r='4.6' fill='%23c8102e'/%3E%3Ccircle cx='23.5' cy='21.5' r='4.6' fill='%231240be'/%3E%3C/svg%3E">
-<meta name="citation_title" content="Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum"><meta name="citation_author" content="Dubiel, Julien"><meta name="citation_publication_date" content="2026/12/24"><meta name="citation_pdf_url" content="https://dubrzr.github.io/three-body-homotopy-classes/en/every-homotopy-class.pdf"><meta name="citation_language" content="en">
-<meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:url" content="https://dubrzr.github.io/three-body-homotopy-classes/en/">
+<meta name="citation_title" content="Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum"><meta name="citation_author" content="Dubiel, Julien"><meta name="citation_publication_date" content="2026/12/24"><meta name="citation_pdf_url" content="https://dubrzr.github.io/three-body-proofs/en/every-homotopy-class.pdf"><meta name="citation_language" content="en">
+<meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:url" content="https://dubrzr.github.io/three-body-proofs/en/">
 <meta property="og:title" content="The three-body clock"><meta property="og:description" content="Compose a dance, any dance: three bodies can dance it. To touch, to watch, and proved.">
-<meta property="og:image" content="https://dubrzr.github.io/three-body-homotopy-classes/en/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Three bodies and their trajectories, on a black background">
+<meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/en/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Three bodies and their trajectories, on a black background">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../polices/alegreya-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -594,7 +594,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
    <p class="idees">Try also <button type="button" data-u="123123">the figure eight</button>, <button type="button" data-u="2323">2, 3, 2, 3</button> or <button type="button" data-u="12123123">the most rebellious one</button>.</p>
   </div>
   <p>At each alignment, write down the number of the body in the middle. When the same one comes twice in a row, erase both. What remains is the family. There are infinitely many, and Montgomery asks whether all of them can be danced. With equal masses, the answer is yes.</p>
-  <p>For specialists, the paper, the complete Coq proof and a checking program are in <a href="https://github.com/Dubrzr/three-body-homotopy-classes">a public repository</a>.</p>
+  <p>For specialists, the paper, the complete Coq proof and a checking program are in <a href="https://github.com/Dubrzr/three-body-proofs">a public repository</a>.</p>
   <p>Everything rests on the merry-go-round of result VI and on three pieces: two figures, A and B, and the stop of result IX.</p>
   <p><strong>The stop acts as an eraser.</strong> The bodies freeze, within a hair, then go back the same way, and everything they have just written is erased. But a figure followed by the eraser leaves a trace, at the end of a detour. With figure A, it is a 3. With figure B, it is 3, 1, 3. By chaining these pieces in the right order, the detours are erased in their turn, and what remains is a 1, a 2 or a 3, as you wish. It is an alphabet, and with an alphabet you can write anything.</p>
   <p>These dances are long. A 3 costs 537 alignments, a 1 costs 1,613, a 2 costs 3,761, and almost all of them are erased. The film is shortened: around each figure, it makes two turns of the merry-go-round, where the proof makes eight.</p>
@@ -613,7 +613,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
 
 <section class="bande" id="preuve">
  <h2>The proofs</h2>
- <p>For result X, the main one, there is <a href="every-homotopy-class.pdf">a paper in English</a>. Its complete Coq proof, with a program that checks everything again without Coq, is in <a href="https://github.com/Dubrzr/three-body-homotopy-classes">the public repository</a>.</p>
+ <p>For result X, the main one, there is <a href="every-homotopy-class.pdf">a paper in English</a>. Its complete Coq proof, with a program that checks everything again without Coq, is in <a href="https://github.com/Dubrzr/three-body-proofs">the public repository</a>.</p>
  <p>The written proofs of the other results are only <a href="../#preuve">in French</a> so far, on the original page. Their exact statements are in the abstract below, in English.</p>
 </section>
 
@@ -782,7 +782,7 @@ Theorem conjecture_1_fausse :
  </div></details>
  <p class="fin">The animation at the top is computed by your device, with three equal masses. The films and the drawings were computed in advance. The one of result VI uses only two pieces, a turn and a figure, put end to end: at this scale, the difference with a true motion cannot be seen. The one of result X is made in the same way, with four pieces. Those of results VII and IX are computed live. When bodies graze each other, time slows down.</p>
  <p class="fin">The map of starts contains 443,700 starts computed in advance, one per point, and their mirror image for the other half. The two magnified views contain 90,000 each. The films that it plays are computed by your device. In the dust, the film and the colour may contradict each other: a difference much smaller than a point is enough to change everything. The idea of such a map is not new: <a href="https://arxiv.org/abs/0805.2844">an article of 2008</a> shows some, with the same fractal look.</p>
- <p class="fin">Proofs, checks and drawings: Claude Opus 5.6, from 22 to 24 December 2026. The questions, the prompts and the publication are by Julien Dubiel. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-homotopy-classes/issues">an issue in the repository</a>.</p>
+ <p class="fin">Proofs, checks and drawings: Claude Opus 5.6, from 22 to 24 December 2026. The questions, the prompts and the publication are by Julien Dubiel. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue in the repository</a>.</p>
 </section>
 <script>
 'use strict';
