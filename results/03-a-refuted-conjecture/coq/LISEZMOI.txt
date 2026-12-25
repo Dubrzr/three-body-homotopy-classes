@@ -1,0 +1,42 @@
+L'horloge des trois corps : existence des deux ballets
+Preuve formelle en Coq 8.18, bibliotheques Coquelicot 3.4.1 et coq-bignums 9.0
+
+Theoreme A (BalletS.v). Trois masses egales, G = 1. Il existe un mouvement plan qui suit la loi de Newton a tout instant,
+  sans collision, de moment cinetique nul, d'energie negative, dont les trois distances sont periodiques, et dont les
+  alignements d'une periode sont exactement 1 2 3 3 2 3 3 2. En effacant les doublons il reste 1 2.
+  ballet_S               l'existence, avec la periode et la liste complete des alignements
+  conjecture_1           la conjecture 1 de l'article « Blow-up, homotopy and existence for periodic solutions of the
+                         planar three-body problem » (R. Montgomery), ecrite avec ces definitions
+  conjecture_1_fausse    sa negation, prouvee
+Theoreme B (BalletD.v). Masses 1, 1, 1/2 : meme chose, avec les alignements 1, 2, 1, 2... Le corps leger n'est jamais au milieu.
+  ballet_D, suite_1212, jamais_3
+
+Installer (Ubuntu 24.04) : sudo apt install coq libcoq-coquelicot libcoq-bignums
+Compiler d'abord le dossier theoreme-1 (sh verifier.sh, 20 minutes) : les definitions du mouvement viennent de la.
+Puis, dans ce dossier : sh verifier.sh   (environ 25 minutes sur deux coeurs, 1,5 Go de memoire libre)
+
+A relire en priorite, car Coq ne peut pas juger si un enonce dit ce qu'on croit :
+  theoreme-1/Mouvement2.v   mouvement, newton (loi de Newton), energie, moment
+  theoreme-1/Perm2.v        solution, type (qui est au milieu)
+  theoreme-1/Final2.v       solution_globale
+  Ballet.v                  tourne (apres le temps P, le triangle a seulement tourne)
+  BalletS.v                 realise_mot, reduit, conjecture_1, et les enonces
+  Enum.v                    sig (la suite periodique ecrite par un mot)
+
+Comment la preuve marche :
+  Num                       nombres remplaces par (centre, rayon), en entiers exacts, arrondis compris
+  Suite, Flot               series de Taylor du mouvement relatif : convergence, et vraie solution des equations de Newton
+  Code, Jets, Majo, Valeur  le calcul d'un pas, et la preuve que la vraie solution reste dans les boites
+  Pente, DJets, Passes      l'ecart entre deux trajectoires voisines, controle de bout en bout
+  Arc                       recollement des pas, avec la liste des alignements
+  Point                     point fixe : une trajectoire de la boite arrive exactement en position de symetrie
+  Bouts, BoutsOk, FinOk, Certif, Chaine   depart, arrivee, assemblage
+  Sym, Enum, Ballet         la symetrie prolonge le mouvement a tous les temps ; suite complete des alignements
+  DonS, DonD                donnees (pas de temps, etats intermediaires) : rien n'y est suppose, tout est recontrole
+  CalS_*, CalD_*            le calcul lui-meme, 54 tranches, 1759 pas pour A et 422 pour B
+
+Axiomes (Print Assumptions a la fin de BalletS.v et BalletD.v) : ceux des nombres reels de Coq, la logique classique,
+et les entiers machine de 63 bits, integres au noyau de Coq, avec leurs regles de calcul.
+
+Pieges essayes, tous refuses : un chiffre change dans un etat, une marge divisee par deux, une matrice fausse, le mauvais corps
+annonce au milieu, d'autres masses, et un depart decale de 8e-28 (tous les pas passent, mais l'arrivee n'est plus symetrique).

@@ -1,0 +1,27 @@
+2 375 BALLETS A TROIS MASSES EGALES, PROUVES UN PAR UN
+
+Trois masses egales dans le plan, loi de Newton (G = 1), moment cinetique nul. Chaque ligne de certificats.txt donne un ballet
+dont l'existence est demontree par un calcul en intervalles : une vraie solution, sans collision, periodique, passe a la distance
+indiquee (r, rmax) de l'etat ecrit. 2 373 viennent de l'atlas « Rosace des trois corps » (ballets.csv, avec 693 des 695 ballets
+publies par Li et Liao en 2017), les deux autres de Li et Liao sont dans liliao2.txt.
+
+certificats.txt   numero (ligne de ballets.csv, a partir de 0), nombre m d'alignements d'une demi-periode, lettres (corps du milieu),
+                  etat de depart (a, b) en double-double hexadecimal, rayon de la boite, T = demi-periode a l'energie -1 et son erreur,
+                  contr (contraction du test de Krawczyk, < 1), dmin (distance minimale certifiee entre deux corps)
+regu4.cpp, noyau.h, cert.h   le programme
+liliao2.csv, liliao2.txt     les deux ballets de Li et Liao absents de l'atlas
+
+La methode. Equations reduites et regularisees : distances r_ij = a_i^2 + a_j^2, temps dt = r12 r13 r23 dtau, energie -1, moment nul.
+Un ballet de ce type part d'un alignement symetrique (corps 3 au milieu exact, vitesses opposees) et atteint un autre alignement
+symetrique ; la symetrie fait le reste. Inconnues : les quatre coordonnees de chaque alignement. Chaque vol, d'un alignement au suivant,
+est integre par series de Taylor avec reste borne par une serie majorante, et sa derivee est calculee sur toute la boite. Le test de
+Krawczyk sur la chaine entiere donne une solution exacte. L'ordre des alignements et l'absence de collision sont controles sur tout le trajet.
+
+Refaire (x86-64 avec AVX2 et FMA, g++ ; environ deux heures sur un coeur) :
+  g++ -std=gnu++17 -O3 -march=native -ffp-contract=off -o regu4 regu4.cpp
+  ./regu4 ballets.csv 0 2373 1 > certificats.txt
+Ne pas compiler avec -ffast-math.
+
+Controles : periodes egales a celles du catalogue a 1e-13 pres ; un premier programme, ecrit sur les equations de Newton en coordonnees
+cartesiennes, a prouve independamment 319 de ces ballets, avec les memes periodes.
+Pas encore controle par Coq, pas encore relu par un specialiste.

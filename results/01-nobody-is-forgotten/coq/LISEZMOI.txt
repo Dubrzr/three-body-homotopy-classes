@@ -1,0 +1,29 @@
+L'horloge des trois corps, theoreme 1 (trois masses egales : aucun corps ne peut etre oublie)
+Preuve formelle en Coq 8.18, bibliotheque Coquelicot 3.4.1
+
+Installer (Ubuntu 24.04) : sudo apt install coq libcoq-coquelicot
+Compiler (environ 20 minutes, dont 18 pour Grand.v, 3 Go de memoire libre) : sh verifier.sh
+
+A relire en priorite, car Coq ne peut pas juger si un enonce dit ce qu'on croit :
+  Mouvement2.v   mouvement, newton (loi de Newton), energie, moment
+  Perm2.v        solution, type (qui est au milieu)
+  Final2.v       solution_globale, sol_nulle, bornee
+  Suites2.v      periodique, realise, et les enonces :
+                 chacun_son_tour      mouvement defini pour tout temps, energie negative : chacun passe au milieu
+                 chacun_a_l_infini    mouvement borne : chacun passe au milieu apres tout instant
+                 periodique_chacun    idem si les trois distances sont periodiques
+                 suite_sans_oubli     une suite qui oublie un symbole n'est pas realisee
+                 suite_2323, periodique_2323
+
+Controles :
+  Exemple.v   le triangle de Lagrange en expansion, solution connue depuis 1772, satisfait bien les definitions
+  Piege2.v    un certificat truque d'une seule unite est refuse
+
+Le reste :
+  Moteur, Psi, Donnees, Grand, Elim, Reel, Sous   l'inegalite cle sous forme polynomiale (matrice 6x6, six pivots, cinq cones)
+  Mecanique, Forme2, Etats2, Limite2, Continu2    dF/dt depuis les equations de Newton, y compris aux alignements
+  Taille2, Borne2, Bornee2                        majorations de F, viriel, mouvement borne
+  Croissance2, Loin2, Globale2                    excursions lointaines, mouvement defini pour tout temps
+Les seuls axiomes sont ceux des nombres reels et de la logique classique (Print Assumptions a la fin de Suites2.v).
+Second controle, par coqchk, des fichiers d'analyse (les gros calculs de Grand.v lui sont inaccessibles, faute de machine virtuelle) :
+  coqchk -norec Mecanique -norec Elim -norec Forme2 -norec Etats2 -norec Limite2 -norec Continu2 -norec Mouvement2 -norec Croissance2 -norec Perm2 -norec Taille2 -norec Borne2 -norec Bornee2 -norec Loin2 -norec Globale2 -norec Final2 -norec Suites2

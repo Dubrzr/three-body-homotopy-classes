@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-title: "Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum"
+title: "Three bodies, one AI, ten results: computer-assisted proofs on the planar three-body problem"
 message: "If you use this work, please cite it as below."
 type: software
 authors:
   - family-names: Dubiel
     given-names: Julien
 date-released: 2026-12-24
-url: "https://github.com/Dubrzr/three-body-homotopy-classes"
+url: "https://github.com/Dubrzr/three-body-proofs"
 license: MIT
 keywords:
   - three-body problem
@@ -23,12 +23,11 @@ keywords:
   - Coq
   - Rocq
 abstract: >-
-  Three equal masses move in the plane under Newton's law with zero angular momentum. We show that every free homotopy class of loops in the
-  shape sphere minus the three binary collisions is realized by a collision-free solution that is periodic up to a rotation. For equal masses,
-  this answers the case left open by Moeckel and Montgomery (2015), stated as Open Question 3.2 in the public draft of Montgomery's book "Four
-  Open Questions for the N-Body Problem". The proof is computer assisted and checked by Coq. The mathematics, the programs, the Coq development
-  and the text were produced by Claude (Claude Opus 5.6, Anthropic), at the request and under the direction of Julien Dubiel. Preliminary
-  version, not peer reviewed.
+  Ten results on the planar three-body problem, most of them for three equal masses and zero angular momentum, with their proofs. The main one:
+  every free homotopy class of loops in the shape sphere minus the three binary collisions is realized by a collision-free solution that is
+  periodic up to a rotation. For equal masses, this answers the case left open by Moeckel and Montgomery (2015). Seven results are checked by
+  Coq from Newton's equations, three by validated numerics. The mathematics, the programs, the Coq developments and the texts were produced by
+  Claude (Claude Opus 5.6, Anthropic), at the request and under the direction of Julien Dubiel. Preliminary version, not peer reviewed.
 preferred-citation:
   type: unpublished
   title: "Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum"
@@ -37,5 +36,5 @@ preferred-citation:
       given-names: Julien
   year: 2026
   month: 12
-  url: "https://github.com/Dubrzr/three-body-homotopy-classes"
+  url: "https://github.com/Dubrzr/three-body-proofs"
   notes: "Mathematics, programs and Coq proof produced by Claude (Anthropic). Preliminary version, not peer reviewed."

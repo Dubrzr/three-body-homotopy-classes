@@ -1,0 +1,20 @@
+L'horloge des trois corps : preuve formelle en Coq 8.18, bibliotheque Coquelicot 3.4.1
+
+Installer (Ubuntu 24.04) : sudo apt install coq libcoq-coquelicot
+Compiler, dans cet ordre (environ trois quarts d'heure, 3 Go de memoire libre) :
+  for f in Moteur Certificat Cle Quotients Red Calcul1 Calcul2 Det1 Det2 Lien Mecanique Forme Etat Limite Trajet Decroit Croissance Final; do coqc $f.v || break; done
+Second controle, par coqchk, des fichiers d'analyse (les gros calculs lui sont inaccessibles, faute de machine virtuelle) :
+  coqchk -norec Mecanique -norec Forme -norec Etat -norec Limite -norec Trajet -norec Decroit -norec Croissance -norec Final
+Piege.v verifie qu'un certificat truque est refuse.
+
+A relire en priorite, car Coq ne peut pas juger si un enonce dit ce qu'on croit :
+  Trajet.v   mouvement, newton (loi de Newton), energie, moment
+  Final.v    solution, type (qui est au milieu), realise, periodique
+             theoremes horloge, question1, question2
+
+Le reste :
+  Moteur      polynomes a coefficients entiers, tests de positivite prouves corrects
+  Cle, Red, Calcul1, Calcul2, Det1, Det2, Lien   l'inegalite cle sous forme polynomiale
+  Mecanique, Forme, Etat, Limite   dF/dt depuis les equations de Newton, y compris aux alignements
+  Decroit, Croissance   F le long d'une solution, taille au plus lineaire
+Les seuls axiomes sont ceux des nombres reels et de la logique classique (voir Print Assumptions a la fin de Final.v).

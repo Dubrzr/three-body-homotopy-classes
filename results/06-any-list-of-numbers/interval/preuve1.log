@@ -1,0 +1,75 @@
+boites de B, A et K : symetriques
+P : de B a A
+   corps 3 -> 1  d1=  0.819 d2=  0.909  tailles x 4e-06 3.51e-07  y 3.06e-06 2.97e-07
+   corps 1 -> 2  d1=  0.909 d2=  0.909  tailles x 8.59e-07 5.14e-07  y 3.76e-06 3.44e-07
+   corps 2 -> 3  d1=  0.909 d2=  0.909  tailles x 9.65e-07 6.84e-07  y 3e-06 3.84e-07
+   corps 3 -> 1  d1=  0.394 d2=  0.909  tailles x 4e-06 1.07e-06  y 1.03e-06 1.29e-07
+   corps 1 -> 3  d1=  0.909 d2=  0.448  tailles x 2.18e-06 1.5e-06  y 9.66e-07 4.37e-08
+   corps 3 -> 2  d1=  0.909 d2=  0.909  tailles x 1.93e-06 7.81e-07  y 1.42e-06 1.68e-07
+   corps 2 -> 1  d1=  0.821 d2=  0.909  tailles x 4e-06 1.38e-06  y 1.94e-06 1.25e-07
+   corps 1 -> 3  d1=  0.909 d2=  0.361  tailles x 2.36e-06 1.5e-06  y 1.4e-06 3.66e-08
+  arrivee en A : etirees >= 2.36e-06 1.5e-06 ; contractees <= 1.4e-06 3.66e-08 ; pires d1 d2 0.909 0.909
+Q : de la porte de sortie (boite de B) a K
+   corps 3 -> 1  d1=  0.909 d2=  0.909  tailles x 4.67e-07 3.16e-07  y 3.06e-06 2.97e-07
+   corps 1 -> 2  d1=  0.909 d2=  0.909  tailles x 1e-07 4.63e-07  y 3.76e-06 3.44e-07
+   corps 2 -> 3  d1=  0.909 d2=  0.909  tailles x 1.13e-07 6.16e-07  y 3e-06 3.83e-07
+   corps 3 -> 1  d1=  0.909 d2=  0.909  tailles x 1.08e-06 9.66e-07  y 1.03e-06 1.29e-07
+   corps 1 -> 3  d1=  0.909 d2=  0.498  tailles x 5.88e-07 1.5e-06  y 9.65e-07 4.36e-08
+   corps 3 -> 2  d1=  0.909 d2=  0.909  tailles x 5.19e-07 7.81e-07  y 1.42e-06 1.67e-07
+   corps 2 -> 1  d1=  0.909 d2=  0.909  tailles x 1.19e-06 1.38e-06  y 1.94e-06 1.24e-07
+   corps 1 -> 3  d1=  0.909 d2=  0.361  tailles x 7.04e-07 1.5e-06  y 1.4e-06 3.6e-08
+   corps 3 -> 2  d1=  0.909 d2=  0.275  tailles x 9.32e-07 1.5e-06  y 2.26e-06 1.26e-08
+   corps 2 -> 1  d1=  0.909 d2=  0.707  tailles x 6.49e-07 1.5e-06  y 9.4e-07 6.81e-09
+   corps 1 -> 3  d1=  0.909 d2=  0.909  tailles x 4.22e-07 3.73e-07  y 1.02e-06 1.25e-08
+   corps 3 -> 2  d1=  0.909 d2=  0.909  tailles x 4.31e-07 1.05e-06  y 1.78e-06 4.2e-09
+   corps 2 -> 3  d1=  0.909 d2=  0.456  tailles x 1.2e-06 1.5e-06  y 1.78e-07 2.99e-09
+   corps 3 -> 1  d1=  0.909 d2=  0.909  tailles x 1.43e-06 1.29e-06  y 1.51e-07 2.15e-09
+   corps 1 -> 2  d1=  0.909 d2=  0.909  tailles x 1.11e-06 1.06e-06  y 6.71e-07 1.4e-09
+   corps 2 -> 3  d1=  0.909 d2=  0.401  tailles x 1.32e-06 1.5e-06  y 5.48e-07 3.84e-09
+   corps 3 -> 1  d1=  0.909 d2=  0.909  tailles x 1.54e-06 5.27e-07  y 4.41e-07 1.15e-09
+   corps 1 -> 2  d1=  0.909 d2=  0.909  tailles x 3.31e-07 7.72e-07  y 5.41e-07 1.34e-09
+   corps 2 -> 3  d1=  0.909 d2=  0.909  tailles x 3.72e-07 1.03e-06  y 4.33e-07 1.49e-09
+   corps 3 -> 1  d1=  0.909 d2=  0.847  tailles x 3.55e-06 1.5e-06  y 1.49e-07 5.5e-10
+   corps 1 -> 3  d1=  0.909 d2=  0.321  tailles x 1.94e-06 1.5e-06  y 1.39e-07 2.11e-10
+   corps 3 -> 2  d1=  0.909 d2=  0.909  tailles x 1.71e-06 7.81e-07  y 2.04e-07 8.75e-10
+   corps 2 -> 1  d1=  0.909 d2=  0.909  tailles x 3.93e-06 1.38e-06  y 2.8e-07 6.89e-10
+   corps 1 -> 3  d1=  0.909 d2=  0.361  tailles x 2.32e-06 1.5e-06  y 2.02e-07 3.88e-10
+   corps 3 -> 2  d1=  0.909 d2=  0.275  tailles x 3.08e-06 1.5e-06  y 3.27e-07 1.94e-10
+   corps 2 -> 1  d1=  0.909 d2=  0.707  tailles x 2.14e-06 1.5e-06  y 1.36e-07 1.31e-10
+   corps 1 -> 3  d1=  0.909 d2=  0.909  tailles x 1.39e-06 3.72e-07  y 1.47e-07 2.4e-10
+   corps 3 -> 2  d1=  0.909 d2=  0.909  tailles x 1.42e-06 1.05e-06  y 2.57e-07 9.05e-11
+   corps 2 -> 3  d1=  0.909 d2=  0.456  tailles x 3.95e-06 1.5e-06  y 2.57e-08 1.64e-10
+   corps 3 -> 1  d1=  0.772 d2=  0.909  tailles x 4e-06 1.29e-06  y 2.18e-08 1.27e-10
+   corps 1 -> 2  d1=  0.909 d2=  0.909  tailles x 3.11e-06 1.06e-06  y 9.71e-08 1.06e-10
+   corps 2 -> 3  d1=  0.909 d2=  0.401  tailles x 3.69e-06 1.5e-06  y 7.93e-08 3.33e-10
+   corps 3 -> 1  d1=  0.843 d2=  0.909  tailles x 4e-06 5.27e-07  y 6.38e-08 1.15e-10
+   corps 1 -> 2  d1=  0.909 d2=  0.909  tailles x 8.57e-07 7.71e-07  y 7.84e-08 1.39e-10
+   corps 2 -> 3  d1=  0.909 d2=  0.909  tailles x 9.63e-07 1.03e-06  y 6.27e-08 1.74e-10
+   corps 3 -> 1  d1=  0.395 d2=  0.848  tailles x 4e-06 1.5e-06  y 2.14e-08 1.18e-10
+   corps 1 -> 3  d1=  0.909 d2=  0.321  tailles x 2.19e-06 1.5e-06  y 2.02e-08 8.79e-11
+   corps 3 -> 2  d1=  0.909 d2=  0.909  tailles x 1.93e-06 7.82e-07  y 2.99e-08 3.8e-10
+   corps 2 -> 1  d1=   0.82 d2=  0.909  tailles x 4e-06 1.38e-06  y 4.05e-08 3.58e-10
+   corps 1 -> 3  d1=  0.909 d2=  0.361  tailles x 2.37e-06 1.5e-06  y 3.02e-08 1.89e-10
+   corps 3 -> 2  d1=  0.909 d2=  0.277  tailles x 3.05e-06 1.5e-06  y 4.84e-08 2.64e-10
+   corps 2 -> 1  d1=  0.909 d2=  0.718  tailles x 2.04e-06 1.5e-06  y 1.99e-08 1.35e-10
+   corps 1 -> 3  d1=  0.909 d2=  0.909  tailles x 1.39e-06 3.71e-07  y 2.19e-08 1.38e-10
+   corps 3 -> 2  d1=  0.909 d2=  0.909  tailles x 1.45e-06 1.03e-06  y 3.73e-08 3.65e-10
+   corps 2 -> 3  d1=  0.896 d2=  0.465  tailles x 4e-06 1.5e-06  y 3.81e-09 2.06e-10
+   corps 3 -> 1  d1=  0.707 d2=  0.909  tailles x 4e-06 1.24e-06  y 3.14e-09 1.82e-10
+   corps 1 -> 2  d1=  0.909 d2=  0.909  tailles x 2.87e-06 1.06e-06  y 1.4e-08 6.16e-10
+   corps 2 -> 3  d1=  0.909 d2=  0.401  tailles x 2.96e-06 1.5e-06  y 1.21e-08 4.48e-10
+   corps 3 -> 1  d1=  0.869 d2=  0.909  tailles x 4e-06 5.49e-07  y 1.01e-08 5.62e-10
+   corps 1 -> 2  d1=  0.909 d2=  0.909  tailles x 1.02e-06 7.14e-07  y 1.13e-08 8.08e-10
+   corps 2 -> 3  d1=  0.909 d2=  0.909  tailles x 1.12e-06 9.33e-07  y 9.27e-09 6.47e-10
+   corps 3 -> 1  d1=  0.441 d2=  0.895  tailles x 4e-06 1.5e-06  y 2.42e-09 2.05e-10
+   corps 1 -> 3  d1= 0.0221 d2=  0.413  tailles x 5e-08 1.5e-06  y 4.1e-09 5.19e-10
+   corps 3 -> 2  d1=  0.909 d2=  0.912  tailles x 1.72e-08 8.92e-07  y 3.38e-10 5.53e-09
+   corps 2 -> 1  d1=  0.862 d2=  0.698  tailles x 5e-08 1.5e-06  y 2.63e-10 4.6e-09
+   corps 1 -> 3  d1=  0.475 d2=  0.913  tailles x 5e-08 1.29e-06  y 2.09e-10 2.6e-09
+   corps 3 -> 1  d1=  0.761 d2=  0.926  tailles x 5e-08 9.13e-07  y 7.59e-10 1.14e-09
+   corps 1 -> 2  d1=  0.513 d2=  0.584  tailles x 5e-08 1.5e-06  y 4.58e-10 5.73e-10
+   corps 2 -> 3  d1=  0.909 d2=  0.916  tailles x 4.99e-08 5.28e-07  y 5.95e-10 2.61e-09
+   corps 3 -> 1  d1=  0.909 d2=  0.913  tailles x 2.32e-08 1.08e-06  y 7.23e-10 2.2e-09
+   corps 1 -> 2  d1=  0.487 d2=  0.264  tailles x 5e-08 1.5e-06  y 1.33e-09 1.58e-09
+  arrivee en K : etirees >= 5e-08 1.5e-06 ; contractees <= 1.33e-09 1.58e-09 ; pires d1 d2 0.909 0.926
+PROUVE ; 69 vols, distances > 0.0703

@@ -1,0 +1,56 @@
+# Trois astres, une IA et dix résultats
+
+[English](README.md) | **Français**
+
+[![Trois astres sur leur ballet, et la suite de numéros qu'ils écrivent](page/apercu.jpg)](https://dubrzr.github.io/three-body-proofs/)
+
+**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient dix résultats sur cette question et ses voisines, avec leurs preuves. Ils ont été trouvés par une IA, Claude, en décembre 2026.
+
+| Vous êtes curieux | Vous êtes mathématicien |
+|---|---|
+| [Jouez avec les trois astres](https://dubrzr.github.io/three-body-proofs/) | [L'article, 6 pages](results/10-every-family/paper/paper.pdf) |
+| [Les dix résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
+| [Ce qui est sûr, et ce qui ne l'est pas](#ce-quil-faut-savoir-avant-dy-croire) | [Le dossier du résultat principal](results/10-every-family) |
+| | [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues) |
+
+## Les résultats
+
+Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro à chaque fois, on obtient une suite : 3, 1, 2, 3, 2… Presque tout ce qui suit parle de ces suites, pour trois masses égales et sans rotation d'ensemble.
+
+| | En une phrase | Contrôle | Niveau |
+|---|---|---|---|
+| [X](results/10-every-family) | **Toutes les familles existent.** Composez une suite, trois astres peuvent la danser. | Coq | 5 |
+| [III](results/03-a-refuted-conjecture) | Une danse que l'on croyait impossible existe. | Coq | 4 |
+| [VI](results/06-any-list-of-numbers) | Dictez n'importe quelle liste de nombres, un mouvement la récite. | Coq | 4 |
+| [VII](results/07-ever-farther-and-back) | Un astre peut partir de plus en plus loin, et toujours revenir. | calcul certifié | 4 |
+| [I](results/01-nobody-is-forgotten) | Aucun des trois ne peut éviter le milieu pour toujours. | Coq | 3 |
+| [IX](results/09-dropped-at-rest) | Lâchés sans élan, ils peuvent danser, s'arrêter ensemble et recommencer, d'une infinité de façons. | Coq | 3 |
+| [II](results/02-nobody-keeps-the-middle) | Aucun ne peut garder le milieu pour lui seul, sauf peut-être le plus léger. | Coq | 2 |
+| [V](results/05-nine-more-families) | Neuf danses courtes, dont l'existence est maintenant sûre. | calcul certifié | 2 |
+| [VIII](results/08-2375-catalogue-orbits) | 2 375 danses trouvées par ordinateur existent bel et bien. | calcul certifié | 2 |
+| [IV](results/04-a-light-body-can-be-forgotten) | S'il est deux fois plus léger, un astre peut éviter le milieu pour toujours. | Coq | 1 |
+
+Le niveau va de 1 à 6, où 6 mériterait un prix. C'est l'avis de l'IA, pas celui d'un spécialiste.
+
+## Ce qu'il faut savoir avant d'y croire
+
+- **Tout a été fait par une IA** : les mathématiques, les programmes, les preuves et ces textes sont de Claude (Claude Opus 5.6, Anthropic), à la demande de Julien Dubiel, qui les publie.
+- **Sept résultats sur dix sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
+- **Aucun mathématicien ne les a relus à ce jour.** Coq garantit que la conclusion découle des définitions. Il ne dit pas si ces définitions traduisent bien la question, ni si le résultat est nouveau.
+- **Le problème des trois corps n'est pas résolu.** Il n'existe toujours aucune formule utilisable.
+
+## Refaire les contrôles
+
+Chaque dossier de [`results/`](results) dit comment. Pour le résultat principal, en quelques minutes avec Python :
+
+```
+cd results/10-every-family
+python3 numerics/check.py 12 --save orbit.csv
+python3 numerics/replay.py orbit.csv
+```
+
+La preuve Coq complète est recompilée par les machines de GitHub : voir l'onglet [Actions](https://github.com/Dubrzr/three-body-proofs/actions).
+
+## Citer, réutiliser
+
+[`CITATION.cff`](CITATION.cff) donne la référence. Le code et les preuves sont sous licence MIT, l'article, les textes et les images sous licence CC BY 4.0.

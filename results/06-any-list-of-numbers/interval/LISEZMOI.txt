@@ -1,0 +1,23 @@
+Trois corps, masses egales, sans rotation d'ensemble : une infinite de familles, et un mouvement pour chaque suite d'entiers
+(resultat VI de la page « L'horloge des trois corps »)
+
+A LIRE         preuve.md        les enonces, la demonstration complete, ce qui etait connu, les limites
+LES DONNEES    boites.txt       les boites : centres, directions, tailles, en binaire exact
+LE CALCUL      preuve2.cpp      programme autonome, equations de Newton, intervalles maison. A lire en priorite.
+               preuve1.cpp      meme calcul avec la bibliotheque CAPD, equations reduites (alpha.h, trajet.h)
+               verif_champ.py   controle formel des equations de alpha.h (sympy)
+LES MOTS       mots.py          les suites d'alignements, pour tout n
+LES PIEGES     pieges.py        26 essais de triche, tous refuses
+CONTROLES      simulation.cpp   simulation directe du ballet n = 0, 33 chiffres, sans boites
+               recite.py        cherche numeriquement le mouvement qui recite une suite de chiffres (utilise vol.cpp)
+JOURNAUX       preuve1.log, preuve2.log, pieges.log
+
+Le plus court (une minute, un compilateur C++17 et Python suffisent) :
+  python3 mots.py
+  g++ -std=gnu++17 -O3 -march=native -ffp-contract=off -o preuve2 preuve2.cpp && ./preuve2 boites.txt
+La derniere ligne doit commencer par PROUVE. Ne pas ajouter -ffast-math : les arrondis ne seraient plus controles.
+
+Tout (trois minutes, avec CAPD, https://github.com/CAPDGroup/CAPD, revision 99f53fd) :
+  CAPD=/chemin/vers/capd-config sh compile.sh
+
+Rien ici n'est passe par Coq. Le raisonnement qui relie les 69 calculs aux theoremes est dans preuve.md, et se verifie a la main.

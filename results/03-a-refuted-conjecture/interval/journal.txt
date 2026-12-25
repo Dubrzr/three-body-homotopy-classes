@@ -1,0 +1,137 @@
+Sorties du 23 decembre 2026
+
+##### Programme 1 : ballet.py (Arb, 512 bits)
+(p : parametre de depart, vitesse, duree, dans l'unite ou la demi-longueur de la ligne de depart vaut 1)
+
+=== A. masses egales, famille 12
+newton 0 pas 238 correction 1.98e-05
+newton 1 pas 238 correction 1.04e-09
+newton 2 pas 238 correction 2.20e-22
+newton 3 pas 238 correction 2.04e-39
+newton 4 pas 238 correction 6.70e-82
+A m3 = 1.000000000 p = -0.96361463603026757640697245071212903144004639093942 5.3842237877755894349798393085658034483735335803382 1689.5758948310765763385669481250039682308182142500
+A : point, 2820 pas, |Phi| <= 8.22e-35, 221 s
+A : ||I - C DPhi|| <= 4.05e-03 ; image de Krawczyk / eps <= ['1.2e-06', '8.5e-05', '6.7e-01']
+A : PROUVE ; mot entre depart et arrivee : 233 ; arrivee 2 ; distances r13 r12 r23 a l arrivee ['202.20012', '201.36726', '0.83285894'] ; plus petite distance aux debuts de pas > 3.6385e-02 ; 483 s
+
+=== B. m3 = 1/2
+newton 0 pas 56 correction 2.75e-06
+newton 1 pas 56 correction 1.47e-17
+newton 2 pas 56 correction 5.07e-37
+newton 3 pas 56 correction 1.77e-70
+B m3 = 0.5000000000 p = -0.31727176866950512966036884639266419571372970640065 1.2242356136761703651913556750582601913567273260534 16.734995860831050846822066352421591528131532467612
+B : point, 703 pas, |Phi| <= 3.04e-41, 65 s
+B : ||I - C DPhi|| <= 2.92e-21 ; image de Krawczyk / eps <= ['3.6e-15', '2.6e-14', '4.7e-13']
+B : PROUVE ; mot entre depart et arrivee : 2 ; arrivee 1 ; distances r13 r12 r23 a l arrivee ['4.4538479', '5.8130608', '10.266909'] ; plus petite distance aux debuts de pas > 6.8273e-01 ; 130 s
+
+##### Programme 2 : CAPD
+(x1, L1 : depart ; x2, L2 : etat d'arrivee ; L est la demi-longueur de la ligne quand l'energie vaut -1.
+ La boite et l'image sont centrees sur le « centre certifie ».)
+
+=== A. masses egales, famille 12 (suite 1,2,3,3,2,3,3,2)
+approche x1=-0.96361463603011221 L1=0.020785934144264381 x2=-0.99176203313154943 L2=2.1014591834907357
+centre certifie x1=-0.96361463603026755071 L1=0.020785934143358781923 x2=-0.99176203312605436154 L2=2.1014591834876776137
+ecart au centre {[-1.4078e-13,1.3674e-13],[-1.0225e-13,1.0649e-13],[-3.1072e-14,3.1298e-14],[-2.8971e-14,2.8722e-14]}
+boite  {[-6.332e-13,6.332e-13],[-1.0201e-12,1.0201e-12],[-6.0963e-12,6.0963e-12],[-3.5817e-12,3.5817e-12]}
+image  {[-4.2476e-13,4.2469e-13],[-6.8516e-13,6.8496e-13],[-4.0932e-12,4.0943e-12],[-2.4055e-12,2.4049e-12]}  norme ponderee de I - C DG <= 0.0050068
+cote A : mot 2 puis section 3, annulations simples certifiees, aucun choc, distances > 0.0030452 0.00075631 0.040816
+cote B : mot 3 puis section 3, annulations simples certifiees, aucun choc, distances > 0.18422 0.017312 0.35629
+demi-periode : 1 | 233 | 2
+periode : 12332332 ; apres effacement des doublons : 12
+PROUVE
+=== B. m3 = 1/2, suite 1,2,1,2... sans rien effacer
+arrivee 1 : passage numero 1 de la section
+(le depart est sur la meme section)
+x=-0.317271768669504295 L=0.254638949457530794 k=0.853781878302662278
+centre : conditions d'arrivee {[-4.25024e-11, 4.24886e-11],[-7.62112e-11, 7.62421e-11]} temps regularise [4.72846, 4.72846]
+boite {[-2.04818e-09, 2.04818e-09],[-7.63917e-10, 7.63917e-10]}
+image de Krawczyk {[-1.16277e-10, 1.16268e-10],[-6.555e-10, 6.55532e-10]}
+I - C DF = {
+{[-0.00973108, 0.00973108],[-0.0393023, 0.0393023]},
+{[-0.0543858, 0.0543858],[-0.219638, 0.219638]}
+}
+r a l'arrivee [2.61435, 2.61436] [1.13412, 1.13412] [1.48023, 1.48023]
+valeurs exactes contenues : hamiltonien [-1.73902e-08, 1.73902e-08] moment [-5.77198e-08, 5.77198e-08]
+mot 2 (toutes les annulations certifiees, aucun choc) ; distances > 0.326164 0.173849 0.335428 ; 4672 morceaux
+PROUVE
+=== Autres familles, masses egales
+--- 13 (la meme que 12 a renumerotation pres, un autre ballet)
+approche x1=-0.96408201098673441 L1=0.017749693968716278 x2=0.36337003135590168 L2=2.7890938603769286
+centre certifie x1=-0.96408201098671070331 L1=0.017749693968722885115 x2=0.36337003135588822833 L2=2.7890938603769969619
+ecart au centre {[-1.5265e-13,1.5287e-13],[-2.163e-13,2.1579e-13],[-3.451e-14,3.4482e-14],[-3.8843e-14,3.8841e-14]}
+boite  {[-1.1114e-12,1.1114e-12],[-1.5794e-12,1.5794e-12],[-2.8857e-12,2.8857e-12],[-1.4519e-11,1.4519e-11]}
+image  {[-7.538e-13,7.5387e-13],[-1.074e-12,1.0741e-12],[-1.962e-12,1.9619e-12],[-9.8709e-12,9.8709e-12]}  norme ponderee de I - C DG <= 0.013391
+cote A : mot 2 puis section 3, annulations simples certifiees, aucun choc, distances > 0.0025853 0.00063754 0.034862
+cote B : mot 21 puis section 1, annulations simples certifiees, aucun choc, distances > 0.30727 0.15888 0.014505
+demi-periode : 1 | 2332 | 3
+periode : 1233232332 ; apres effacement des doublons : 13
+PROUVE
+--- 1212
+approche x1=-0.96422435198246537 L1=0.02077870761885214 x2=-0.99187120508208371 L2=2.1014077811166372
+centre certifie x1=-0.96422435198245963602 L1=0.02077870761882208044 x2=-0.99187120508190359212 L2=2.1014077811165334724
+ecart au centre {[-8.3416e-14,9.551e-14],[-1.2403e-13,1.1176e-13],[-2.4702e-14,2.3972e-14],[-2.658e-14,2.7269e-14]}
+boite  {[-5.4042e-13,5.4042e-13],[-8.6792e-13,8.6792e-13],[-5.1953e-12,5.1953e-12],[-3.0494e-12,3.0494e-12]}
+image  {[-3.6221e-13,3.6211e-13],[-5.8237e-13,5.8177e-13],[-3.4821e-12,3.4857e-12],[-2.046e-12,2.0439e-12]}  norme ponderee de I - C DG <= 0.0043281
+cote A : mot 2 puis section 3, annulations simples certifiees, aucun choc, distances > 0.0030009 0.00074338 0.040815
+cote B : mot 3 puis section 3, annulations simples certifiees, aucun choc, distances > 0.17237 0.017082 0.35638
+demi-periode : 1 | 233 | 1
+periode : 12331332 ; apres effacement des doublons : 1212
+PROUVE
+--- 1213
+approche x1=-0.96261863869740794 L1=0.027235511449184343 x2=7.547576529193264e-05 L2=2.4845055296824601
+centre certifie x1=-0.96261863869740645603 L1=0.02723551144918332566 x2=7.547576529204595488e-05 L2=2.4845055296824520169
+ecart au centre {[-1.29e-14,1.2858e-14],[-1.3341e-14,1.3386e-14],[-4.918e-15,4.9215e-15],[-5.3639e-15,5.3598e-15]}
+boite  {[-6.0175e-14,6.0175e-14],[-1.0975e-13,1.0975e-13],[-4.0665e-16,4.0665e-16],[-9.7793e-13,9.7793e-13]}
+image  {[-4.0123e-14,4.0122e-14],[-7.3173e-14,7.317e-14],[-2.7073e-16,2.7115e-16],[-6.5206e-13,6.5204e-13]}  norme ponderee de I - C DG <= 0.000116
+cote A : mot 2 puis section 3, annulations simples certifiees, aucun choc, distances > 0.0040377 0.0010182 0.053453
+cote B : mot (vide) puis section 1, annulations simples certifiees, aucun choc, distances > 0.45725 0.23649 0.22076
+demi-periode : 1 | 23 | 3
+periode : 123332 ; apres effacement des doublons : 1232
+PROUVE
+--- 121212
+arrivee M : passage numero 2 de la section
+x=-0.130851530502746199 L=0.766466982731668134 k=0.697627170742552205
+centre : conditions d'arrivee {[-1.21208e-09, 1.21239e-09],[-2.02392e-09, 2.02467e-09]} temps regularise [1.35592, 1.35592]
+boite {[-8.69148e-10, 8.69148e-10],[-7.66467e-10, 7.66467e-10]}
+image de Krawczyk {[-2.85387e-10, 2.8539e-10],[-2.34632e-10, 2.34625e-10]}
+I - C DF = {
+{[-0.00249829, 0.00249829],[-0.00390053, 0.00390053]},
+{[-0.00203193, 0.00203193],[-0.00317251, 0.00317251]}
+}
+r a l'arrivee [2.76877, 2.76877] [2.76877, 2.76877] [3.45131, 3.45131]
+valeurs exactes contenues : hamiltonien [-8.074e-08, 8.074e-08] moment [-5.04289e-08, 5.04289e-08]
+mot 23 (toutes les annulations certifiees, aucun choc) ; distances > 0.00312095 0.666174 0.86676 ; 4416 morceaux
+PROUVE
+--- 121213
+approche x1=-0.96493714364425343 L1=0.017742002758249671 x2=-0.36328306602945609 L2=2.7892143985332094
+centre certifie x1=-0.96493714364424913525 L1=0.017742002758238115312 x2=-0.36328306602947899029 L2=2.7892143985331033063
+ecart au centre {[-1.4654e-13,1.4653e-13],[-1.9983e-13,1.9984e-13],[-3.2002e-14,3.2003e-14],[-3.559e-14,3.5592e-14]}
+boite  {[-1.0055e-12,1.0055e-12],[-1.4637e-12,1.4637e-12],[-2.6795e-12,2.6795e-12],[-1.3471e-11,1.3471e-11]}
+image  {[-6.7802e-13,6.7801e-13],[-9.8838e-13,9.8841e-13],[-1.8092e-12,1.8093e-12],[-9.095e-12,9.0953e-12]}  norme ponderee de I - C DG <= 0.0086345
+cote A : mot 2 puis section 3, annulations simples certifiees, aucun choc, distances > 0.0025318 0.00062209 0.034862
+cote B : mot 31 puis section 1, annulations simples certifiees, aucun choc, distances > 0.30739 0.014231 0.14882
+demi-periode : 1 | 2331 | 3
+periode : 1233131332 ; apres effacement des doublons : 121312
+PROUVE
+--- 12121313
+approche x1=-0.96534141215579727 L1=0.015961485462048935 x2=-0.99496405645744668 L2=2.576343775842898
+centre certifie x1=-0.96534141215578848628 L1=0.015961485462145498753 x2=-0.99496405645791629799 L2=2.576343775843201327
+ecart au centre {[-2.7398e-13,2.9039e-13],[-3.9564e-13,3.7919e-13],[-5.5242e-14,5.4561e-14],[-6.0969e-14,6.1605e-14]}
+boite  {[-2.1666e-12,2.1666e-12],[-2.9122e-12,2.9122e-12],[-1.3971e-11,1.3971e-11],[-9.479e-12,9.479e-12]}
+image  {[-1.5628e-12,1.5626e-12],[-2.1302e-12,2.1291e-12],[-1.0203e-11,1.0208e-11],[-6.9256e-12,6.9221e-12]}  norme ponderee de I - C DG <= 0.064802
+cote A : mot 2 puis section 3, annulations simples certifiees, aucun choc, distances > 0.0022622 0.00055321 0.03137
+cote B : mot 313 puis section 3, annulations simples certifiees, aucun choc, distances > 0.13472 0.012527 0.27817
+demi-periode : 1 | 23313 | 1
+periode : 123313131332 ; apres effacement des doublons : 12131312
+PROUVE
+--- 12132123
+approche x1=-0.074529463844987889 L1=0.61686246029465397 x2=-0.25423299055294513 L2=1.9390023662525047
+centre certifie x1=-0.07452946384498834098 L1=0.61686246029464857441 x2=-0.25423299055293309322 L2=1.9390023662525037156
+ecart au centre {[-1.1951e-13,1.1951e-13],[-1.7684e-13,1.7689e-13],[-4.0286e-13,4.0286e-13],[-3.6737e-13,3.6735e-13]}
+boite  {[-2.6094e-13,2.6094e-13],[-5.8052e-13,5.8052e-13],[-5.1172e-12,5.1172e-12],[-8.7173e-13,8.7173e-13]}
+image  {[-1.7405e-13,1.7406e-13],[-3.8721e-13,3.8721e-13],[-3.4131e-12,3.4132e-12],[-5.8146e-13,5.8148e-13]}  norme ponderee de I - C DG <= 0.00038113
+cote A : mot 2332 puis section 1, annulations simples certifiees, aucun choc, distances > 0.0014128 0.42042 0.66284
+cote B : mot 321 puis section 3, annulations simples certifiees, aucun choc, distances > 0.84527 0.34002 0.056958
+demi-periode : 1 | 23321321 | 3
+periode : 123321321312312332 ; apres effacement des doublons : 32131231
+PROUVE

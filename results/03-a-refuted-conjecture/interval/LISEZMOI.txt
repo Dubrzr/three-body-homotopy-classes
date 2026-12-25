@@ -1,0 +1,33 @@
+L'horloge des trois corps : les nouveaux ballets
+Preuves d'existence par calcul a erreurs bornees.
+Les cas A et B sont aussi prouves en Coq, depuis les equations de Newton : voir le dossier « ballets » de l'archive des preuves Coq.
+Les six autres familles ne le sont qu'ici.
+
+Probleme : trois corps dans le plan, G = 1, moment cinetique nul, energie -1, masses (1, 1, m3).
+Un corps passe au milieu quand les trois sont alignes et qu'il est entre les deux autres : on note son numero.
+
+Prouve deux fois, par deux programmes independants :
+  A. m3 = 1.   Une solution sans collision, periodique a une rotation pres, dont la suite est 1,2,3,3,2,3,3,2.
+               En effacant les doublons il reste 1,2 : c'est la famille « 2, 3, 2, 3... » a renumerotation pres.
+  B. m3 = 1/2. Une solution sans collision, periodique a une rotation pres, dont la suite est 1,2,1,2... sans rien effacer.
+Prouve une fois (programme 2), a masses egales : les familles 1212, 1213, 121212, 121213, 12121313 et 12132123.
+
+Principe. Au depart et a l'arrivee, les trois corps sont alignes et leurs vitesses sont perpendiculaires a la ligne.
+Le renversement du temps suivi de la reflexion d'axe cette ligne laisse alors la solution inchangee. Deux tels instants,
+separes d'un temps tau, donnent donc un mouvement periodique a une rotation pres, de periode 2 tau.
+(Pour 121212, l'arrivee est un triangle isocele symetrique, decrit en tete de ballet.py ; la periode est 4 tau.)
+Il reste a prouver qu'un depart de ce type mene exactement a une arrivee de ce type : on encadre le flot et sa derivee
+par des intervalles, puis le test de Krawczyk garantit une vraie solution dans une boite minuscule.
+
+Programme 1 : ballet.py (Python, bibliotheque Arb via python-flint), 512 bits, equations de Newton telles quelles.
+  pip install python-flint mpmath
+  python3 ballet.py A E -0.963614636030267576 0.999270485784997219 5.063281 2 1 1e-35        (environ 10 minutes)
+  python3 ballet.py B E -0.317271768669505167 0.853781878302660164 2.150368 1 0.5 1e-30      (environ 2 minutes)
+
+Programme 2 : preuve_ld.cpp et preuve_capd.cpp (C++, bibliotheque CAPD), equations regularisees (regul.h) :
+  chaque ecart entre deux corps y est un carre, et les frolements a deux ne posent plus de difficulte.
+  sh compiler.sh      telecharge et compile CAPD, puis lance les preuves (environ 20 minutes en tout)
+  preuve_ld part des deux bouts et compare les deux morceaux a un alignement intermediaire ; bornes en long double (PC x86).
+
+journal.txt contient les sorties obtenues le 23 decembre 2026.
+Points a relire en priorite : la fonction « domaine » de ballet.py, qui borne les restes, et le champ regularise de regul.h.

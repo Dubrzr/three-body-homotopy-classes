@@ -1,0 +1,18 @@
+TROIS MASSES EGALES, ROTATION NULLE : EXCURSIONS PRESCRITES ET MOUVEMENTS OSCILLATOIRES
+
+preuve.md       l'enonce, la demonstration, ce qui etait connu, ce qui n'est pas fait
+fenalg.cpp      le calcul certifie (point 5) ; avec algebre.h, flotalg.h, cycle_base.h, noyau.h, cert.h
+fenalg.log      sa sortie ; sortie.txt : les polynomes certifies (coefficients en hexadecimal)
+lointain.py     les constantes de la zone lointaine et les conditions finales, en arithmetique d'intervalles (mpmath)
+verif.cpp       controle independant : Newton en coordonnees cartesiennes
+test_lemme.cpp  controle du lemme : excursions simulees en entier
+test_pentes.cpp controle des derivees par differences finies
+chiffres.cpp    calcule une orbite a excursions prescrites ; pi16.txt : celle qui code les seize premiers chiffres de pi ; trace.cpp la dessine
+certpi.cpp      certifie cette orbite-la ; pi16_cert.txt : sa sortie (etats aux alignements, duree, plus petite distance)
+
+Tout refaire (processeur x86-64 avec AVX2 et FMA, g++ ; environ 5 minutes) :
+  g++ -std=gnu++17 -O3 -march=native -ffp-contract=off -DDEG=9 -o fenalg fenalg.cpp
+  SORTIE=sortie.txt ./fenalg 25 .02 .002 3.172 1.0126 .8441
+  python3 lointain.py sortie.txt
+  g++ -std=gnu++17 -O2 -o verif verif.cpp && ./verif sortie.txt .02 .002 3.172 1.0126 .8441 60
+Ne pas compiler avec -ffast-math : les bornes d'arrondi supposent l'arithmetique IEEE.

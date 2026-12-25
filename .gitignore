@@ -4,11 +4,14 @@
 *.glob
 .*.aux
 *.aux
-*.out
-*.log
 .lia.cache
 .nia.cache
 CoqMakefile*
 .CoqMakefile*
+results/*/coq/*.log
 __pycache__/
 orbit.csv
+CAPD/
+results/06-any-list-of-numbers/interval/preuve1
+results/06-any-list-of-numbers/interval/preuve2
+*.neuf.log

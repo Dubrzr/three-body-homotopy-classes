@@ -1,0 +1,26 @@
+Trois corps de masses egales : une infinite de familles (resultat VI)
+Preuve formelle en Coq 8.18, bibliotheques Coquelicot 3.4.1 et coq-bignums 9.0
+
+Manege6.v contient les enonces.
+theoreme_A    pour tout entier n >= 4, il existe une choregraphie : solution de la loi de Newton pour tout temps, masses 1, 1, 1,
+              moment cinetique nul, sans collision, ou les trois corps suivent la meme courbe avec un tiers de periode d'ecart.
+              Ses alignements, sur une periode, forment exactement le mot W(n), de 3 (122 + 16 n) lettres.
+theoreme_B    pour TOUTE suite bi-infinie (n_j) d'entiers >= 4, il existe une solution dont les alignements sont, dans l'ordre et sans
+              aucun autre, ... X(n_-1) s(X(n_0)) s(s(X(n_1))) ...
+theoreme_mots les mots W(n) n'ont pas deux lettres voisines egales, ne repetent aucun mot plus court, et sont deux a deux differents.
+
+n >= 4 correspond a au moins dix tours de manege entre deux figures. Les cas n = 0 a 3 restent un calcul certifie hors de Coq.
+
+Verifier : installer Coq et ses bibliotheques (Ubuntu 24.04 : sudo apt install coq libcoq-coquelicot libcoq-bignums), puis
+  sh verifier.sh        dans un dossier contenant seulement ces fichiers (duree : voir verifier.log ; 2 Go de memoire libre)
+
+A relire en priorite, car Coq ne peut pas juger si un enonce dit ce qu'on croit :
+  Mouvement2.v (mouvement, newton, energie, moment), Perm2.v (solution, type : qui est au milieu), Final2.v (solution_globale),
+  EnonceA6.v (choregraphie), Enum.v (sig, realise), Mots6.v (les mots X, W, s).
+Le reste est controle par le noyau : 101 vols certifies (fichiers V*.v), recouvrement des boites, enchainement, symetries, suites infinies.
+
+Pieges : sept certificats truques (arrivee decalee d'un milliardieme puis soixante-quatre fois moins, lettre changee, pas oublie, boite deux
+fois trop grande, signe change, duree decalee) sont tous refuses par le meme calcul.
+
+Axiomes (affiches a la fin de Manege6.v) : ceux des nombres reels de Coq, la logique classique, et les entiers machine de 63 bits
+integres au noyau, avec leurs regles de calcul.

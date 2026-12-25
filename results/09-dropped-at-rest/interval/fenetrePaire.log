@@ -1,0 +1,49 @@
+DEG 14, 120 monomes ; erreur initiale 4.3e-15 ; ecart initial a 0.00127 b 0
+pas 100 8s a=(0.288 0.037 1.748) ecart 0.00321 poids max 2.1e-17 erreur 4.12e-13 (injection 3.1e-16, |C| 6.4) |x|=1.0004 dmin 0.0801 
+pas 200 15s a=(-1.071 -0.615 1.323) ecart 0.00189 poids max 1.7e-17 erreur 8.61e-13 (injection 3.0e-16, |C| 15) |x|=1.0002 dmin 0.0052 21
+pas 300 23s a=(-1.310 -0.488 -0.010) ecart 0.00329 poids max 1.8e-17 erreur 2.49e-12 (injection 2.9e-16, |C| 15) |x|=1.0029 dmin 0.0052 213
+pas 400 34s a=(-0.849 -0.129 -1.092) ecart 0.00264 poids max 2.6e-17 erreur 2.86e-12 (injection 2.6e-16, |C| 20) |x|=1.0031 dmin 0.0052 213
+pas 500 49s a=(0.629 0.413 -1.221) ecart 0.00414 poids max 1.5e-17 erreur 8.70e-12 (injection 3.1e-16, |C| 34) |x|=1.0038 dmin 0.0052 21321
+pas 600 58s a=(1.511 0.632 -0.653) ecart 0.00392 poids max 4.1e-17 erreur 9.59e-12 (injection 3.0e-16, |C| 1e+02) |x|=1.0030 dmin 0.0052 21321
+pas 700 67s a=(1.682 -0.046 0.923) ecart 0.00351 poids max 5.4e-17 erreur 2.59e-11 (injection 3.2e-16, |C| 1.1e+02) |x|=1.0010 dmin 0.0052 2132132
+pas 800 77s a=(1.825 -0.688 0.962) ecart 0.00383 poids max 1.1e-16 erreur 4.19e-11 (injection 2.8e-16, |C| 3.9e+02) |x|=1.0014 dmin 0.0052 2132132
+pas 900 85s a=(1.841 0.165 -0.845) ecart 0.00476 poids max 1.3e-16 erreur 8.73e-11 (injection 2.5e-16, |C| 3.3e+02) |x|=1.0009 dmin 0.0052 213213232
+pas 1000 96s a=(1.226 0.719 -1.156) ecart 0.00288 poids max 2.5e-16 erreur 6.42e-11 (injection 3.5e-16, |C| 3.8e+02) |x|=1.0006 dmin 0.0052 213213232
+pas 1100 107s a=(0.510 0.534 -0.836) ecart 0.0114 poids max 5.9e-16 erreur 9.12e-11 (injection 4.9e-16, |C| 1.6e+02) |x|=1.0268 dmin 0.0052 213213232
+pas 1200 120s a=(-0.205 0.151 -0.742) ecart 0.0168 poids max 2.7e-14 erreur 3.28e-10 (injection 3.7e-15, |C| 1.4e+03) |x|=1.0646 dmin 0.0052 2132132321
+pas 1300 131s a=(-0.598 -0.146 -0.372) ecart 0.0129 poids max 7.9e-15 erreur 8.53e-10 (injection 5.9e-15, |C| 2e+03) |x|=1.0675 dmin 0.0052 21321323212
+pas 1400 144s a=(-0.509 -0.545 0.250) ecart 0.0319 poids max 3.1e-14 erreur 1.00e-09 (injection 4.1e-15, |C| 3.8e+03) |x|=1.0705 dmin 0.0052 213213232123
+pas 1500 155s a=(-0.081 -0.693 0.775) ecart 0.0314 poids max 2.4e-14 erreur 3.23e-09 (injection 5.2e-15, |C| 6.7e+03) |x|=1.0485 dmin 0.0052 213213232123
+pas 1600 166s a=(0.576 -0.377 1.224) ecart 0.0399 poids max 1.2e-13 erreur 9.74e-09 (injection 7.2e-15, |C| 3.6e+04) |x|=1.0231 dmin 0.0052 2132132321231
+pas 1700 179s a=(0.548 0.522 1.611) ecart 0.0647 poids max 2.1e-13 erreur 4.24e-08 (injection 7.5e-15, |C| 9.7e+04) |x|=1.0277 dmin 0.0052 21321323212312
+pas 1800 190s a=(-0.568 0.371 1.936) ecart 0.0865 poids max 2.7e-13 erreur 4.28e-08 (injection 8.6e-15, |C| 1.5e+05) |x|=1.0255 dmin 0.0052 213213232123121
+pas 1900 200s a=(-0.143 -0.702 2.221) ecart 0.113 poids max 3.3e-13 erreur 1.11e-07 (injection 9.7e-15, |C| 2.4e+05) |x|=1.0107 dmin 0.0052 2132132321231212
+pas 2000 211s a=(0.599 0.466 2.463) ecart 0.139 poids max 4.5e-13 erreur 1.34e-07 (injection 1.3e-14, |C| 4.7e+05) |x|=1.0199 dmin 0.0052 213213232123121212
+pas 2100 223s a=(-0.724 -0.073 2.685) ecart 0.163 poids max 5.3e-13 erreur 2.04e-07 (injection 1.6e-14, |C| 4.3e+05) |x|=1.0100 dmin 0.0052 21321323212312121212
+pas 2200 234s a=(0.653 -0.224 2.896) ecart 0.189 poids max 6.0e-13 erreur 1.93e-07 (injection 2.1e-14, |C| 6.8e+05) |x|=1.0161 dmin 0.0052 213213232123121212121
+pas 2300 244s a=(-0.559 0.377 3.090) ecart 0.215 poids max 6.7e-13 erreur 3.89e-07 (injection 2.4e-14, |C| 1.1e+06) |x|=1.0224 dmin 0.0052 21321323212312121212121
+pas 2400 255s a=(0.501 -0.445 3.267) ecart 0.241 poids max 7.5e-13 erreur 3.13e-07 (injection 4.7e-14, |C| 1.1e+06) |x|=1.0288 dmin 0.0052 2132132321231212121212121
+pas 2500 265s a=(-0.495 0.452 3.429) ecart 0.266 poids max 8.3e-13 erreur 5.27e-07 (injection 3.7e-14, |C| 1.6e+06) |x|=1.0356 dmin 0.0052 213213232123121212121212121
+pas 2600 276s a=(0.536 -0.406 3.581) ecart 0.291 poids max 9.0e-13 erreur 4.16e-07 (injection 7.4e-14, |C| 1.5e+06) |x|=1.0430 dmin 0.0052 21321323212312121212121212121
+pas 2700 286s a=(-0.608 0.304 3.722) ecart 0.316 poids max 9.8e-13 erreur 7.85e-07 (injection 7.4e-14, |C| 2.2e+06) |x|=1.0509 dmin 0.0052 2132132321231212121212121212121
+pas 2800 296s a=(0.684 -0.140 3.855) ecart 0.34 poids max 1.1e-12 erreur 6.73e-07 (injection 7.8e-14, |C| 2.4e+06) |x|=1.0591 dmin 0.0052 213213232123121212121212121212121
+pas 2900 307s a=(-0.721 -0.093 3.981) ecart 0.365 poids max 1.1e-12 erreur 9.90e-07 (injection 1.3e-13, |C| 2.1e+06) |x|=1.0664 dmin 0.0052 213213232123121212121212121212121212
+pas 3000 316s a=(0.666 0.351 4.102) ecart 0.389 poids max 1.2e-12 erreur 9.71e-07 (injection 1.7e-13, |C| 3.4e+06) |x|=1.0847 dmin 0.0052 21321323212312121212121212121212121212
+pas 3100 324s a=(-0.502 -0.567 4.218) ecart 0.413 poids max 1.3e-12 erreur 1.09e-06 (injection 1.4e-13, |C| 3.8e+06) |x|=1.1001 dmin 0.0052 2132132321231212121212121212121212121212
+pas 3200 330s a=(0.226 0.696 4.331) ecart 0.437 poids max 1.3e-12 erreur 1.10e-06 (injection 1.9e-13, |C| 3.9e+06) |x|=1.0987 dmin 0.0052 213213232123121212121212121212121212121212
+pas 3300 337s a=(0.155 -0.668 4.441) ecart 0.46 poids max 1.3e-12 erreur 1.54e-06 (injection 2.6e-13, |C| 3.7e+06) |x|=1.0901 dmin 0.0052 213213232123121212121212121212121212121212121
+pas 3400 345s a=(-0.498 0.448 4.541) ecart 0.483 poids max 1.4e-12 erreur 1.10e-06 (injection 3.4e-13, |C| 3.9e+06) |x|=1.1007 dmin 0.0052 21321323212312121212121212121212121212121212121
+pas 3500 353s a=(0.701 -0.076 4.634) ecart 0.505 poids max 1.4e-12 erreur 1.87e-06 (injection 3.8e-13, |C| 4.7e+06) |x|=1.1123 dmin 0.0052 2132132321231212121212121212121212121212121212121
+pas 3600 360s a=(-0.659 -0.366 4.726) ecart 0.528 poids max 1.4e-12 erreur 1.70e-06 (injection 4.9e-13, |C| 5.9e+06) |x|=1.1316 dmin 0.0052 2132132321231212121212121212121212121212121212121212
+pas 3700 368s a=(0.368 0.651 4.818) ecart 0.551 poids max 1.4e-12 erreur 2.08e-06 (injection 6.3e-13, |C| 6.5e+06) |x|=1.1461 dmin 0.0052 213213232123121212121212121212121212121212121212121212
+pas 3800 376s a=(0.106 -0.684 4.909) ecart 0.574 poids max 1.9e-12 erreur 1.99e-06 (injection 7.8e-13, |C| 6.9e+06) |x|=1.1288 dmin 0.0052 213213232123121212121212121212121212121212121212121212121
+pas 3900 383s a=(-0.529 0.412 4.993) ecart 0.596 poids max 2.6e-12 erreur 2.09e-06 (injection 7.0e-13, |C| 7.3e+06) |x|=1.1399 dmin 0.0052 21321323212312121212121212121212121212121212121212121212121
+pas 4000 391s a=(0.719 0.070 5.069) ecart 0.617 poids max 3.5e-12 erreur 2.32e-06 (injection 1.2e-12, |C| 8e+06) |x|=1.1533 dmin 0.0052 21321323212312121212121212121212121212121212121212121212121212
+pas 4100 402s a=(-0.545 -0.528 5.147) ecart 0.639 poids max 5.0e-12 erreur 2.17e-06 (injection 1.6e-12, |C| 8.4e+06) |x|=1.1816 dmin 0.0052 2132132321231212121212121212121212121212121212121212121212121212
+FIN pas 4128 405s corps 3, R >= 25.2433, dmin >= 0.0052, mot 21321323212312121212121212121212121212121212121212121212121212121
+  h = -0.0330005308 ; y1 3.04e-08 y2 0.037 |poids 2+| 4.5e-06 |poids max| 1.3e-13 erreur 9.2e-06 ecart total 0.03701
+  w = 0.125727538 ; y1 -0.01818 y2 -0.01006 |poids 2+| 0.00135 |poids max| 3.6e-14 erreur 6.8e-05 ecart total 0.02965
+  c = -1.00312951 ; y1 -0.002338 y2 0.01132 |poids 2+| 0.0008 |poids max| 2.9e-14 erreur 4e-05 ecart total 0.0145
+  g = 3.02952164e-05 ; y1 0.015 y2 9.457e-06 |poids 2+| 6.85e-05 |poids max| 4.7e-14 erreur 8.9e-05 ecart total 0.01516
+  R = 27.0067358 ; y1 -0.002476 y2 1.568 |poids 2+| 0.193 |poids max| 2e-11 erreur 4.1e-06 ecart total 1.763
+  R' = 0.394194978 ; y1 2.114e-05 y2 0.07763 |poids 2+| 0.00552 |poids max| 2.6e-12 erreur 1.9e-05 ecart total 0.0832

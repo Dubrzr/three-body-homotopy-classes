@@ -1,0 +1,11 @@
+y=(-1.00 -1.00 -1.00 -1.00) t=35.191 E+1=-4.3e-19 ; p -0.001922681 ecart 2.2e-14 ; U -0.020316838 ecart 7.3e-16 ; s -0.004426545 ecart 7.3e-15 ; R 25.380562
+y=(1.00 -1.00 -1.00 -1.00) t=35.162 E+1=-1.3e-18 ; p -0.002032276 ecart 1.5e-14 ; U 0.019704630 ecart 4.4e-15 ; s -0.004272789 ecart 3.7e-15 ; R 25.359918
+y=(-1.00 1.00 -1.00 -1.00) t=35.191 E+1=-4.3e-19 ; p -0.001931736 ecart 1.6e-14 ; U -0.020389174 ecart 3.7e-15 ; s 0.004902354 ecart 2.5e-15 ; R 25.377926
+y=(0.39 -0.57 -0.35 0.48) t=35.126 E+1=4.3e-19 ; p -0.000685096 ecart 1.7e-14 ; U 0.007473593 ecart 8.5e-15 ; s -0.002280995 ecart 5.2e-15 ; R 25.401360
+p : ecart maximal sur 60 points 1.33e-12 ; erreur annoncee 9.68e-06 OK
+U : ecart maximal sur 60 points 4.89e-13 ; erreur annoncee 4.25e-05 OK
+s : ecart maximal sur 60 points 7.39e-13 ; erreur annoncee 4.25e-05 OK
+c : ecart maximal sur 60 points 1.13e-12 ; erreur annoncee 4.68e-05 OK
+w : ecart maximal sur 60 points 7.54e-13 ; erreur annoncee 7.39e-05 OK
+R : ecart maximal sur 60 points 1.73e-18 ; erreur annoncee 8.38e-06 OK
+R' : ecart maximal sur 60 points 6.42e-11 ; erreur annoncee 1.96e-05 OK

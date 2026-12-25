@@ -1,0 +1,24 @@
+== fenetre 1
+h : ecart 1.1e-11, erreur annoncee 6.1e-05 ; c : ecart 1.9e-12, erreur annoncee 3.6e-04 ; w : ecart 2.1e-11, erreur annoncee 4.9e-04 ; g : ecart 2.7e-11, erreur annoncee 6.5e-04 ; R : ecart 1.7e-18, erreur annoncee 6.0e-05 ; R' : ecart 9.2e-11, erreur annoncee 1.3e-04 ; 
+20 points, mots identiques, plus petite distance 0.1797 : OK
+== fenetre 2
+h : ecart 1.6e-11, erreur annoncee 9.5e-05 ; c : ecart 1.0e-11, erreur annoncee 5.3e-04 ; w : ecart 3.6e-11, erreur annoncee 7.3e-04 ; g : ecart 4.9e-11, erreur annoncee 9.0e-04 ; R : ecart 1.7e-18, erreur annoncee 9.5e-05 ; R' : ecart 2.1e-10, erreur annoncee 2.1e-04 ; 
+20 points, mots identiques, plus petite distance 0.1831 : OK
+== fenetre 3
+h : ecart 2.2e-12, erreur annoncee 1.8e-05 ; c : ecart 2.5e-12, erreur annoncee 9.8e-05 ; w : ecart 6.9e-12, erreur annoncee 1.3e-04 ; g : ecart 1.4e-11, erreur annoncee 1.7e-04 ; R : ecart 1.7e-18, erreur annoncee 1.9e-05 ; R' : ecart 5.7e-11, erreur annoncee 4.0e-05 ; 
+20 points, mots identiques, plus petite distance 0.1894 : OK
+== fenetre 4
+h : ecart 3.3e-12, erreur annoncee 3.2e-05 ; c : ecart 1.4e-12, erreur annoncee 1.9e-04 ; w : ecart 6.7e-12, erreur annoncee 2.5e-04 ; g : ecart 6.0e-12, erreur annoncee 3.2e-04 ; R : ecart 3.5e-18, erreur annoncee 3.9e-05 ; R' : ecart 8.0e-11, erreur annoncee 7.2e-05 ; 
+20 points, mots identiques, plus petite distance 0.1974 : OK
+== fenetre 5
+h : ecart 2.4e-12, erreur annoncee 4.9e-05 ; c : ecart 1.3e-11, erreur annoncee 2.7e-04 ; w : ecart 1.4e-11, erreur annoncee 4.7e-04 ; g : ecart 2.6e-12, erreur annoncee 2.0e-04 ; R : ecart 1.7e-18, erreur annoncee 3.4e-05 ; R' : ecart 2.4e-11, erreur annoncee 1.0e-04 ; 
+20 points, mots identiques, plus petite distance 0.0673 : OK
+== fenetre 6
+h : ecart 1.5e-11, erreur annoncee 8.7e-05 ; c : ecart 1.1e-11, erreur annoncee 4.4e-04 ; w : ecart 2.3e-11, erreur annoncee 5.5e-04 ; g : ecart 1.4e-11, erreur annoncee 8.0e-04 ; R : ecart 3.5e-18, erreur annoncee 7.6e-05 ; R' : ecart 1.7e-10, erreur annoncee 1.8e-04 ; 
+20 points, mots identiques, plus petite distance 0.2260 : OK
+== fenetre 7
+h : ecart 5.9e-13, erreur annoncee 1.2e-05 ; c : ecart 4.3e-12, erreur annoncee 6.6e-05 ; w : ecart 4.8e-12, erreur annoncee 1.1e-04 ; g : ecart 1.4e-12, erreur annoncee 4.3e-05 ; R : ecart 1.7e-18, erreur annoncee 8.7e-06 ; R' : ecart 4.7e-12, erreur annoncee 2.5e-05 ; 
+20 points, mots identiques, plus petite distance 0.0783 : OK
+== fenetre 8
+h : ecart 8.8e-12, erreur annoncee 5.1e-05 ; c : ecart 2.1e-12, erreur annoncee 3.1e-04 ; w : ecart 1.1e-11, erreur annoncee 2.6e-04 ; g : ecart 5.3e-12, erreur annoncee 5.1e-04 ; R : ecart 3.5e-18, erreur annoncee 6.0e-05 ; R' : ecart 5.5e-11, erreur annoncee 1.1e-04 ; 
+20 points, mots identiques, plus petite distance 0.2609 : OK

@@ -1,0 +1,47 @@
+fenetre 1 s(s|s)s : corps 2, 60 alignements ; c [0.7897, 0.8719] g [-0.6115, -0.4880] w [-0.0456, 0.0565] h [-0.002111, 0.001879] R [30.38, 30.57] R' [0.439, 0.447]
+    lemme (R1=30) : A<=0.003433 ec<=0.003634 ew<=0.004350 ef<=0.000353 eh<=4.26e-05 ; 0.190<=r<=0.811 ; faces h(y3=1)>=0.001690 h(y3=-1)<=-0.001920 ; angle parcouru avant t0 <= 31.4
+    moyenne : c varie d'au plus 0.000566 (part seculaire 0.000488, oscillante 0.000068 ; e >= 0.482) ; du passage en R1 a la lecture : c 0.000051, g et w 0.000062
+fenetre 2 s(s|s)d : corps 2, 60 alignements ; c [0.8435, 0.8973] g [-0.5337, -0.4279] w [0.0499, 0.1235] h [-0.002128, 0.001902] R [30.37, 30.55] R' [0.439, 0.447]
+    lemme (R1=30) : A<=0.003434 ec<=0.003304 ew<=0.004308 ef<=0.000322 eh<=3.88e-05 ; 0.228<=r<=0.773 ; faces h(y3=1)>=0.001675 h(y3=-1)<=-0.001901 ; angle parcouru avant t0 <= 21.8
+    moyenne : c varie d'au plus 0.000711 (part seculaire 0.000642, oscillante 0.000061 ; e >= 0.434) ; du passage en R1 a la lecture : c 0.000045, g et w 0.000059
+fenetre 3 d(s|s)s : corps 2, 60 alignements ; c [0.8061, 0.8756] g [-0.5880, -0.4831] w [-0.0620, 0.0335] h [-0.002057, 0.001828] R [30.37, 30.56] R' [0.439, 0.447]
+    lemme (R1=30) : A<=0.003430 ec<=0.003535 ew<=0.004333 ef<=0.000344 eh<=4.15e-05 ; 0.201<=r<=0.800 ; faces h(y3=1)>=0.001733 h(y3=-1)<=-0.001970 ; angle parcouru avant t0 <= 27.6
+    moyenne : c varie d'au plus 0.000559 (part seculaire 0.000484, oscillante 0.000066 ; e >= 0.476) ; du passage en R1 a la lecture : c 0.000048, g et w 0.000060
+fenetre 4 d(s|s)d : corps 2, 60 alignements ; c [0.8584, 0.9002] g [-0.5109, -0.4266] w [0.0350, 0.0986] h [-0.002057, 0.001832] R [30.36, 30.54] R' [0.439, 0.447]
+    lemme (R1=30) : A<=0.003431 ec<=0.003199 ew<=0.004290 ef<=0.000312 eh<=3.76e-05 ; 0.240<=r<=0.761 ; faces h(y3=1)>=0.001742 h(y3=-1)<=-0.001969 ; angle parcouru avant t0 <= 19.4
+    moyenne : c varie d'au plus 0.000589 (part seculaire 0.000522, oscillante 0.000059 ; e >= 0.428) ; du passage en R1 a la lecture : c 0.000043, g et w 0.000058
+fenetre 5 s(s|d)s : corps 2, 46 alignements ; c [0.9517, 0.9630] g [-0.0431, 0.0442] w [0.2669, 0.3038] h [-0.002082, 0.001875] R [25.33, 25.47] R' [0.481, 0.489]
+    lemme (R1=25) : A<=0.004495 ec<=0.003175 ew<=0.005543 ef<=0.000350 eh<=5.00e-05 ; 0.340<=r<=0.660 ; faces h(y3=1)>=0.001710 h(y3=-1)<=-0.001925 ; angle parcouru avant t0 <= 8.1
+    moyenne : c varie d'au plus 0.000318 (part seculaire 0.000236, oscillante 0.000072 ; e >= 0.256) ; du passage en R1 a la lecture : c 0.000044, g et w 0.000077
+fenetre 6 s(d|s)s : corps 2, 46 alignements ; c [0.8531, 0.8954] g [-0.5051, -0.4450] w [-0.1284, -0.0342] h [-0.002113, 0.001892] R [25.35, 25.50] R' [0.481, 0.489]
+    lemme (R1=25) : A<=0.004496 ec<=0.004311 ew<=0.005720 ef<=0.000469 eh<=6.72e-05 ; 0.235<=r<=0.766 ; faces h(y3=1)>=0.001675 h(y3=-1)<=-0.001899 ; angle parcouru avant t0 <= 16.9
+    moyenne : c varie d'au plus 0.000984 (part seculaire 0.000864, oscillante 0.000104 ; e >= 0.435) ; du passage en R1 a la lecture : c 0.000064, g et w 0.000085
+fenetre 7 d(s|d)s : corps 2, 46 alignements ; c [0.9547, 0.9623] g [-0.0487, 0.0375] w [0.2702, 0.2933] h [-0.002033, 0.001828] R [25.33, 25.47] R' [0.481, 0.489]
+    lemme (R1=25) : A<=0.004492 ec<=0.003128 ew<=0.005534 ef<=0.000345 eh<=4.92e-05 ; 0.345<=r<=0.656 ; faces h(y3=1)>=0.001762 h(y3=-1)<=-0.001972 ; angle parcouru avant t0 <= 7.9
+    moyenne : c varie d'au plus 0.000318 (part seculaire 0.000238, oscillante 0.000071 ; e >= 0.259) ; du passage en R1 a la lecture : c 0.000043, g et w 0.000077
+fenetre 8 s(d|s)d : corps 2, 60 alignements ; c [0.8925, 0.9163] g [-0.4488, -0.4007] w [-0.0311, 0.0293] h [-0.002069, 0.001846] R [30.35, 30.55] R' [0.439, 0.447]
+    lemme (R1=30) : A<=0.003431 ec<=0.002924 ew<=0.004236 ef<=0.000286 eh<=3.45e-05 ; 0.271<=r<=0.730 ; faces h(y3=1)>=0.001726 h(y3=-1)<=-0.001950 ; angle parcouru avant t0 <= 15.7
+    moyenne : c varie d'au plus 0.000305 (part seculaire 0.000245, oscillante 0.000053 ; e >= 0.392) ; du passage en R1 a la lecture : c 0.000039, g et w 0.000058
+couple 1;1 s : formes (-1.000,-0.563) (-1.000,0.563) ; marges restantes 0.01475 0.03240 0.01475 0.03240 (erreurs deja retirees : 0.00310 0.00310) OUI
+couple 1;3 s : formes (-1.000,-0.540) (-1.000,0.563) ; marges restantes 0.03850 0.01582 0.01651 0.03030 (erreurs deja retirees : 0.00300 0.00310) OUI
+couple 3;1 s : formes (-1.000,-0.563) (-1.000,0.540) ; marges restantes 0.01652 0.03031 0.03851 0.01583 (erreurs deja retirees : 0.00308 0.00298) OUI
+couple 3;3 s : formes (-1.000,-0.540) (-1.000,0.540) ; marges restantes 0.03988 0.01424 0.03988 0.01424 (erreurs deja retirees : 0.00298 0.00298) OUI
+couple 6;2 s : formes (-1.000,-0.494) (-1.000,0.397) ; marges restantes 0.01444 0.02724 0.01313 0.01354 (erreurs deja retirees : 0.00388 0.00332) OUI
+couple 6;4 s : formes (-1.000,-0.468) (-1.000,0.397) ; marges restantes 0.03589 0.01323 0.01262 0.01327 (erreurs deja retirees : 0.00373 0.00332) OUI
+couple 2;6 s : formes (-1.000,-0.397) (-1.000,0.494) ; marges restantes 0.01077 0.01119 0.01167 0.02448 (erreurs deja retirees : 0.00568 0.00665) OUI
+couple 4;6 s : formes (-1.000,-0.397) (-1.000,0.468) ; marges restantes 0.01039 0.01104 0.03336 0.01070 (erreurs deja retirees : 0.00555 0.00626) OUI
+couple 8;8 s : formes (-1.000,-0.336) (-1.000,0.336) ; marges restantes 0.01439 0.01381 0.01439 0.01381 (erreurs deja retirees : 0.00179 0.00179) OUI
+couple 5;5 d : formes (-1.000,-0.087) (-1.000,0.087) ; marges restantes 0.00131 0.00329 0.00131 0.00329 (erreurs deja retirees : 0.00085 0.00085) OUI
+couple 5;7 d : formes (-1.000,-0.059) (-1.000,0.087) ; marges restantes 0.00250 0.00202 0.00087 0.00259 (erreurs deja retirees : 0.00069 0.00085) OUI
+couple 7;5 d : formes (-1.000,-0.087) (-1.000,0.059) ; marges restantes 0.00087 0.00259 0.00250 0.00202 (erreurs deja retirees : 0.00085 0.00069) OUI
+couple 7;7 d : formes (-1.000,-0.059) (-1.000,0.059) ; marges restantes 0.00188 0.00150 0.00188 0.00150 (erreurs deja retirees : 0.00069 0.00069) OUI
+fenetre 1 : energies OUI ; excursions trop courtes : duree <= 238831, tour >= 1.5132, demi-tours <= 315660
+fenetre 2 : energies OUI ; excursions trop courtes : duree <= 236911, tour >= 1.5217, demi-tours <= 311376
+fenetre 3 : energies OUI ; excursions trop courtes : duree <= 238185, tour >= 1.5161, demi-tours <= 314218
+fenetre 4 : energies OUI ; excursions trop courtes : duree <= 236211, tour >= 1.5241, demi-tours <= 309974
+fenetre 5 : energies OUI ; excursions trop courtes : duree <= 263326, tour >= 1.5276, demi-tours <= 344751
+fenetre 6 : energies OUI ; excursions trop courtes : duree <= 273701, tour >= 1.5087, demi-tours <= 362825
+fenetre 7 : energies OUI ; excursions trop courtes : duree <= 262848, tour >= 1.5283, demi-tours <= 343970
+fenetre 8 : energies OUI ; excursions trop courtes : duree <= 234631, tour >= 1.5292, demi-tours <= 306866
+troncature [-0.00183036, 0.00010080] ; demi-tours au plus 362825 ; mots de 60 lettres au plus ; tout m >= 362985 convient
+TOUTES LES CONDITIONS : OUI

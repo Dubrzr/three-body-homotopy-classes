@@ -1,0 +1,36 @@
+TROIS MASSES EGALES LACHEES SANS VITESSE : MOUVEMENTS PERIODIQUES SANS COLLISION
+
+preuve.md        les enonces A et B, la demonstration, ce qui etait connu, ce qui n'est pas fait
+Nombres impairs d'alignements, k = 2N - 1
+excursionF.cpp   certifie un mouvement a la fois : N de 10 a 264, un par un (theoreme A), et k = 17
+chutes_bas.txt, chutes_haut.txt, chute17.txt   ses sorties : etats a l'arret, durees, plus petites distances
+chutes_courtes.txt   k = 9, 11, 13 et 15, hors du theoreme
+fen2.cpp         le calcul certifie de la fenetre a deux parametres (theoreme A, N >= 244) ; carte2.txt : la fenetre
+fenetre2.log, fenetre2.txt        sa sortie et les polynomes certifies
+lointain2.py     le lemme de la zone lointaine et les conditions finales pour cette fenetre
+Nombres pairs, k = 2N
+paireF.cpp       certifie un mouvement a la fois : N de 18 a 251, et les petits cas k = 12, 18, 20, ..., 34
+chutes_paires.txt, chutes_paires_petites.txt   ses sorties ; paires.txt, paires_petites.txt : ses donnees de depart
+cartePaire.txt, fenetrePaire.log, fenetrePaire.txt   la fenetre a deux parametres pour N >= 251, meme programme fen2.cpp
+lointain2g.py    les conditions finales pour cette fenetre
+blocs.py         deux arrets consecutifs le sont bien : aucun mot n'est forme de blocs repetes
+petits.cpp, pairN.cpp, base_nr.h   recherche des points de depart (sans valeur de preuve)
+Listes d'excursions (theoreme B)
+fenalgF.cpp      le calcul certifie de la fenetre a quatre parametres (theoreme B) ; carteF7c.txt : la fenetre
+fenetre4.log, fenetre4.txt        sa sortie et les polynomes certifies
+lointainF.py     le lemme et les conditions finales pour cette fenetre
+verifF.cpp       controle independant des deux fenetres : Newton en coordonnees cartesiennes, precision etendue
+algebre.h, flotalg.h, cycle_base.h, cycle_baseF.h, noyau.h, cert.h  bibliotheques communes
+
+Tout refaire (processeur x86-64 avec AVX2 et FMA, g++, python3 avec mpmath ; une heure et demie environ) :
+  g++ -std=gnu++17 -O3 -march=native -ffp-contract=off -o excursionF excursionF.cpp -lquadmath
+  ./excursionF 61 10 -1 1.275823 1.107975 ; ./excursionF 62 264 1 1.275957 1.107750
+  g++ -std=gnu++17 -O3 -march=native -ffp-contract=off -DDEG=14 -DPOI=15 -o fen2 fen2.cpp && CARTE=carte2.txt SORTIE=sortie2.txt ./fen2 C 25 0 0 0
+  python3 lointain2.py sortie2.txt 25 55
+  g++ -std=gnu++17 -O3 -march=native -ffp-contract=off -o paireF paireF.cpp -lquadmath && ./paireF paires.txt && ./paireF paires_petites.txt
+  CARTE=cartePaire.txt SORTIE=sortieP.txt ./fen2 C 25 0 0 0 && python3 lointain2g.py sortieP.txt 25 65
+  python3 blocs.py chutes_bas.txtI chutes_haut.txtI chute17.txtI chutes_paires_petites.txtP chutes_paires.txtP
+  g++ -std=gnu++17 -O3 -march=native -ffp-contract=off -DDEG=9 -o fenalgF fenalgF.cpp && SORTIE=sortie4.txt ./fenalgF 50 carteF7c.txt
+  python3 lointainF.py sortie4.txt 50
+  g++ -std=gnu++17 -O2 -o verifF verifF.cpp && ./verifF 4 sortie4.txt carteF7c.txt 24
+Ne pas compiler avec -ffast-math : les bornes d'arrondi supposent l'arithmetique IEEE.

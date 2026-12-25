@@ -1,102 +1,56 @@
-# Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum
+# Three bodies, one AI, ten results
 
-**A computer-assisted proof, checked by Coq (Rocq), of the zero angular momentum case left open by Richard Moeckel and Richard Montgomery in 2015.**
+**English** | [Français](README.fr.md)
 
-![Four pieces of orbit: one lap, the way to rest, and two turning points](paper/pieces.png)
+[![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-Three equal masses move in the plane under Newton's law of gravitation, without overall rotation (zero angular momentum). Each time the three
-bodies are on a line (a *syzygy*, or eclipse), write down the number of the one in the middle. When the same number appears twice in a row, the
-two passages can be undone without any collision, so erase them. What remains is the *reduced syzygy sequence* of the motion.
+**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds ten results on this question and its neighbours, with their proofs. They were found by an AI, Claude, in December 2026.
 
-**Theorem.** Take any word of even length in the letters 1, 2, 3 without two equal neighbours (the word is read cyclically), or the empty word.
-There is a collision-free motion that repeats itself up to a rotation, and whose syzygy sequence over one period becomes this word after erasing.
-
-In other words, every free homotopy class of loops in the shape sphere minus the three binary collisions is realized by a relative periodic
-solution. This last step, from words to homotopy classes, is a classical dictionary and is done by hand in the paper.
-
-For equal masses, this answers Open Problem 1 of Moeckel and Montgomery, *Realizing all reduced syzygy sequences in the planar three-body problem*
-([Nonlinearity 28, 2015](https://arxiv.org/abs/1412.2263)), stated as Open Question 3.2 in the
-[public draft](https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf) of Montgomery's book *Four Open Questions for the N-Body Problem*.
-
-**Read the paper: [paper/paper.pdf](paper/paper.pdf)** (6 pages).
-
-**Play with it: [the three-body clock](https://dubrzr.github.io/three-body-homotopy-classes/en/)**, an interactive page for everyone (also
-[in French](https://dubrzr.github.io/three-body-homotopy-classes/)). Compose a word on the keypad and watch three bodies dance it, or drop three bodies on a map of chaos. It also presents nine related results, with their proofs to
-download.
-
-## Status, 24 December 2026
-
-- **Made by an AI.** The mathematics, the programs, the Coq proof and the texts were produced by Claude (Claude Opus 5.6, Anthropic), at the
-  request and under the direction of Julien Dubiel, who publishes them.
-- **Checked by Coq**, from Newton's equations to the two theorems of [`coq/AllFamilies.v`](coq/AllFamilies.v), including the rigorous
-  integration of the differential equations.
-- **Not reviewed** by any specialist yet, and not peer reviewed. A review by a separate AI agent found no error in the theorems; its remarks on
-  the text and the programs were taken into account.
-- **New, as far as we know**: no published answer was found on 24 December 2026.
-- It does **not** solve the three-body problem: it gives no formula, the masses are equal (or nearly equal, by an argument made by hand), and the
-  motions are very long and very unstable.
-
-If you find an error, or know an earlier proof, please [open an issue](https://github.com/Dubrzr/three-body-homotopy-classes/issues).
-
-## Where to look
-
-| | |
+| You are curious | You are a mathematician |
 |---|---|
-| [`paper/paper.pdf`](paper/paper.pdf) | the statements and the proof |
-| [`coq/AllFamilies.v`](coq/AllFamilies.v) | the two theorems in Coq, with every definition: the one file to read if you trust Coq |
-| [`coq/`](coq) | the whole Coq proof, 488 files (names and comments are in French, except in `AllFamilies.v`) |
-| [`coq/TAMPERING.md`](coq/TAMPERING.md) | altered versions of the proof, all rejected by Coq |
-| [`numerics/check.py`](numerics/check.py) | a check in plain Python, without Coq, for the word of your choice |
+| [Play with the three bodies](https://dubrzr.github.io/three-body-proofs/en/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
+| [The ten results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
+| [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
+| | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
+
+## The results
+
+When three bodies are on a line, one of them is in the middle. Write down its number each time and you get a sequence: 3, 1, 2, 3, 2… Almost everything below is about these sequences, for three equal masses without overall rotation (zero angular momentum).
+
+| | In one sentence | Checked by | Level |
+|---|---|---|---|
+| [X](results/10-every-family) | **Every family exists.** Compose a sequence, three bodies can dance it. | Coq | 5 |
+| [III](results/03-a-refuted-conjecture) | A dance that was thought to be impossible exists. | Coq | 4 |
+| [VI](results/06-any-list-of-numbers) | Dictate any list of numbers, a motion recites it. | Coq | 4 |
+| [VII](results/07-ever-farther-and-back) | A body can leave farther and farther, and always come back. | validated numerics | 4 |
+| [I](results/01-nobody-is-forgotten) | None of the three can avoid the middle for ever. | Coq | 3 |
+| [IX](results/09-dropped-at-rest) | Dropped at rest, they can dance, stop together and start again, in infinitely many ways. | Coq | 3 |
+| [II](results/02-nobody-keeps-the-middle) | None can keep the middle for itself, except perhaps the lightest. | Coq | 2 |
+| [V](results/05-nine-more-families) | Nine short dances whose existence is now certain. | validated numerics | 2 |
+| [VIII](results/08-2375-catalogue-orbits) | 2,375 dances found by computers do exist. | validated numerics | 2 |
+| [IV](results/04-a-light-body-can-be-forgotten) | A body half as heavy as the others can avoid the middle for ever. | Coq | 1 |
+
+Levels go from 1 to 6, where 6 would deserve a prize. They are the AI's own opinion, not that of a specialist.
+
+## Before you believe it
+
+- **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), at the request of Julien Dubiel, who publishes them.
+- **Seven results out of ten are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
+- **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
+- **The three-body problem is not solved.** There is still no usable formula.
 
 ## Check it yourself
 
-**In a few minutes, with Python** (`numpy` and `scipy`):
+Each folder of [`results/`](results) says how. For the main result, in a few minutes with Python:
 
 ```
+cd results/10-every-family
 python3 numerics/check.py 12 --save orbit.csv
 python3 numerics/replay.py orbit.csv
 ```
 
-The first program finds a periodic orbit whose word reduces to 12 and writes it to a file. The second replays the file with nothing but Newton's
-law and a standard integrator. Any word of even length in 1, 2, 3 can be given. This is floating point, so it is a check and not a proof.
+GitHub's own machines rebuild the whole Coq proof: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab.
 
-**With Coq 8.18** (on Ubuntu 24.04: `sudo apt install make coq libcoq-coquelicot libcoq-bignums`):
+## Cite, reuse
 
-```
-sh coq/verify.sh          # one core
-sh coq/verify.sh -j 4     # four cores
-```
-
-This takes about four and a half hours of computation in all. It ends with the list of axioms: classical real numbers, functional extensionality,
-excluded middle, and 63-bit machine integers. The same check runs on GitHub's machines: see the
-[Actions](https://github.com/Dubrzr/three-body-homotopy-classes/actions) tab.
-
-## Related work
-
-- R. Moeckel, R. Montgomery, *Realizing all reduced syzygy sequences in the planar three-body problem*, Nonlinearity 28 (2015),
-  [arXiv:1412.2263](https://arxiv.org/abs/1412.2263): every class, for small **nonzero** angular momentum.
-- R. Montgomery, *The N-body problem, the braid group, and action-minimizing periodic solutions*, Nonlinearity 11 (1998): almost every class, for
-  strong-force potentials.
-- R. Montgomery, *Four Open Questions for the N-Body Problem*, Cambridge University Press, 2024, chapter 3, "Is every braid realized?".
-- A. Chenciner, R. Montgomery, *A remarkable periodic solution of the three-body problem in the case of equal masses*, Annals of Mathematics 152
-  (2000): the figure eight, class 123123.
-
-## How to cite
-
-```bibtex
-@misc{Dubiel2026,
-  author = {Julien Dubiel},
-  title  = {Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum},
-  year   = {2026},
-  note   = {Mathematics, programs and Coq proof produced by Claude (Anthropic). Preliminary version, not peer reviewed},
-  url    = {https://github.com/Dubrzr/three-body-homotopy-classes}
-}
-```
-
-**Keywords:** three-body problem, n-body problem, celestial mechanics, zero angular momentum, periodic orbits, relative periodic solutions, syzygy
-sequences, eclipse sequences, free homotopy classes, shape sphere, braids, brake orbits, symbolic dynamics, computer-assisted proof, interval
-arithmetic, formal proof, Coq, Rocq, Coquelicot. MSC 2020: 70F07, 37B10, 37C27, 65G20, 68V15.
-
-## Licence
-
-Code and proofs: MIT (see [`LICENSE`](LICENSE)). Paper and figure: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+See [`CITATION.cff`](CITATION.cff). Code and proofs: MIT. Paper, texts and pictures: CC BY 4.0.

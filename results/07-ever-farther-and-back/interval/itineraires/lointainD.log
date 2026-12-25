@@ -1,0 +1,27 @@
+fenetre D au repos : 47 alignements ; c [0.8476, 0.8870] g [-0.5232, -0.4582] w [-0.0979, -0.0434] h [-0.002081, 0.001881] R [25.14, 25.25] R' [0.484, 0.491]
+    c varie d'au plus 0.000862, w de 0.005724 ; court 0.000032 0.000042 ; h(y3=1)>=0.001722 h(y3=-1)<=-0.001922 ; angle 8.5
+fenetre 1 s(s|s)s : 60 alignements ; c [0.7897, 0.8719] g [-0.6115, -0.4880] w [-0.0456, 0.0565] h [-0.002111, 0.001879] R [30.38, 30.57] R' [0.439, 0.447]
+    c varie d'au plus 0.000566, w de 0.004350 ; court 0.000051 0.000062 ; h(y3=1)>=0.001690 h(y3=-1)<=-0.001920 ; angle 31.4
+fenetre 3 d(s|s)s : 60 alignements ; c [0.8061, 0.8756] g [-0.5880, -0.4831] w [-0.0620, 0.0335] h [-0.002057, 0.001828] R [30.37, 30.56] R' [0.439, 0.447]
+    c varie d'au plus 0.000559, w de 0.004333 ; court 0.000048 0.000060 ; h(y3=1)>=0.001733 h(y3=-1)<=-0.001970 ; angle 27.6
+fenetre 9 D(s|s)s : 46 alignements ; c [0.7996, 0.8783] g [-0.5974, -0.4774] w [-0.0642, 0.0456] h [-0.002268, 0.002048] R [25.35, 25.48] R' [0.481, 0.489]
+    c varie d'au plus 0.000837, w de 0.005797 ; court 0.000068 0.000083 ; h(y3=1)>=0.001523 h(y3=-1)<=-0.001750 ; angle 23.0
+fenetre 10 s(s|s)D : 46 alignements ; c [0.8325, 0.8930] g [-0.5525, -0.4403] w [0.0307, 0.1089] h [-0.002174, 0.001953] R [25.34, 25.47] R' [0.481, 0.489]
+    c varie d'au plus 0.000967, w de 0.005751 ; court 0.000063 0.000082 ; h(y3=1)>=0.001630 h(y3=-1)<=-0.001851 ; angle 18.5
+couple D;10 s : formes (-1.000,-0.508) (-1.000,0.712) ; marges restantes 0.01125 0.01556 0.02810 0.02278 (erreurs 0.00394 0.00512) OUI
+couple 9;1 s : formes (-1.000,-0.563) (-1.000,0.544) ; marges restantes 0.01470 0.03114 0.02777 0.01358 (erreurs 0.00712 0.00692) OUI
+couple 9;3 s : formes (-1.000,-0.540) (-1.000,0.544) ; marges restantes 0.03824 0.01502 0.02922 0.01191 (erreurs 0.00687 0.00691) OUI
+troncature [-0.00167399, 0.00011116]
+fenetre D : energies OUI ; demi-tours <= 439183
+fenetre 1 : energies OUI ; demi-tours <= 378699
+fenetre 3 : energies OUI ; demi-tours <= 376875
+fenetre 9 : energies OUI ; demi-tours <= 449557
+fenetre 10 : energies OUI ; demi-tours <= 442686
+fenetre 2 : energies OUI ; demi-tours <= 373244
+fenetre 4 : energies OUI ; demi-tours <= 371465
+fenetre 5 : energies OUI ; demi-tours <= 414660
+fenetre 6 : energies OUI ; demi-tours <= 438162
+fenetre 7 : energies OUI ; demi-tours <= 413653
+fenetre 8 : energies OUI ; demi-tours <= 367486
+tout m >= 449717 convient
+TOUTES LES CONDITIONS : OUI

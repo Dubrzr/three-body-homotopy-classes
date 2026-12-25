@@ -1,0 +1,27 @@
+refuse    centre de la boite P3 deplace de 0,00001 | preuve1 | ECHEC : pas de place dans la direction 1
+refuse    centre de la boite P3 deplace de 0,00001 | preuve2 | ECHEC en P3 : pas de place dans la direction 1
+refuse    centre de la boite Q40 deplace de 0,00001 | preuve1 | ECHEC : pas de place dans la direction 1
+refuse    centre de la boite Q40 deplace de 0,00001 | preuve2 | ECHEC en Q40 : pas de place dans la direction 1
+refuse    une lettre du mot changee, sans toucher aux boites (30e vol) | preuve1 | ECHEC : mot
+refuse    une lettre du mot changee, sans toucher aux boites (30e vol) | preuve2 | ECHEC en Q30 : mot
+refuse    un autre corps annonce au milieu (vol 30 : mot et boite) | preuve1 | ECHEC : le troisieme corps pourrait passer au milieu
+refuse    un autre corps annonce au milieu (vol 30 : mot et boite) | preuve2 | ECHEC en Q30 : un autre corps est au milieu a l'arrivee
+refuse    sens de traversee inverse (P5) | preuve1 | ECHEC : sens de traversee
+refuse    sens de traversee inverse (P5) | preuve2 | ECHEC en P5 : sens de traversee
+refuse    directions etirees et contractees echangees (P4) | preuve1 | ECHEC : pas de place dans la direction 1
+refuse    directions etirees et contractees echangees (P4) | preuve2 | ECHEC en P4 : pas de place dans la direction 1
+refuse    porte de sortie deplacee de 0,000001 | preuve1 | ECHEC : la porte de sortie deborde de la boite de B
+refuse    porte de sortie deplacee de 0,000001 | preuve2 | ECHEC en P8 : la porte de sortie deborde de la boite de B
+refuse    porte de sortie plus large que la boite | preuve1 | ECHEC : la porte de sortie deborde de la boite de B
+refuse    porte de sortie plus large que la boite | preuve2 | ECHEC en P8 : la porte de sortie deborde de la boite de B
+refuse    boite de K dissymetrique, dernier chiffre binaire | preuve1 | ECHEC : boite non symetrique : Q61
+refuse    boite de K dissymetrique, dernier chiffre binaire | preuve2 | ECHEC en lecture : boite non symetrique : K
+refuse    boite de A dissymetrique, dernier chiffre binaire | preuve1 | ECHEC : boite non symetrique : P8
+refuse    boite de A dissymetrique, dernier chiffre binaire | preuve2 | ECHEC en lecture : boite non symetrique : A
+refuse    taille infinie | preuve1 | ECHEC : donnee aberrante : tailles
+refuse    taille infinie | preuve2 | ECHEC en lecture : donnee aberrante : tailles
+refuse    mauvais corps au milieu en K | preuve1 | ECHEC : mauvais corps au milieu : Q61
+refuse    mauvais corps au milieu en K | preuve2 | ECHEC en lecture : mauvais corps au milieu : K
+refuse    loi de Newton faussee de 0,001 % | preuve2 | ECHEC en P1 : pas de place dans la direction 1
+refuse    loi reduite faussee de 0,001 % | preuve1 | ECHEC : pas de place dans la direction 2
+26 essais, 0 acceptes a tort

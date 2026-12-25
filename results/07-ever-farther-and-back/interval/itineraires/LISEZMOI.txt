@@ -1,0 +1,29 @@
+TROIS MASSES EGALES, ROTATION NULLE : DICTER LA DUREE DE CHAQUE EXCURSION, ET QUI PART ENSUITE (suite du resultat VII)
+
+preuve.md           l'enonce, la demonstration, ce qui n'est pas fait. Elle s'appuie sur preuve.md du dossier « oscillations ».
+carte1, 2, 4, 5, 7.txt   les fenetres : quatre polynomes de degre 3. Les fenetres 3, 6, 8 sont les images de 2, 5, 7 par la symetrie R.
+fenalgG.cpp         le calcul certifie : transporte toute une fenetre d'un coup jusqu'a la distance R1
+fenetre1 a 8.log    ses journaux ; sortie1 a 8.txt : les polynomes certifies a l'arrivee
+lointain.py         les deux lemmes de la zone lointaine et toutes les conditions de recollement ; lointain.log : son resultat
+carteD.txt, fenetreD.log, sortieD.txt   point 8 : la tranche des triangles a l'arret (programme fen2.cpp)
+carte9.txt, fenetre9.log, sortie9.txt, fenetre10.log, sortie10.txt   la fenetre 9 et son image par R (numero 10)
+lointainD.py, lointainD.log   les conditions des trois recollements de plus
+essai_moyenne.py    controle numerique du lemme de moyenne (sans valeur de preuve)
+verifG.cpp          controle independant : Newton en coordonnees cartesiennes, precision etendue ; verifG.log : son resultat
+cartes.py           comment les fenetres ont ete choisies (sans valeur de preuve)
+itineraire.cpp, itineraire3.cpp, itin.cpp, message_lib.h, base_nr.h   recherche d'orbites a itineraire donne (sans valeur de preuve)
+certpi.cpp, trois9.txt, trois9_cert.txt   la solution montree dans la page, certifiee a part : neuf excursions, les trois corps partent
+algebre.h, flotalg.h, cycle_base.h, noyau.h, cert.h   bibliotheques communes
+
+Tout refaire (processeur x86-64 avec AVX2 et FMA, g++, python3 avec mpmath et numpy ; environ deux heures sur un coeur) :
+  g++ -std=gnu++17 -O3 -march=native -ffp-contract=off -DDEG=9 -o p9 fenalgG.cpp ; idem avec -DDEG=10 -o p10
+  SORTIE=sortie1.txt ./p10 30 carte1.txt N      SORTIE=sortie2.txt ./p9 30 carte2.txt N       SORTIE=sortie3.txt ./p10 30 carte2.txt R
+  SORTIE=sortie4.txt ./p9 30 carte4.txt N       SORTIE=sortie5.txt ./p10 25 carte5.txt N      SORTIE=sortie6.txt ./p9 25 carte5.txt R
+  SORTIE=sortie7.txt ./p10 25 carte7.txt N      SORTIE=sortie8.txt ./p9 30 carte7.txt R
+  python3 lointain.py .
+  SORTIE=sortie9.txt ./p9 25 carte9.txt N       SORTIE=sortie10.txt ./p9 25 carte9.txt R
+  g++ -std=gnu++17 -O3 -march=native -ffp-contract=off -DDEG=14 -DPOI=15 -o fen2 fen2.cpp && CARTE=carteD.txt SORTIE=sortieD.txt ./fen2 C 25 0 0 0 > fenetreD.log
+  python3 lointainD.py .
+  g++ -std=gnu++17 -O2 -o verifG verifG.cpp && ./verifG sortie1.txt carte1.txt N 20
+  g++ -std=gnu++17 -O3 -march=native -ffp-contract=off -o certpi certpi.cpp -lquadmath && ./certpi trois9.txt
+Ne pas compiler avec -ffast-math : les bornes d'arrondi supposent l'arithmetique IEEE.

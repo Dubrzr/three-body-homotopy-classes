@@ -1,28 +1,52 @@
-# Compiles the whole Coq proof on a GitHub machine and prints the axioms. About 4.5 hours of computation, spread over 4 cores.
+# Rebuilds the Coq proofs on GitHub's machines and prints their axioms. One job per result, so that each one can be read on its own.
 name: Coq
 on:
   push:
-    paths: ['coq/**', 'numerics/**', '.github/workflows/coq.yml']
+    paths: ['results/**', '.github/workflows/coq.yml']
   workflow_dispatch:
 jobs:
-  verify:
+  coq:
+    name: ${{ matrix.result }}
     runs-on: ubuntu-24.04
     timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - result: I
+            run: cd results/01-nobody-is-forgotten/coq && sh verifier.sh && coqc Suites2.v
+          - result: II
+            run: cd results/02-nobody-keeps-the-middle/coq && for f in Moteur Certificat Cle Quotients Red Calcul1 Calcul2 Det1 Det2 Lien Mecanique Forme Etat Limite Trajet Decroit Croissance Final; do echo "$f"; coqc $f.v || exit 1; done
+          - result: III and IV
+            run: (cd results/01-nobody-is-forgotten/coq && sh verifier.sh) && cd results/03-a-refuted-conjecture/coq && COEURS=4 sh verifier.sh
+          - result: VI
+            run: cd results/06-any-list-of-numbers/coq && bash verifier.sh
+          - result: IX
+            run: cd results/09-dropped-at-rest/coq && bash verifier.sh
+          - result: X
+            run: cd results/10-every-family && bash coq/verify.sh -j 4
     steps:
       - uses: actions/checkout@v4
       - name: Install Coq
         run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
-      - name: Versions
-        run: coqc --version; dpkg -l | grep -i "coquelicot\|bignums"
       - name: Compile the proof
         shell: bash
-        run: bash coq/verify.sh -j 4 2>&1 | grep -v "^Warning\|^New coercion\|ambiguous-paths"
+        run: |
+          set -o pipefail
+          ( ${{ matrix.run }} ) 2>&1 | grep -v "^Warning\|^New coercion\|ambiguous-paths"
   numerics:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y python3-numpy python3-scipy
-      - run: python3 numerics/check.py 12 --save orbit.csv
-      - run: python3 numerics/replay.py orbit.csv
-      - run: python3 numerics/check.py 2323
+      - run: sudo apt-get update && sudo apt-get install -y python3-numpy python3-scipy g++
+      - name: II, exact arithmetic
+        run: cd results/02-nobody-keeps-the-middle/exact && python3 verifie.py
+      - name: VI, covering relations
+        run: cd results/06-any-list-of-numbers/interval && sh compile.sh
+      - name: X, without Coq
+        run: |
+          cd results/10-every-family
+          python3 numerics/check.py 12 --save orbit.csv
+          python3 numerics/replay.py orbit.csv
+          python3 numerics/check.py 2323

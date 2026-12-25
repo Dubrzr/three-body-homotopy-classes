@@ -1,0 +1,101 @@
+Trois masses egales lachees sans vitesse : une infinite de mouvements periodiques sans collision (resultat IX)
+Preuve formelle en Coq 8.18, bibliotheques Coquelicot 3.4.1 et coq-bignums 9.0
+
+ChuteLibre9.v contient l'enonce.
+chutes_libres_periodiques
+              pour tout entier n, il existe une solution de la loi de Newton, definie pour tout temps, masses 1, 1, 1, sans collision,
+              et une duree P > 0, telles que : les trois vitesses sont nulles a l'instant 0 et a l'instant P, et jamais entre les deux ;
+              chaque corps repasse par les memes places apres la duree 2P ; entre ces deux arrets, les trois corps sont alignes
+              exactement 265 + 16 n fois.
+Le nombre d'alignements entre deux arrets consecutifs differe d'un n a l'autre : ces mouvements sont donc tous differents, meme a une
+similitude, un changement d'echelle ou un decalage dans le temps pres.
+
+DicteeLibre9.v contient deux enonces de plus, sur les memes corps laches sans vitesse. On dicte a l'avance des entiers e_0, e_1, e_2, ...
+suites_dictees
+              pour toute suite infinie d'entiers naturels, il existe une solution de la loi de Newton, definie pour tout temps, sans
+              collision, ou les trois corps sont a l'arret a l'instant 0, et dont les alignements suivants se groupent en paquets de
+              265 + 16 e_0, puis 265 + 16 e_1, puis 265 + 16 e_2, et ainsi de suite. La fin d'un paquet se voit : c'est le seul moment ou
+              le meme corps se retrouve au milieu deux fois de suite. Si le mouvement s'arrete une seconde fois, la suite est periodique :
+              avec une suite qui ne l'est pas, il ne s'arrete plus jamais.
+listes_dictees
+              pour toute liste finie, il existe un tel mouvement periodique, avec un autre arret apres le dernier paquet.
+Deux suites differentes donnent deux mouvements differents, puisque la suite se lit sur le mouvement.
+
+Bornes9.v repond a une seconde question du meme article : « Are there bounded aperiodic brake orbits? »
+suites_bornees
+              il existe une borne M, la meme pour toutes les suites, telle que les mouvements de suites_dictees restent tous entre -M et M.
+borne_et_non_periodique
+              il existe un mouvement sans collision, defini pour tout temps, qui part de l'arret, reste borne, ne se repete jamais, et ou les
+              trois corps ne sont a l'arret a aucun autre instant. (Un mouvement qui se repeterait, meme a une rotation, une symetrie ou un
+              echange des corps pres, repasserait par l'arret.)
+Pourquoi c'est borne : a chaque alignement l'etat est dans l'une des 141 boites, ou les distances sont au plus 2 puissance 13 ; la duree
+d'un vol est bornee ; et la derivee seconde de la somme des carres des distances vaut au moins -12 (Borne9.v). Appli9.v, Vers9b.v et
+Atlas9b.v refont, avec ces deux bornes en plus, l'atlas de maillons de Atlas9.v, a partir des memes vols acceptes.
+
+Continuum9.v ajoute que ces mouvements ne tiennent dans aucune liste.
+non_denombrable
+              il existe une borne M telle que, pour toute suite T_0, T_1, ... de triplets de nombres, on trouve un mouvement sans collision,
+              defini pour tout temps, qui part de l'arret, d'energie -1, reste entre -M et M, n'est a l'arret a aucun autre instant, ne se
+              repete jamais, et dont les trois cotes au depart ne forment aucun des T_n, dans aucun ordre. A energie fixee, deux triangles
+              a l'arret semblables sont egaux : ces formes de triangles forment donc une infinite non denombrable.
+
+Sensible9.v montre que ces mouvements periodiques sont entoures de mouvements qui ne se repetent pas.
+voisins       il existe une borne M telle que, pour tout entier n, on trouve un mouvement periodique q, sans collision, d'energie -1, avec
+              exactement 265 + 16 n alignements entre deux arrets, et, pour tout eps > 0, un second mouvement sans collision, lui aussi
+              d'energie -1 et parti de l'arret, dont le depart differe de celui de q d'au plus eps (chaque coordonnee de chaque corps),
+              qui reste entre -M et M, n'est plus jamais a l'arret et ne se repete jamais.
+              (L'energie compte : sans elle, on pourrait retrecir deux mouvements sans rapport jusqu'a rapprocher leurs departs.)
+Dense9.v entoure chaque mouvement dicte de mouvements des deux sortes.
+entremeles    il existe une borne M telle que, pour toute suite infinie d'entiers naturels, on trouve le mouvement q qu'elle dicte (sans
+              collision, d'energie -1, entre -M et M, sans autre arret si la suite ne se repete pas), et, pour tout eps > 0, deux
+              mouvements sans collision, d'energie -1 et partis de l'arret, dont les departs different de celui de q d'au plus eps :
+              l'un est periodique, l'autre reste entre -M et M, n'est plus jamais a l'arret et ne se repete jamais.
+Univers9.v donne un seul mouvement qui les approche tous.
+universel     il existe un mouvement q, sans collision, d'energie -1, parti de l'arret et borne, tel que, pour tout entier n, il y ait un
+              mouvement periodique a 265 + 16 n alignements entre deux arrets que q refait, positions et vitesses, a eps pres et pendant
+              une duree D, quels que soient eps > 0 et D, a des dates aussi tardives qu'on veut, a une rotation et un echange des corps pres.
+Pourquoi : deux suites de vols qui coincident longtemps ont des etats tres proches (contraction), et une solution depend continument de
+son depart (Voisin9.v). Atlas9c.v garde en plus que la duree du vol qui traverse l'arret est une fonction affine de son parametre.
+
+Nombre9.v et Expo9.v comptent les mouvements periodiques qui ont le meme nombre k d'alignements entre deux arrets consecutifs.
+nombre_non_borne
+              pour tout N et tout a < N, un mouvement periodique d'energie -1, a l'arret aux instants 0 et P et jamais entre les deux, avec
+              exactement 530 + 32 N alignements entre ces arrets, ou le meme corps passe au milieu deux fois de suite une seule fois,
+              apres 265 + 16 a alignements. Ces N mouvements sont tous differents.
+croissance_exponentielle
+              pour tout m et tout mot de m bits, un mouvement periodique du meme genre, avec exactement 265 + 578 m alignements entre deux
+              arrets consecutifs, ou les places des doublons codent le mot (lemmes lecture et autre_bout). Il y a donc au moins 2^m
+              mouvements differents avec ce nombre d'alignements. (Cette derniere phrase est tiree a la main de l'enonce : voir le
+              commentaire dans Expo9.v.)
+
+La question « Are there infinitely many periodic non-collision
+brake orbits for the equal mass three-body problem? » est posee dans arXiv 2612.31057 (18 decembre 2026).
+
+L'idee : une orbite quitte un ballet periodique (le manege), passe par un arret, et revient au manege par le chemin inverse. On intercale
+n tours de manege de plus avant de repasser par l'arret. Chaque suite de vols compatible est realisee par une seule solution
+(contraction) ; la suite est symetrique dans le temps, donc la solution aussi, et ses vitesses s'annulent au milieu.
+
+Verifier : installer Coq et ses bibliotheques (Ubuntu 24.04 : sudo apt install coq libcoq-coquelicot libcoq-bignums), puis
+  sh verifier.sh        dans un dossier contenant seulement ces fichiers (mesure le 24 decembre 2026 : 6 491 secondes, soit 1 h 48,
+                        sur un coeur partage avec d'autres calculs ; 2 Go de memoire libre)
+
+A relire en priorite, car Coq ne peut pas juger si un enonce dit ce qu'on croit :
+  Mouvement2.v (mouvement, newton), Perm2.v (solution, type : qui est au milieu), Final2.v (solution_globale),
+  le debut de Repos9.v (arret, memes_places, aligne), le debut de Borne9.v (borne_par), ChuteLibre9.v, DicteeLibre9.v,
+  Bornes9.v, Continuum9.v, Sensible9.v, Dense9.v, Univers9.v, Nombre9.v et
+  Expo9.v (les enonces).
+Le reste est controle par le noyau : 141 vols certifies (fichiers VP*, VF*), recouvrement des boites, enchainement, symetries.
+Le vol VFB traverse l'arret.
+
+Pieges : trente et un essais, huit sur les vols (pieges9.log), cinq sur Continuum9.v, six sur Voisin9.v et Sensible9.v, six sur Nombre9.v et
+Expo9.v, trois sur Dense9.v, trois sur Univers9.v (pieges_suite.log). Le temoin exact est accepte. Une lettre changee, une arrivee decalee de 2 puissance -34, une duree
+decalee, un pas oublie, une masse changee, un autre type de vol annonce, une symetrie fausse d'une unite : tout est refuse.
+Pour Continuum9.v : une diagonale qui recopie au lieu de changer, une place decalee, une energie fausse, une periodicite testee a la
+mauvaise place, l'aire oubliee : tout est refuse aussi. Pour Sensible9.v : une suite qui n'est pas brisee, un alignement de trop, des etats proches une
+place trop loin, une croissance sous-estimee, une longueur choisie trop courte, une energie fausse : refuses de meme. Pour
+Nombre9.v et Expo9.v : a = N, un doublon decale, un alignement de trop, un premier paquet faux, un bit de trop : refuses aussi. Pour
+Dense9.v : une suite coupee qui se repete, une place de trop, une energie fausse : refuses. Pour Univers9.v : une suite sans longs
+blocs, une rotation qui n'agrandirait pas l'ecart de chaque coordonnee, un echange de corps mal decrit : refuses.
+
+Axiomes (affiches a la fin de chacun des fichiers d'enonces) : ceux des nombres reels de Coq, la logique classique, l'extensionnalite des fonctions, et
+les entiers machine de 63 bits integres au noyau, avec leurs regles de calcul.
