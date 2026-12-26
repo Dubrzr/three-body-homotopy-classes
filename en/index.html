@@ -198,6 +198,31 @@ code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#fff}
 #arrets .pile{display:flex;gap:3px;justify-content:center;width:100%;height:34px;margin-top:10px}
 #arrets .pile.finie b{animation:reste 1.1s ease-out}
 #arrets .dit{min-height:1.5em;margin-top:8px;color:#fff;text-align:center;font-variant-numeric:lining-nums tabular-nums;text-wrap:balance}
+/* le chemin parcouru */
+.pt{display:inline-grid;place-items:center;box-sizing:border-box;width:23px;height:23px;border:2.5px solid var(--or);border-radius:50%;background:#000;font-style:normal}
+.p-fait{background:var(--or)}
+.p-demi{background:linear-gradient(90deg,var(--or) 50%,#000 50%)}
+.p-cours{border-style:dashed}
+.p-vide{border-color:var(--pierre)}
+.p-autre{border-color:var(--plomb);background:var(--plomb)}
+.etats{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;padding:0;list-style:none;color:#fff}
+.etats li{display:flex;align-items:center;gap:9px}
+.route{margin:30px 0 26px;padding:0;list-style:none;max-width:66ch}
+.route>li{position:relative;padding:0 0 32px 42px}
+.route>li::before{content:"";position:absolute;left:10px;top:20px;bottom:-14px;width:3px;background:var(--plomb)}
+.route>li:nth-last-child(2)::before{background:repeating-linear-gradient(180deg,var(--plomb) 0 7px,transparent 7px 14px)}
+.route>.fin{padding-bottom:0}.route>.fin::before{display:none}
+.route>li>.pt{position:absolute;left:0;top:7px}
+.route .qui{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin:0;color:#cfc8b8;line-height:1.25}
+.route .qui b{color:#fff;font:700 29px/1.2 "Old Standard TT","Times New Roman",serif;font-variant-numeric:lining-nums}
+.route h3{margin:3px 0 5px;font-size:21px;line-height:1.28;text-wrap:balance}
+.route p{margin:0}
+.route .un{white-space:nowrap}
+.route>li>.p-inconnu{left:-4px;top:-3px;width:31px;height:31px;border:0;color:#fff;font:700 31px/1 "Old Standard TT","Times New Roman",serif}
+.sept{margin:12px 0 0;padding:0;list-style:none}
+.sept li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 11px;margin:0 0 11px}
+.sept .pt{width:30px;height:30px;padding-top:2px;color:#fff;font:700 19px/1 "Old Standard TT","Times New Roman",serif;font-variant-numeric:lining-nums}
+.sept .p-fait{color:#120c00}
 /* trois fins */
 #fins .trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
 #fins figure{margin:0;text-align:center}
@@ -326,7 +351,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
  <header id="titre">
   <h1>The three-body clock</h1>
   <p>Three bodies of equal mass attract each other, and their dance is chaotic. Yet each of them hides a clock that never runs backwards.</p>
-  <p class="sauts"><a href="#alors">Why it is interesting</a><a href="#question">The fourteen results</a><a href="../" lang="fr" hreflang="fr">En français</a></p>
+  <p class="sauts"><a href="#alors">Why it is interesting</a><a href="#chemin">The road so far</a><a href="#question">The fourteen results</a><a href="../" lang="fr" hreflang="fr">En français</a></p>
  </header>
  <div id="ciel"><canvas id="danse" role="img" aria-label="Three bodies in motion. Move a body with your finger, then let it go to start again from rest."></canvas><p id="mot" aria-live="polite"></p></div>
  <div id="cadrans" aria-label="One clock per body">
@@ -386,6 +411,62 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   <p>Coq has a limit, though. It checks the proof, not that the proved sentence really says what we believe. That is why the eye of a specialist is still needed.</p>
  </div></details>
  </div>
+</section>
+
+<section class="bande" id="chemin">
+ <h2>The road so far</h2>
+ <p class="grand">Are we getting closer to the answer? No percentage would make sense: nobody knows how long the road is.</p>
+ <p>But one can follow the road of the questions already asked, from the oldest to the most recent, and see where each of them stands.</p>
+ <ul class="etats">
+  <li><i class="pt p-fait"></i>Answered here</li>
+  <li><i class="pt p-demi"></i>Partly answered here</li>
+  <li><i class="pt p-cours"></i>In progress</li>
+  <li><i class="pt p-vide"></i>Open</li>
+  <li><i class="pt p-autre"></i>Settled by others</li>
+ </ul>
+ <ol class="route">
+  <li><i class="pt p-autre"></i><p class="qui"><b>1890</b>Henri Poincaré</p>
+   <h3>Can a formula <span class="un">foresee</span> everything?</h3>
+   <p>Not by the usual way, Poincaré showed. In 1912, Karl Sundman found one by another path, but it is <a href="https://arxiv.org/abs/1508.02312">of no practical use</a>.</p></li>
+  <li><i class="pt p-demi"></i><p class="qui"><b>1892</b>Henri Poincaré</p>
+   <h3>As close as one likes to any motion, is there one that repeats itself?</h3>
+   <p><a href="https://arxiv.org/abs/2003.03208">Still open</a>. So far, <a href="#r9">result IX</a> says yes around infinitely many starts, but they are very special.</p></li>
+  <li><i class="pt p-fait"></i><p class="qui"><b>1922</b>Jean Chazy</p>
+   <h3>Can a body go ever farther, and always come back?</h3>
+   <p>Yes. It was proved in special cases from 1960 on, and <a href="https://arxiv.org/abs/2207.14351">in 2022</a> for all masses, except three equal ones. This last case is settled by <a href="#r7">result VII</a>, with a certified computation.</p></li>
+  <li><i class="pt p-demi"></i><p class="qui"><b>1927</b>George Birkhoff, then Michael Herman</p>
+   <h3>As close as one likes to any start, is there one from which a body leaves for ever?</h3>
+   <p><a href="https://arxiv.org/abs/1305.3191">Still open</a>. Herman called it the oldest question of the field. So far, <a href="#r13">result XIII</a> says yes around infinitely many starts, again very special ones.</p></li>
+  <li><i class="pt p-vide"></i><p class="qui"><b>1970</b>Vladimir Alekseev, after Andrey Kolmogorov</p>
+   <h3>What share of the starts makes these endless trips out and back?</h3>
+   <p>A zero share, it is believed. <a href="https://arxiv.org/abs/2212.05684">Nobody has proved it</a>, and nothing on this page brings it closer.</p></li>
+  <li><i class="pt p-fait"></i><p class="qui"><b>1996</b>Wu-Yi Hsiang, then Richard Montgomery</p>
+   <h3>Do all the families of dances exist?</h3>
+   <p>Yes, with a hint of overall rotation: Moeckel and Montgomery proved it <a href="https://arxiv.org/abs/1412.2263">in 2014</a>. Yes without rotation, for three equal masses: this is <a href="#r10">result X</a>. For very different masses, it remains open.</p></li>
+  <li><i class="pt p-fait"></i><p class="qui"><b>2012</b>Richard Montgomery</p>
+   <h3>And all the sequences of alignments, repeats included?</h3>
+   <p>No, whatever the masses: this is <a href="#r2">result II</a>. Sorting the possible sequences from the impossible ones remains to be done.</p></li>
+  <li><i class="pt p-fait"></i><p class="qui"><b>About 2015</b>Richard Montgomery</p>
+   <h3>Is a certain dance impossible?</h3>
+   <p>He conjectured so. One such dance is shown by <a href="#r3">result III</a>.</p></li>
+  <li><i class="pt p-fait"></i><p class="qui"><b>2024</b>Richard Montgomery, in a book</p>
+   <h3>Do all the braids with three strands exist?</h3>
+   <p>Yes, for three equal masses: this is <a href="#r11">result XI</a>.</p></li>
+  <li><i class="pt p-demi"></i><p class="qui"><b>2026</b>Hristov, Hristova, Montgomery and Trettel</p>
+   <h3>Seven questions about bodies dropped at rest</h3>
+   <ol class="sept">
+    <li><i class="pt p-fait">1</i><span>Are there infinitely many ballets without collision? <strong>Yes</strong>, for equal masses: <a href="#r9">result IX</a>.</span></li>
+    <li><i class="pt p-fait">2</i><span>Are they all unstable? <strong>No</strong>, with well chosen masses: <a href="#r15">result XV</a>.</span></li>
+    <li><i class="pt p-fait">3</i><span>Do some motions stay together without ever repeating themselves? <strong>Yes</strong>, for equal masses: <a href="#r9">result IX</a>.</span></li>
+    <li><i class="pt p-vide">4</i><span>Do almost all of them end up expelling a body?</span></li>
+    <li><i class="pt p-vide">5</i><span>Do the starts of the ballets pile up until they cover an area?</span></li>
+    <li><i class="pt p-cours">6</i><span>After the same beginning, are several continuations always possible? <strong>In progress</strong>.</span></li>
+    <li><i class="pt p-cours">7</i><span>Next to a triple collision, does some order remain? <strong>In progress</strong>.</span></li>
+   </ol></li>
+  <li class="fin"><i class="pt p-inconnu">?</i><h3>And the questions nobody has asked yet</h3>
+   <p>They are the reason why the road has no length.</p></li>
+ </ol>
+ <p><strong>To be read with care.</strong> The gap between two dots says nothing about the work that remains: Birkhoff has been waiting for a century. Most of these answers are for three equal masses, without overall rotation. And no specialist has reviewed them yet.</p>
 </section>
 
 <section class="bande" id="question">

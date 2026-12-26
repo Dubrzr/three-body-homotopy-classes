@@ -197,6 +197,31 @@ code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#fff}
 #arrets .pile{display:flex;gap:3px;justify-content:center;width:100%;height:34px;margin-top:10px}
 #arrets .pile.finie b{animation:reste 1.1s ease-out}
 #arrets .dit{min-height:1.5em;margin-top:8px;color:#fff;text-align:center;font-variant-numeric:lining-nums tabular-nums;text-wrap:balance}
+/* le chemin parcouru */
+.pt{display:inline-grid;place-items:center;box-sizing:border-box;width:23px;height:23px;border:2.5px solid var(--or);border-radius:50%;background:#000;font-style:normal}
+.p-fait{background:var(--or)}
+.p-demi{background:linear-gradient(90deg,var(--or) 50%,#000 50%)}
+.p-cours{border-style:dashed}
+.p-vide{border-color:var(--pierre)}
+.p-autre{border-color:var(--plomb);background:var(--plomb)}
+.etats{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;padding:0;list-style:none;color:#fff}
+.etats li{display:flex;align-items:center;gap:9px}
+.route{margin:30px 0 26px;padding:0;list-style:none;max-width:66ch}
+.route>li{position:relative;padding:0 0 32px 42px}
+.route>li::before{content:"";position:absolute;left:10px;top:20px;bottom:-14px;width:3px;background:var(--plomb)}
+.route>li:nth-last-child(2)::before{background:repeating-linear-gradient(180deg,var(--plomb) 0 7px,transparent 7px 14px)}
+.route>.fin{padding-bottom:0}.route>.fin::before{display:none}
+.route>li>.pt{position:absolute;left:0;top:7px}
+.route .qui{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin:0;color:#cfc8b8;line-height:1.25}
+.route .qui b{color:#fff;font:700 29px/1.2 "Old Standard TT","Times New Roman",serif;font-variant-numeric:lining-nums}
+.route h3{margin:3px 0 5px;font-size:21px;line-height:1.28;text-wrap:balance}
+.route p{margin:0}
+.route .un{white-space:nowrap}
+.route>li>.p-inconnu{left:-4px;top:-3px;width:31px;height:31px;border:0;color:#fff;font:700 31px/1 "Old Standard TT","Times New Roman",serif}
+.sept{margin:12px 0 0;padding:0;list-style:none}
+.sept li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 11px;margin:0 0 11px}
+.sept .pt{width:30px;height:30px;padding-top:2px;color:#fff;font:700 19px/1 "Old Standard TT","Times New Roman",serif;font-variant-numeric:lining-nums}
+.sept .p-fait{color:#120c00}
 /* trois fins */
 #fins .trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
 #fins figure{margin:0;text-align:center}
@@ -325,7 +350,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
  <header id="titre">
   <h1>L'horloge des trois corps</h1>
   <p>Trois astres de même masse s'attirent, et leur danse est chaotique. Chacun cache pourtant une horloge qui ne recule jamais.</p>
-  <p class="sauts"><a href="#alors">Pourquoi c'est intéressant</a><a href="#question">Les quatorze résultats</a><a href="en/" lang="en" hreflang="en">In English</a></p>
+  <p class="sauts"><a href="#alors">Pourquoi c'est intéressant</a><a href="#chemin">Le chemin parcouru</a><a href="#question">Les quatorze résultats</a><a href="en/" lang="en" hreflang="en">In English</a></p>
  </header>
  <div id="ciel"><canvas id="danse" role="img" aria-label="Trois astres en mouvement. Déplacez un astre avec le doigt puis lâchez-le pour repartir de l'arrêt."></canvas><p id="mot" aria-live="polite"></p></div>
  <div id="cadrans" aria-label="Une horloge par astre">
@@ -385,6 +410,62 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   <p>Coq a pourtant une limite. Il vérifie la preuve, pas que la phrase prouvée dise bien ce que l'on croit. C'est pour cela qu'il faut encore l'œil d'un spécialiste.</p>
  </div></details>
  </div>
+</section>
+
+<section class="bande" id="chemin">
+ <h2>Le chemin parcouru</h2>
+ <p class="grand">S'approche-t-on de la réponse ? Aucun pourcentage n'aurait de sens : personne ne connaît la longueur du chemin.</p>
+ <p>Mais on peut suivre la route des questions déjà posées, de la plus ancienne à la plus récente, et voir où en est chacune.</p>
+ <ul class="etats">
+  <li><i class="pt p-fait"></i>Réponse ici</li>
+  <li><i class="pt p-demi"></i>Un morceau ici</li>
+  <li><i class="pt p-cours"></i>En cours</li>
+  <li><i class="pt p-vide"></i>Ouverte</li>
+  <li><i class="pt p-autre"></i>Réglée par d'autres</li>
+ </ul>
+ <ol class="route">
+  <li><i class="pt p-autre"></i><p class="qui"><b>1890</b>Henri Poincaré</p>
+   <h3>Une formule <span class="un">peut-elle</span> tout prévoir ?</h3>
+   <p>Pas par la voie habituelle, montre Poincaré. En 1912, Karl Sundman en trouve une par un autre chemin, mais elle est <a href="https://arxiv.org/abs/1508.02312">inutilisable en pratique</a>.</p></li>
+  <li><i class="pt p-demi"></i><p class="qui"><b>1892</b>Henri Poincaré</p>
+   <h3>Aussi près qu'on veut de n'importe quel mouvement, y en a-t-il un qui se répète ?</h3>
+   <p><a href="https://arxiv.org/abs/2003.03208">Toujours ouverte</a>. Le <a href="#r9">résultat&nbsp;IX</a> dit oui autour d'une infinité de départs, mais ils sont très particuliers.</p></li>
+  <li><i class="pt p-fait"></i><p class="qui"><b>1922</b>Jean Chazy</p>
+   <h3>Un astre peut-il partir toujours plus loin, et toujours revenir ?</h3>
+   <p>Oui. On le démontre dans des cas particuliers à partir de 1960, et <a href="https://arxiv.org/abs/2207.14351">en 2022</a> pour toutes les masses, sauf trois masses égales. Le <a href="#r7">résultat&nbsp;VII</a> règle ce dernier cas, par un calcul certifié.</p></li>
+  <li><i class="pt p-demi"></i><p class="qui"><b>1927</b>George Birkhoff, puis Michael Herman</p>
+   <h3>Aussi près qu'on veut de n'importe quel départ, y en a-t-il un où un astre s'en va pour toujours ?</h3>
+   <p><a href="https://arxiv.org/abs/1305.3191">Toujours ouverte</a>. Herman l'appelait la plus vieille question du domaine. Le <a href="#r13">résultat&nbsp;XIII</a> dit oui autour d'une infinité de départs, là aussi très particuliers.</p></li>
+  <li><i class="pt p-vide"></i><p class="qui"><b>1970</b>Vladimir Alekseev, après Andreï Kolmogorov</p>
+   <h3>Ces allers et retours sans fin, quelle part des départs les fait ?</h3>
+   <p>Une part nulle, pense-t-on. <a href="https://arxiv.org/abs/2212.05684">Personne ne l'a démontré</a>, et rien sur cette page n'en rapproche.</p></li>
+  <li><i class="pt p-fait"></i><p class="qui"><b>1996</b>Wu-Yi Hsiang, puis Richard Montgomery</p>
+   <h3>Toutes les familles de danses existent-elles ?</h3>
+   <p>Oui, avec un soupçon de rotation d'ensemble : Moeckel et Montgomery le démontrent <a href="https://arxiv.org/abs/1412.2263">en 2014</a>. Oui sans rotation, pour trois masses égales : c'est le <a href="#r10">résultat&nbsp;X</a>. Pour des masses très différentes, elle reste ouverte.</p></li>
+  <li><i class="pt p-fait"></i><p class="qui"><b>2012</b>Richard Montgomery</p>
+   <h3>Et toutes les suites d'alignements, doublons compris ?</h3>
+   <p>Non, quelles que soient les masses : c'est le <a href="#r2">résultat&nbsp;II</a>. Le tri entre les suites possibles et les impossibles reste à faire.</p></li>
+  <li><i class="pt p-fait"></i><p class="qui"><b>Vers 2015</b>Richard Montgomery</p>
+   <h3>Une certaine danse est-elle impossible ?</h3>
+   <p>Il le conjecturait. Le <a href="#r3">résultat&nbsp;III</a> en montre une.</p></li>
+  <li><i class="pt p-fait"></i><p class="qui"><b>2024</b>Richard Montgomery, dans un livre</p>
+   <h3>Toutes les tresses à trois brins existent-elles ?</h3>
+   <p>Oui, pour trois masses égales : c'est le <a href="#r11">résultat&nbsp;XI</a>.</p></li>
+  <li><i class="pt p-demi"></i><p class="qui"><b>2026</b>Hristov, Hristova, Montgomery et Trettel</p>
+   <h3>Sept questions sur les astres lâchés sans élan</h3>
+   <ol class="sept">
+    <li><i class="pt p-fait">1</i><span>Y a-t-il une infinité de ballets sans collision ? <strong>Oui</strong>, à masses égales : <a href="#r9">résultat&nbsp;IX</a>.</span></li>
+    <li><i class="pt p-fait">2</i><span>Sont-ils tous instables ? <strong>Non</strong>, avec des masses bien choisies : <a href="#r15">résultat&nbsp;XV</a>.</span></li>
+    <li><i class="pt p-fait">3</i><span>Certains mouvements restent-ils groupés sans jamais se répéter ? <strong>Oui</strong>, à masses égales : <a href="#r9">résultat&nbsp;IX</a>.</span></li>
+    <li><i class="pt p-vide">4</i><span>Presque tous finissent-ils par chasser un astre ?</span></li>
+    <li><i class="pt p-vide">5</i><span>Les départs des ballets s'entassent-ils jusqu'à couvrir une surface ?</span></li>
+    <li><i class="pt p-cours">6</i><span>Après un même début, plusieurs suites sont-elles toujours possibles ? <strong>En cours</strong>.</span></li>
+    <li><i class="pt p-cours">7</i><span>À côté d'une collision à trois, reste-t-il de l'ordre ? <strong>En cours</strong>.</span></li>
+   </ol></li>
+  <li class="fin"><i class="pt p-inconnu">?</i><h3>Et les questions que personne n'a encore posées</h3>
+   <p>C'est à cause d'elles que la route n'a pas de longueur.</p></li>
+ </ol>
+ <p><strong>À lire avec prudence.</strong> L'écart entre deux points ne dit rien du travail qui reste : Birkhoff attend depuis un siècle. La plupart de ces réponses valent pour trois masses égales, sans rotation d'ensemble. Et aucun spécialiste ne les a encore relues.</p>
 </section>
 
 <section class="bande" id="question">
