@@ -28,6 +28,7 @@ Montgomery conjectured that no such solution exists (Conjecture 1 of *Blow-up, h
 ## Files
 
 - [`coq/`](coq): 83 files, shared with result [IV](../04-a-light-body-can-be-forgotten). The statement is in `BalletS.v`: `ballet_S`, `conjecture_1` and its negation `conjecture_1_fausse`.
+- [`one_minute_check.py`](one_minute_check.py): the starting positions and velocities, and an ordinary integration that reads the sequence. It takes one second. It is a check, not a proof.
 - [`interval/`](interval): the two interval programs, also used for results IV and [V](../05-nine-more-families).
 
 ```
