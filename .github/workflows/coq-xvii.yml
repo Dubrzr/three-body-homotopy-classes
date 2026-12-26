@@ -1,0 +1,20 @@
+# Rebuilds the Coq proof of result XVII on GitHub's machines and prints its axioms.
+name: Coq, result XVII
+on:
+  push:
+    paths:
+      - 'results/17-the-longest-wait/coq/**'
+      - '!results/17-the-longest-wait/**/*.md'
+      - '.github/workflows/coq-xvii.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XVII
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
+      - name: Compile the proof
+        run: bash results/17-the-longest-wait/coq/verify.sh

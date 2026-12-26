@@ -1,15 +1,15 @@
-# Trois astres, une IA et quinze résultats
+# Trois astres, une IA et seize résultats
 
 [English](README.md) | **Français**
 
 [![Trois astres sur leur ballet, et la suite de numéros qu'ils écrivent](page/apercu.jpg)](https://dubrzr.github.io/three-body-proofs/)
 
-**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient quinze résultats sur cette question et ses voisines, avec leurs preuves. Ils ont été trouvés par une IA, Claude, en décembre 2026.
+**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient seize résultats sur cette question et ses voisines, avec leurs preuves. Ils ont été trouvés par une IA, Claude, en décembre 2026.
 
 | Vous êtes curieux | Vous êtes mathématicien |
 |---|---|
 | [Jouez avec les trois astres](https://dubrzr.github.io/three-body-proofs/) | [L'article, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [Les quinze résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
+| [Les seize résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
 | [Ce qui est sûr, et ce qui ne l'est pas](#ce-quil-faut-savoir-avant-dy-croire) | [Le dossier du résultat principal](results/10-every-family) |
 | | [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -27,6 +27,7 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 | [XIII](results/13-the-ending) | **Pour certains départs, la fin est imprévisible.** Aussi près qu'on regarde, chacun des trois astres peut être celui qui est chassé. | Coq | 4 |
 | [XV](results/15-seven-questions) | **Lâchés sans élan, et stables.** Trois astres de masses 8, 12 et 15, lâchés de l'arrêt, reviennent s'arrêter sans fin, sans se toucher, et au premier ordre aucune petite perturbation ne grandit de façon exponentielle. C'est la réponse à l'une des sept questions posées le 18 décembre 2026. | Coq | 3 |
 | [XVI](results/16-next-to-a-triple-collision) | **À côté d'une collision à trois.** Certains départs à l'arrêt font tomber trois astres égaux ensemble sur le même point. Partez juste à côté : à l'alignement suivant, puis à tous les autres, le triangle est aussi petit qu'on veut. C'est la réponse à une autre des sept questions. | Coq | 3 |
+| [XVII](results/17-the-longest-wait) | **La plus longue attente.** Entre deux alignements, trois astres égaux ne se font jamais attendre plus longtemps qu'une limite, qui ne dépend que de leur énergie. Le triangle équilatéral l'atteint : on ne peut donc pas faire mieux. | Coq | 3 |
 | [I](results/01-nobody-is-forgotten) | Aucun des trois ne peut éviter le milieu pour toujours. | Coq | 3 |
 | [IX](results/09-dropped-at-rest) | Lâchés sans élan, ils peuvent danser, s'arrêter ensemble et recommencer, d'une infinité de façons. | Coq | 3 |
 | [XII](results/12-from-rest-to-rest) | Lâchés sans élan, ils peuvent danser la famille que l'on veut, puis s'arrêter tous ensemble. | Coq | 3 |
@@ -49,6 +50,7 @@ S'approche-t-on de la réponse au problème des trois corps ? Aucun pourcentage 
 | Birkhoff, 1927, puis Herman, 1998 | Aussi près qu'on veut de n'importe quel départ, y en a-t-il un où un astre s'en va pour toujours ? | [Ouverte](https://arxiv.org/abs/1305.3191). Le [XIII](results/13-the-ending) dit oui autour d'une infinité de départs, là aussi très particuliers. |
 | Alekseev, 1970, après Kolmogorov | Les mouvements qui partent et reviennent sans fin ont-ils une mesure nulle ? | [Ouverte](https://arxiv.org/abs/2212.05684). Rien ici n'en rapproche. |
 | **Hsiang, 1996, puis Montgomery** | **Toutes les familles (classes d'homotopie libre) existent-elles ?** | **Oui pour trois masses égales : [X](results/10-every-family).** Avec un peu de rotation, Moeckel et Montgomery l'avaient démontré [en 2014](https://arxiv.org/abs/1412.2263). Ouverte pour des masses très différentes. |
+| Montgomery, 2007, puis Tsygvintsev, 2023 | Les alignements finissent toujours par venir. Au bout de combien de temps, au plus ? | Le meilleur délai possible, pour trois masses égales : [XVII](results/17-the-longest-wait). Pour toutes les masses, Tsygvintsev avait donné [un premier délai](https://arxiv.org/abs/2211.02512). |
 | Montgomery, 2012 | Toutes les suites d'alignements existent-elles, doublons compris ? | Non, quelles que soient les masses : [II](results/02-nobody-keeps-the-middle). |
 | Montgomery, vers 2015 | Les familles dites des paires serrées sont-elles impossibles, à masses égales ? | Non : [III](results/03-a-refuted-conjecture). |
 | Montgomery, 2024 | Toutes les tresses à trois brins existent-elles ? | Oui, pour trois masses égales : [XI](results/11-every-braid). |
@@ -59,7 +61,7 @@ La même liste, [dessinée comme une route](https://dubrzr.github.io/three-body-
 ## Ce qu'il faut savoir avant d'y croire
 
 - **Tout a été fait par une IA** : les mathématiques, les programmes, les preuves et ces textes sont de Claude (Claude Opus 5.6, Anthropic), à la demande de Julien Dubiel, qui les publie.
-- **Douze résultats sur quinze sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
+- **Treize résultats sur seize sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
 - **Aucun mathématicien ne les a relus à ce jour.** Coq garantit que la conclusion découle des définitions. Il ne dit pas si ces définitions traduisent bien la question, ni si le résultat est nouveau.
 - **Le problème des trois corps n'est pas résolu.** Il n'existe toujours aucune formule utilisable.
 
