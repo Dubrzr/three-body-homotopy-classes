@@ -402,54 +402,81 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
  #haut #famille .mot{justify-content:flex-start}
  #haut #apres{padding:16px 0 0;max-width:none}
 }
+/* pour tout le monde */
+.regle{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:560px;margin:26px 0 4px;padding:0;position:relative;z-index:1}
+.regle li{display:grid;gap:6px;align-content:start;font-size:16px;line-height:1.28;color:#e6e0d2}
+.regle svg{width:100%;height:auto;display:block;background:#1b1812}
+.regle text{font:700 17px "Old Standard TT","Times New Roman",serif}
+#famille .touches button{line-height:1}#famille .touches button b{display:block;font:inherit}#famille .touches button small{display:block;margin-top:3px;font:600 15px/1 "Alegreya Sans",system-ui,sans-serif}
+#haut #famille .verdict{font-size:20px;color:#fff}
+.resultat>summary{grid-template-columns:minmax(0,1fr);padding:17px 34px 18px 0}
+.resultat>summary strong{font-size:24px;margin-bottom:5px}
+.resultat>summary>span:not(.cote){grid-column:1;grid-row:auto}
+.resultat>summary .cote{grid-column:1;grid-row:auto;display:flex;align-items:center;gap:12px}
+.resultat>summary .num{color:#a49b8a;font-size:16px}.resultat[open]>summary .num{color:#d5e8ea}
+.resultat>.corps>p{font-size:19px;line-height:1.5}
+.resultat>.corps>.film{margin-top:0;margin-bottom:22px}.resultat>.corps>p+.film,.resultat>.corps>p+dl,.resultat>.corps>p+ol{margin-top:22px}
+.resultat>.corps>.volet.plus{margin-top:26px}
+.volet.plus>summary{color:#cfc8b8}
+.volet.plus .volet>summary{font-size:19px}
+@media(min-width:860px) and (min-height:560px){#haut #famille .regle{grid-column:2;margin-top:20px}#haut #famille .ecran{grid-row:1/span 10}}
 </style>
 </head>
 <body>
 <section id="haut">
  <header id="titre">
   <h1>Le problème à trois corps :<br>toutes les danses existent</h1>
-  <p>Trois astres de même masse s'attirent, et leur mouvement est chaotique. Dictez-leur quand même une danse, n'importe laquelle : elle existe.</p>
+  <p>Trois étoiles s'attirent dans le vide. Elles tourbillonnent, se frôlent, repartent, et personne ne sait prévoir leur danse longtemps à l'avance. Pourtant, vous pouvez en inventer une : elle existe.</p>
  </header>
  <div class="film" id="famille">
    <div class="ecran"><canvas role="img" aria-label="Trois astres tournent sur un manège, le quittent pour une figure, y reviennent, vont jusqu'à l'arrêt, refont le chemin à l'envers, et recommencent."></canvas></div>
-   <p class="legende" id="fam-l">À chaque alignement, l'un des trois passe entre les deux autres. Dictez l'ordre :</p>
-   <div class="touches" role="group" aria-labelledby="fam-l"><button type="button" class="k0">1</button><button type="button" class="k1">2</button><button type="button" class="k2">3</button><button type="button" class="ote" aria-label="Effacer le dernier numéro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12v14H9L3 12zM12 9l6 6M18 9l-6 6"/></svg></button></div>
+   <ol class="regle">
+    <li><svg viewBox="0 0 120 84" aria-hidden="true"><g fill="none" stroke-width="2" stroke-linecap="round"><path stroke="#c8102e" d="M58 66C34 74 16 60 24 42"/><path stroke="#3f74ff" d="M70 20C96 22 108 42 96 58"/><path stroke="#f2a010" d="M40 36C38 22 46 14 58 14"/></g><circle cx="58" cy="66" r="8" fill="#c8102e" stroke="#fff" stroke-width="1.6"/><circle cx="96" cy="58" r="8" fill="#1240be" stroke="#fff" stroke-width="1.6"/><circle cx="60" cy="14" r="8" fill="#f2a010" stroke="#fff" stroke-width="1.6"/></svg><span>Trois étoiles s'attirent et tournent.</span></li>
+    <li><svg viewBox="0 0 120 84" aria-hidden="true"><path stroke="#8b8272" stroke-width="2" d="M8 22H112"/><path stroke="#fff" stroke-width="2" d="M60 32V50" stroke-dasharray="3 4"/><circle cx="20" cy="22" r="8" fill="#c8102e" stroke="#fff" stroke-width="1.6"/><circle cx="60" cy="22" r="8" fill="#f2a010" stroke="#fff" stroke-width="1.6"/><circle cx="100" cy="22" r="8" fill="#1240be" stroke="#fff" stroke-width="1.6"/><rect x="49" y="54" width="22" height="22" fill="#f2a010"/><text x="60.0" y="70.72" text-anchor="middle" fill="#120c00">3</text></svg><span>Quand elles sont en ligne, on note la couleur de celle du milieu.</span></li>
+    <li><svg viewBox="0 0 120 84" aria-hidden="true"><rect x="5" y="31" width="22" height="22" fill="#f2a010"/><text x="16.0" y="47.72" text-anchor="middle" fill="#120c00">3</text><rect x="31" y="31" width="22" height="22" fill="#c8102e"/><text x="42.0" y="47.72" text-anchor="middle" fill="#fff">1</text><rect x="57" y="31" width="22" height="22" fill="#1240be"/><text x="68.0" y="47.72" text-anchor="middle" fill="#fff">2</text><rect x="83" y="31" width="22" height="22" fill="#f2a010"/><text x="94.0" y="47.72" text-anchor="middle" fill="#120c00">3</text><g fill="#cfc8b8"><circle cx="111" cy="51" r="1.7"/><circle cx="117" cy="51" r="1.7"/></g></svg><span>Couleur après couleur, c'est leur danse.</span></li>
+   </ol>
+   <p class="legende" id="fam-l">À vous : choisissez des couleurs, dans l'ordre que vous voulez.</p>
+   <div class="touches" role="group" aria-labelledby="fam-l"><button type="button" class="k0"><b>1</b><small>rouge</small></button><button type="button" class="k1"><b>2</b><small>bleu</small></button><button type="button" class="k2"><b>3</b><small>or</small></button><button type="button" class="ote" aria-label="Effacer le dernier numéro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12v14H9L3 12zM12 9l6 6M18 9l-6 6"/></svg></button></div>
    <p class="mot" aria-label="La famille choisie"></p>
    <p class="verdict" aria-live="polite"></p>
-   <div class="deux"><button class="plaque fort" type="button">Lancer cette danse</button><button class="plaque marche" type="button">Pause</button></div>
-   <p class="idees">Essayez aussi <button type="button" data-u="123123">le huit</button>, <button type="button" data-u="2323">2, 3, 2, 3</button> ou <button type="button" data-u="12123123">la plus rebelle</button>.</p>
+   <div class="deux"><button class="plaque fort" type="button">Regarder cette danse</button><button class="plaque marche" type="button">Pause</button></div>
+   <p class="idees">Pas d'idée ? Essayez <button type="button" data-u="123123">le huit</button>, <button type="button" data-u="2323">bleu, or, bleu, or</button> ou <button type="button" data-u="12123123">la plus rebelle</button>.</p>
    <details class="volet"><summary>Quels détours ?</summary><div>
-   <p>Entre les passages demandés, les astres en font beaucoup d'autres, qui se défont : quand le même passe deux fois de suite au milieu, on efface les deux. Voici ce qui reste, en direct. À la fin, il ne reste que votre suite.</p>
+   <p>Entre deux de vos couleurs, les étoiles font des détours. Ils sont faciles à reconnaître : quand la même étoile passe deux fois de suite au milieu, les deux passages s'annulent. Votre danse compte <b class="compte"></b> passages en tout, et presque tous s'annulent. Voici ce qui reste, en direct. À la fin, il ne reste que vos couleurs.</p>
    <p class="dit"></p>
    <div class="pile" aria-hidden="true"></div>
    <div class="courbe"><canvas role="img" aria-label="La longueur de la suite qui reste, au cours de la danse. Elle monte pendant chaque détour, puis redescend quand il s'efface. Les numéros choisis s'inscrivent un par un."></canvas></div>
    </div></details>
   </div>
  <div id="apres">
-  <p>C'est le résultat principal de cette page. Une IA l'a trouvé en décembre 2026, et un logiciel de preuve a contrôlé chaque étape. <a href="#r10">Comment est-ce possible ?</a></p>
-  <nav class="sauts"><a href="#alors">Le problème</a><a href="#question">Les résultats</a><a href="#chemin">Le chemin parcouru</a><a href="#croire">Peut-on y croire ?</a><a href="en/" lang="en" hreflang="en">In English</a></nav>
+  <p><strong>Et si vous en inventez une autre ?</strong> Elle existe aussi. Quelle que soit la suite de couleurs, il y a une façon de lancer trois étoiles de même poids pour l'obtenir. Les mathématiciens se posaient la question depuis trente ans. Une intelligence artificielle y a répondu en décembre 2026, et un logiciel a contrôlé chaque étape de sa preuve. <a href="#r10">Comment est-ce possible ?</a></p>
+  <nav class="sauts"><a href="#alors">Pourquoi c'est si difficile</a><a href="#question">Les quinze découvertes</a><a href="#chemin">Le chemin parcouru</a><a href="#croire">Peut-on y croire ?</a><a href="en/" lang="en" hreflang="en">In English</a></nav>
  </div>
 </section>
 
 <section class="bande" id="alors">
- <h2>Le problème</h2>
- <p class="grand">Avec deux astres, tout se prévoit. Ajoutez-en un troisième, et le chaos s'installe.</p>
- <p>Deux astres tournent l'un autour de l'autre, et depuis Newton une formule donne leur avenir. Pour trois, il n'existe aucune formule utilisable, et le plus petit écart au départ finit souvent par tout changer. C'est en étudiant ce problème qu'Henri Poincaré a <a href="https://ui.adsabs.harvard.edu/abs/1994AHES...48..107B/abstract">décrit le chaos</a> pour la première fois, en 1890.</p>
+ <h2>Pourquoi c'est si difficile</h2>
+ <p class="grand">Avec deux étoiles, tout est prévisible. Avec trois, presque plus rien ne l'est.</p>
+ <p>La Terre tourne autour du Soleil : on sait où elle sera dans mille ans. Mais prenez trois étoiles de même poids, et déplacez l'une d'elles d'un cheveu au départ : toute leur histoire change. C'est le chaos. Henri Poincaré l'a <a href="https://ui.adsabs.harvard.edu/abs/1994AHES...48..107B/abstract">décrit pour la première fois</a> en 1890, en étudiant justement trois corps.</p>
  <h3>Voyez le chaos vous-même</h3>
- <p>Chaque point de cette image est un départ. Le rouge et le bleu sont posés en bas. Touchez un point : l'or se place là, et on lâche les trois.</p>
+ <p>Les étoiles rouge et bleue attendent en bas. Touchez l'image : la dorée se pose là où vous touchez, et on lâche les trois. Recommencez juste à côté, et comparez.</p>
  <div class="film" id="carte">
   <div class="ecran"><canvas role="img" aria-label="Carte de tous les départs possibles. De larges rubans unis, rouges, bleus et or, traversent un fond noir couvert d'une poussière des trois couleurs mêlées."></canvas><span class="zoom"></span></div>
   <p class="dit" aria-live="polite"></p>
   <div class="deux"><button class="plaque fort" type="button">Au hasard</button><button class="plaque" type="button">Un départ prouvé</button></div>
  </div>
- <p>La couleur dit lequel des trois finit éjecté. Plus elle est vive, plus il part tôt. En noir, ils tournent encore ensemble à la fin du calcul.</p>
- 
- <p>Sous chaque anneau blanc se cache un départ qui se répète exactement, pour toujours. C'est prouvé ici, et un millième à côté, tout est déjà perdu.</p>
+ <p>La couleur dit laquelle des trois finit chassée par les deux autres. En noir, elles dansent encore à la fin du film. Là où les couleurs tombent en poussière, personne ne peut deviner.</p>
+ <p>Sous chaque anneau blanc se cache un départ parfait : les trois étoiles y refont la même danse pour toujours. Un millième à côté, et tout est perdu.</p>
  
  <div class="volets">
-<details class="volet"><summary>Et de plus près ?</summary><div>
-<p>Dans les rubans, on peut prévoir. Dans la poussière, deux points voisins n'ont plus rien à voir. Et de plus près, elle ne devient pas plus simple : elle cache d'autres étoiles à trois branches, comme celle du centre.</p>
- <figure class="loupe"><img src="loupe.webp" width="924" height="300" alt="Trois vues de la carte. La même étoile à trois branches, rouge, bleue et or, apparaît au centre, puis cachée dans la poussière et grossie 57 fois, puis cachée à côté de la deuxième et grossie 1 200 fois."><figcaption><span>au centre</span><span>grossie 57 fois</span><span>grossie 1 200 fois</span></figcaption></figure>
+<details class="volet"><summary>À quoi ça sert ?</summary><div>
+<p>Demain, rien ne change. Ces astres sont idéaux : mêmes masses, aucun voisin, pas de rotation d'ensemble. C'est de la recherche fondamentale, et elle finit parfois par servir là où personne ne l'attendait. Les trois corps l'ont déjà fait.</p>
+ <ol class="temps">
+  <li><b>1890</b><span>Poincaré étudie trois astres pour un concours. Il y découvre le chaos.</span></li>
+  <li><b>1963</b><span>Lorenz retrouve ce chaos en simulant la météo. Voilà pourquoi une prévision au jour le jour ne dépasse pas <a href="https://www.psu.edu/news/research/story/predictability-limit-scientists-find-bounds-weather-forecasting">deux semaines environ</a>.</span></li>
+  <li><b>2001</b><span>La sonde Genesis part en se laissant porter par des orbites instables, comme celles que Poincaré étudiait. Une fois lancée, son <a href="https://www.gg.caltech.edu/~mwl/publications/papers/genesis.pdf">trajet idéal</a> ne demande que 6 mètres par seconde de manœuvres : la vitesse d'un vélo.</span></li>
+ </ol>
+ <p>De la question à la sonde, il s'est passé un siècle. À quoi serviront les résultats de cette page ? Je n'en sais rien, et peut-être à rien. On les cherche d'abord pour comprendre.</p>
 </div></details>
 <details class="volet"><summary>Pourquoi chercher des preuves, et pas seulement des simulations ?</summary><div>
 <p>Un ordinateur peut essayer un milliard de départs, il en reste une infinité. Et ses arrondis finissent par le tromper. Une preuve n'a aucun de ces deux défauts, mais elle se fait attendre : le chaos qu'Edward Lorenz a vu en 1963 dans un modèle de météo n'a été <a href="https://pi.math.cornell.edu/~warwick/main/papers/pacifico.pdf">prouvé qu'en 1999</a>.</p>
@@ -460,26 +487,28 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   <li><strong>Ce qu'on peut choisir</strong>Dictez un numéro de téléphone, ou toutes les décimales de pi : il existe un mouvement où les trois astres les récitent. C'est comme un piano : on ne choisit pas le son de l'instrument, seulement l'ordre des notes. Ici, les notes sont des nombres de tours.</li>
  </ul>
 </div></details>
-<details class="volet"><summary>À quoi ça sert ?</summary><div>
-<p>Demain, rien ne change. Ces astres sont idéaux : mêmes masses, aucun voisin, pas de rotation d'ensemble. C'est de la recherche fondamentale, et elle finit parfois par servir là où personne ne l'attendait. Les trois corps l'ont déjà fait.</p>
- <ol class="temps">
-  <li><b>1890</b><span>Poincaré étudie trois astres pour un concours. Il y découvre le chaos.</span></li>
-  <li><b>1963</b><span>Lorenz retrouve ce chaos en simulant la météo. Voilà pourquoi une prévision au jour le jour ne dépasse pas <a href="https://www.psu.edu/news/research/story/predictability-limit-scientists-find-bounds-weather-forecasting">deux semaines environ</a>.</span></li>
-  <li><b>2001</b><span>La sonde Genesis part en se laissant porter par des orbites instables, comme celles que Poincaré étudiait. Une fois lancée, son <a href="https://www.gg.caltech.edu/~mwl/publications/papers/genesis.pdf">trajet idéal</a> ne demande que 6 mètres par seconde de manœuvres : la vitesse d'un vélo.</span></li>
- </ol>
- <p>De la question à la sonde, il s'est passé un siècle. À quoi serviront les résultats de cette page ? Je n'en sais rien, et peut-être à rien. On les cherche d'abord pour comprendre.</p>
+<details class="volet"><summary>Et de plus près ?</summary><div>
+<p>Dans les rubans, on peut prévoir. Dans la poussière, deux points voisins n'ont plus rien à voir. Et de plus près, elle ne devient pas plus simple : elle cache d'autres étoiles à trois branches, comme celle du centre.</p>
+ <figure class="loupe"><img src="loupe.webp" width="924" height="300" alt="Trois vues de la carte. La même étoile à trois branches, rouge, bleue et or, apparaît au centre, puis cachée dans la poussière et grossie 57 fois, puis cachée à côté de la deuxième et grossie 1 200 fois."><figcaption><span>au centre</span><span>grossie 57 fois</span><span>grossie 1 200 fois</span></figcaption></figure>
 </div></details>
+
+
+
  </div>
 </section>
 
 <section class="bande" id="question">
- <h2>Quinze résultats, quatre questions</h2>
- <p>Touchez un résultat : il s'ouvre, avec un film et l'explication. Les barres orange donnent sa portée, sur une échelle de 1 à 6. <a href="#echelle">D'où vient cette échelle</a></p>
- <div class="theme"><h3>Quelles danses existent ?</h3><p>Quand les trois astres s'alignent, l'un d'eux est au milieu. Notez-le à chaque fois : vous obtenez une suite. Lesquelles sont possibles ?</p>
-  <details class="resultat" id="r10"><summary><b class="rom" aria-hidden="true">X</b><span><strong>Toutes les familles</strong>Composez une famille, n'importe laquelle : trois astres peuvent la danser. C'est la réponse à l'une des questions que pose un livre paru en 2024.<span class="etat"><span class="neuf">A priori inédit</span><span class="ctl">Vérifié par Coq</span></span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i></span><span class="sr">Niveau 5 sur 6</span></span></summary>
+ <h2>Quinze découvertes</h2>
+ <p>Touchez-en une : elle s'ouvre, avec un petit film. Les barres orange disent à quel point elle compte, de 1 à 6. <a href="#echelle">D'où vient cette note</a></p>
+ <div class="theme"><h3>Quelles danses existent ?</h3><p>Une danse, c'est une suite de couleurs : celle de l'étoile du milieu, chaque fois que les trois se retrouvent en ligne.</p>
+  <details class="resultat" id="r10"><summary><strong>Toutes les danses existent</strong><span class="court">Choisissez des couleurs, dans l'ordre que vous voulez. Il y a toujours une façon de lancer trois étoiles pour qu'elles fassent cette danse.</span><span class="etat"><span class="neuf">Nouveau, semble-t-il</span><span class="ctl">Preuve vérifiée</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i></span><span class="sr">Niveau 5 sur 6</span><span class="num">résultat X</span></span></summary>
    <div class="corps">
+<p><strong>La question.</strong> Imaginez un piano dont personne ne sait si toutes les mélodies sont jouables. Peut-être que les lois de la physique en interdisent certaines. Richard Montgomery, le mathématicien qui a rendu la question célèbre, pensait que oui.</p>
+<p><strong>La réponse.</strong> Aucune n'est interdite. Trois étoiles de même poids peuvent jouer toutes les suites de couleurs, à des détours près, qui s'annulent.</p>
+<p><strong>L'astuce.</strong> Quelques pas de danse suffisent, à condition de bien les enchaîner. Le plus utile sert de gomme : les étoiles ralentissent jusqu'à s'arrêter presque, puis refont le chemin à l'envers, et ce qu'elles venaient d'écrire s'efface. Avec ces pas-là, on écrit n'importe quelle danse, comme on écrit n'importe quel mot avec un alphabet.</p>
+<p><a href="#famille">Inventer une danse, en haut de la page</a></p>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
 <p class="grand">Choisissez n'importe quelle famille : elle existe. Trois astres de même masse, sans rotation d'ensemble, peuvent la danser.</p>
-  <p><a href="#famille">Composez la vôtre, en haut de la page</a></p>
   <p>À chaque alignement, on note le numéro de l'astre du milieu. Quand le même revient deux fois de suite, on efface les deux. Ce qui reste, c'est la famille. Il y en a une infinité, et Montgomery demande si toutes se dansent. À masses égales, la réponse est oui.</p>
   <p>Pour les spécialistes, l'article en anglais, la preuve Coq complète et un programme de contrôle sont dans <a href="https://github.com/Dubrzr/three-body-proofs">un dépôt public</a>.</p>
   <p>Tout repose sur le manège du résultat VI et sur trois morceaux : deux figures, A et B, et l'arrêt du résultat IX.</p>
@@ -501,15 +530,20 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Pourquoi 5 et pas 6.</strong> La question est célèbre, mais dans ce seul domaine. La réponse ne vaut que pour trois masses égales, et ses danses comptent des milliers d'alignements : un spécialiste sévère dirait 4. Pour atteindre le 6, il faudrait la même réponse pour toutes les masses, ou une preuve qui montre pourquoi c'est vrai, sans ordinateur.</p>
    </div></details>
    </div></details>
-  <details class="resultat" id="r11"><summary><b class="rom" aria-hidden="true">XI</b><span><strong>Toutes les tresses</strong>En dansant, trois astres tressent leurs trajets. Dessinez n'importe quelle tresse à trois brins : un mouvement la trace, se referme exactement, et recommence.<span class="etat"><span class="neuf">A priori inédit</span><span class="ctl">Vérifié par Coq</span></span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></span><span class="sr">Niveau 4 sur 6</span></span></summary>
+   </div></details>
+  <details class="resultat" id="r11"><summary><strong>Toutes les tresses existent</strong><span class="court">En dansant, trois étoiles tressent leurs trajets, comme trois mèches de cheveux. Dessinez n'importe quelle tresse : trois étoiles peuvent la faire, et la recommencer sans fin.</span><span class="etat"><span class="neuf">Nouveau, semble-t-il</span><span class="ctl">Preuve vérifiée</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></span><span class="sr">Niveau 4 sur 6</span><span class="num">résultat XI</span></span></summary>
    <div class="corps">
-<p class="grand">Trois astres qui dansent tracent une tresse dans le temps. Choisissez n'importe quelle tresse à trois brins : trois astres de même masse peuvent la tracer, puis la retracer sans fin.</p>
-  <div class="film" id="tresse">
+<div class="film" id="tresse">
    <div class="choix" role="group" aria-label="Choisir un ballet"></div>
    <div class="ecran"><canvas role="img" aria-label="Trois brins, rouge, bleu et or, s'enroulent les uns autour des autres sous trois astres en mouvement."></canvas></div>
-   <p class="dit">Sous chaque astre, son passé. Un tour entier sépare deux anneaux.</p>
+   <p class="dit">Sous chaque étoile, son passé. Un tour entier sépare deux anneaux.</p>
    <button class="plaque marche" type="button">Pause</button>
   </div>
+<p><strong>Comment la voir.</strong> Filmez la danse d'en haut, puis empilez les images. Chaque étoile laisse une mèche derrière elle, et les mèches se croisent. Tournez autour avec le doigt.</p>
+<p><strong>Pourquoi c'est étonnant.</strong> Aucune tresse ne manque, même la plus emmêlée. Et parfois, les trois étoiles se suivent sur un seul et même chemin, comme un petit train.</p>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
+<p class="grand">Trois astres qui dansent tracent une tresse dans le temps. Choisissez n'importe quelle tresse à trois brins : trois astres de même masse peuvent la tracer, puis la retracer sans fin.</p>
+  
   <p>Filmez trois astres vus du dessus, puis empilez les images : chacun laisse un brin, et les brins passent les uns devant les autres. Tournez autour avec le doigt.</p>
   <p>Ce sont les tresses de quatre ballets déjà connus. Le résultat dit qu'aucune tresse ne manque.</p>
   <p><strong>Deux choses de plus que dans le X.</strong> La danse du X se répète en ayant un peu pivoté. Ici, plus rien ne pivote : chaque astre retombe exactement sur une place déjà prise. On choisit donc aussi combien de fois la tresse entière est tordue sur elle-même.</p>
@@ -529,15 +563,20 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Pourquoi 4 et pas 5.</strong> Montgomery s'attendait à cette réponse, et l'essentiel de la méthode vient du X. Les danses obtenues sont aussi démesurées : en général, plus de 10<sup>30</sup> alignements avant de se refermer.</p>
    </div></details>
    </div></details>
-  <details class="resultat" id="r3"><summary><b class="rom" aria-hidden="true">III</b><span><strong>Une conjecture réfutée</strong>Un spécialiste pensait une certaine danse impossible. En voici une. Elle se cachait là où les ordinateurs ne regardaient pas, tout près d'une collision.<span class="etat"><span class="neuf">A priori inédit</span><span class="ctl">Vérifié par Coq</span></span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></span><span class="sr">Niveau 4 sur 6</span></span></summary>
+   </div></details>
+  <details class="resultat" id="r3"><summary><strong>Une danse que l'on croyait impossible</strong><span class="court">Un spécialiste pensait que cette danse ne pouvait pas exister. La voici.</span><span class="etat"><span class="neuf">Nouveau, semble-t-il</span><span class="ctl">Preuve vérifiée</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></span><span class="sr">Niveau 4 sur 6</span><span class="num">résultat III</span></span></summary>
    <div class="corps">
-<p>Quand un astre passe au milieu puis y repasse aussitôt, on peut déformer le mouvement, sans collision, jusqu'à effacer les deux passages. Montgomery enlève donc ces doublons deux par deux, et demande quelles suites il reste.</p>
-  <p>Avec cette règle, <strong><span class="u">2, 3, 2, 3…</span> existe.</strong> Voici un ballet de cette famille, à trois masses égales.</p>
-  <div class="film" id="boucle">
+<div class="film" id="boucle">
   <div class="ecran"><canvas role="img" aria-label="Ballet de trois astres de même masse. Ils se frôlent tous les trois au centre, s'éloignent, puis reviennent. Alignements : 2, 3, 1, 1, 3, 1, 1, 3, et ainsi de suite."></canvas><span class="zoom" aria-hidden="true"></span></div>
   <div class="lignes" aria-hidden="true"><span>Tout</span><div class="ruban brut"></div><span>Sans doublons</span><div class="ruban net"></div></div>
   <button class="plaque">Pause</button>
  </div>
+<p><strong>Où elle se cachait.</strong> Deux étoiles s'y frôlent de très près, et si vite que les ordinateurs perdent facilement le fil. On ne regardait donc pas là.</p>
+<p><strong>Comment en être sûr.</strong> La danse a été suivie en comptant chaque erreur d'arrondi, et un logiciel a contrôlé tout le raisonnement. Elle se répète vraiment.</p>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
+<p>Quand un astre passe au milieu puis y repasse aussitôt, on peut déformer le mouvement, sans collision, jusqu'à effacer les deux passages. Montgomery enlève donc ces doublons deux par deux, et demande quelles suites il reste.</p>
+  <p>Avec cette règle, <strong><span class="u">2, 3, 2, 3…</span> existe.</strong> Voici un ballet de cette famille, à trois masses égales.</p>
+  
  
   <p>À chaque tour, l'astre 1 passe quatre fois au milieu, comme l'exige le résultat I. Mais ses passages s'effacent deux par deux, puis ceux du 3 qui se retrouvent voisins :</p>
   <ol class="etapes">
@@ -552,16 +591,21 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Pourquoi 4 et pas 5.</strong> Un contre-exemple fait tomber une conjecture, mais il ne dit pas ce qui est vrai à la place. Le résultat X s'en charge, et il contient celui-ci.</p>
    </div></details>
    </div></details>
-  <details class="resultat" id="r6"><summary><b class="rom" aria-hidden="true">VI</b><span><strong>Une infinité de familles</strong>Un numéro de téléphone, toutes les décimales de pi : quoi que vous dictiez, un mouvement des trois astres le récite.<span class="etat"><span class="neuf">A priori inédit</span><span class="ctl">Vérifié par Coq</span></span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></span><span class="sr">Niveau 4 sur 6</span></span></summary>
+   </div></details>
+  <details class="resultat" id="r6"><summary><strong>Réciter n'importe quel nombre</strong><span class="court">Un numéro de téléphone, les décimales de pi : quel que soit le nombre, il existe une danse qui le récite, chiffre après chiffre.</span><span class="etat"><span class="neuf">Nouveau, semble-t-il</span><span class="ctl">Preuve vérifiée</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></span><span class="sr">Niveau 4 sur 6</span><span class="num">résultat VI</span></span></summary>
    <div class="corps">
-<p class="grand">On peut dicter aux trois astres n'importe quelle suite de chiffres, même infinie : un mouvement sans collision la récite.</p>
-  <div class="film" id="dictee">
+<div class="film" id="dictee">
    <form><label for="nombre">Dictez un nombre</label><input id="nombre" type="text" inputmode="numeric" autocomplete="off" maxlength="8" value="31415"><button class="plaque fort">Réciter</button></form>
    <div class="ecran"><canvas role="img" aria-label="Trois astres tournent sur trois rails, les quittent pour une figure, puis y reviennent en échangeant leurs places."></canvas></div>
    <p class="dit"></p>
    <ol id="recit"></ol>
    <button class="plaque marche" type="button">Pause</button>
   </div>
+<p><strong>Comment ça marche.</strong> Les étoiles tournent sur un manège, le quittent pour faire une figure, puis y reviennent. On compte les tours de manège entre deux figures : c'est ce nombre de tours qui donne le chiffre.</p>
+<p><strong>Pourquoi c'est étonnant.</strong> Le nombre peut ne jamais finir et ne suivre aucune règle. La danse existe quand même.</p>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
+<p class="grand">On peut dicter aux trois astres n'importe quelle suite de chiffres, même infinie : un mouvement sans collision la récite.</p>
+  
   <p>En gris, un manège : trois rails, un par astre. Ce ballet est très instable, et c'est ce qui le rend utile. Les astres peuvent le quitter, faire une figure, puis y revenir en échangeant leurs rails.</p>
   <p>Entre deux figures, ils font au moins six tours. Ce sont les tours en plus qui donnent le chiffre : neuf tours, c'est un 3. Coq a contrôlé tous les cas où ils font au moins dix tours. De six à neuf tours, cela reste un calcul certifié.</p>
   <p>Et si le même nombre <span class="u">n</span> revient sans fin ? On peut alors choisir un mouvement qui se répète, où les trois astres suivent une seule et même courbe fermée. Sa suite d'alignements compte <span class="u">3 × (122 + 16 n)</span> numéros, et aucun ne s'efface. Chaque <span class="u">n</span> donne donc une famille différente, qui n'en répète aucune autre : <strong>il y en a une infinité.</strong> Et ici, contrairement au résultat X, rien ne s'efface.</p>
@@ -580,10 +624,15 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Pourquoi 4 et pas 5.</strong> La méthode n'est pas de moi, et le résultat X va plus loin. Moeckel signale aussi des travaux plus anciens que je n'ai pas pu lire. Si ce chaos s'y trouve déjà, le niveau descend à 3.</p>
    </div></details>
    </div></details>
-  <details class="resultat" id="r5"><summary><b class="rom" aria-hidden="true">V</b><span><strong>Neuf autres familles</strong>Neuf danses de plus, dont l'existence est maintenant sûre. Avant, parmi les quinze familles les plus courtes, on n'était sûr que d'une seule, à ma connaissance : le huit.<span class="etat"><span class="neuf">Preuves a priori inédites</span><span class="ctl">Calcul certifié</span></span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i></span><span class="sr">Niveau 2 sur 6</span></span></summary>
+   </div></details>
+  <details class="resultat" id="r5"><summary><strong>Neuf danses dont on est enfin sûr</strong><span class="court">Un ordinateur peut montrer à l'écran une danse qui n'existe pas. Ces neuf-là existent : c'est démontré.</span><span class="etat"><span class="neuf">Preuves nouvelles, semble-t-il</span><span class="ctl">Calcul vérifié</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i></span><span class="sr">Niveau 2 sur 6</span><span class="num">résultat V</span></span></summary>
    <div class="corps">
+<ol class="galerie"><li aria-label="Famille 1, 2, 1, 2 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M54.6 45.2L73.8 28L86.6 15L92.6 8.1L95.3 3.8L95.1 3L93.9 3.4L89.1 7.4L81 16.8L79.9 19.7L81.2 20L85.3 17.5L90.9 12.7L95.6 7.5L96.9 4.7L95.2 5.2L91.6 7.7L80.8 17.2L70.2 28.1L54.8 45.4"/><path stroke="#6e98ff" d="M54.2 46.2L53.9 46L52.7 47.2L37.2 65.4L23 80.5L9.6 92.8L5.1 96.2L3.1 96.9L3.8 94.9L7.2 90.4L19.5 77L34.6 62.8L52.8 47.3L54 46.1L53.8 45.8"/><path stroke="#ffc446" d="M54.6 45.2L54.3 46L52.3 43.1L52.3 42.3L61 39L69 33.6L77.5 25.3L80 21.7L80.3 19.7L78.3 20L74.7 22.5L66.4 31L61 39L57.7 47.7L56.9 47.7L54 45.7L54.8 45.4"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 3 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M49.7 50.9L49.2 50.6L47.4 52.3L31.3 71.2L18.6 84.7L8.2 94.1L4.8 96.5L3.1 96.9L3.5 95.2L5.9 91.8L15.3 81.4L28.8 68.7L47.7 52.6L49.4 50.8L49.1 50.3"/><path stroke="#6e98ff" d="M50.1 49.6L71.2 31.3L83 20.2L93.6 8.8L96.4 4.9L96.9 3.1L95.1 3.6L91.2 6.4L79.8 17L68.7 28.8L50.4 49.9"/><path stroke="#ffc446" d="M50.1 49.5L49.5 50.6L50 50.5L49.9 50.1L46.7 46.7L53.3 53.3L49.9 50.1L49.5 50L49.4 50.5L50.5 49.9"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k2">3</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 2, 1, 2 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M51.5 45.6L56.6 54.2L73.4 79.5L77.7 84.9L76.8 81.3L68.5 60.5L64.5 48.6L61.3 57L58.4 61.8L54.4 65.3L50 66.5L45.5 65.3L41.5 61.7L38.4 56.4L35.9 48.6L23.3 80.9L22.4 84.9L25.4 81.3L41.9 56.6L48.5 45.6"/><path stroke="#6e98ff" d="M32.1 55.7L31.1 51.2L32.4 46.1L35.3 41.2L41.3 34.6L3.1 39.5L7.4 40.7L41.6 44.3L50.3 44.7L59.2 44.2L92.2 40.7L97 39.6L93.4 38.8L71.1 36.4L58.7 34.6L64.7 41.2L67.6 46.1L68.9 51.2L67.9 55.7"/><path stroke="#ffc446" d="M66.4 37.8L64.8 35.6L62.4 33.8L56.1 31.7L48.1 32L44.1 33.1L41.5 34.5L43.2 34.2L46.7 32.1L62.7 17.9L65.9 15.8L68.1 15.1L69.5 16.2L69.7 19.5L64.4 41.5L63.9 46.4L64.4 48.4L64.5 45.5L63.6 41.4L60.2 34.1L55.4 29.5L52.7 28.3L50 27.9L47.3 28.3L44.6 29.5L39.8 34.1L36.4 41.4L35.5 45.5L35.6 48.4L36.1 46.5L35.6 41.6L30.2 19L30.7 15.6L31.6 15.1L33 15.3L38 18.5L52.9 31.7L56.7 34.2L58.5 34.5L55.9 33.1L51.9 32L43.9 31.7L37.6 33.8L35.2 35.6L33.6 37.8"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 2, 1, 3 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M55.8 44.1L71.6 29.7L82.6 18.4L87.8 12.3L90.4 8.3L90.4 7.5L89.5 7.7L85.6 11L81.8 15.2L79.8 18.5L80.3 19.4L83.3 17.9L92.6 9.5L96.1 5.2L96.9 3.1L94.8 3.9L90.5 7.4L82.1 16.7L80.6 19.7L81.5 20.2L84.8 18.2L89 14.4L92.3 10.5L92.5 9.6L91.7 9.6L87.7 12.2L81.6 17.4L70.3 28.4L55.9 44.2"/><path stroke="#6e98ff" d="M55.5 44.9L54 45.9L38 64.7L25.6 77.7L10.4 91.8L5.2 95.9L3.1 96.9L4 94.8L8.2 89.6L22.3 74.4L35.3 62L54.1 46L55.1 44.5"/><path stroke="#ffc446" d="M55.8 44.1L55.4 44.6L54.2 42.6L54.2 41.4L63 36.5L70.7 30.6L78.1 23.1L80 20.3L80 19L78.4 19.4L75.6 21.3L69.4 27.4L67.5 30.2L66.8 32.3L67.5 33.2L69.4 32.7L75.2 28.3L80.3 22.1L81 20L79 20.4L70.8 27.8L64 36.3L58.6 45.8L57.4 45.9L55.4 44.6L55.9 44.2"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k2">3</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 2, 1, 2, 1, 2 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M53.2 47.8L54.9 45.8L61 34.4L72.2 16.6L74 12.9L73.9 11.6L71.2 13.6L66.9 18.6L59.4 30.4L57.1 35.6L55.7 40.5L55.4 44.4L56.1 47.1L57.4 48.3L59.8 49.3L58.8 50.2L82.5 49.2L92.8 49.7L97 50.7L95 51.3L90.1 51.5L81.5 50.5L80.8 50L81.2 49.6L83 49.1L91.9 48.5L96.2 48.9L97 49.2L96.7 49.6L86.8 50.7L72.6 50.7L58.8 49.8L59.8 50.7L57.4 51.7L56.1 52.9L55.4 55.6L55.7 59.5L57.1 64.4L59.4 69.6L66.8 81.4L71.2 86.4L73.9 88.4L74 87.1L72.2 83.4L61 65.6L54.9 54.2L53.2 52.2"/><path stroke="#6e98ff" d="M60.4 56.8L58.3 57.2L53.1 55.8L51.8 56.4L51.1 57.8L50.4 64.2L50.1 87.1L49.7 91L49 92.3L48 90.2L47.2 85.1L47.2 72.6L48.8 62.4L52.6 51L52.4 50L37.8 48.9L22.6 48.5L8.9 48.9L3 50L8.9 51.1L22.6 51.5L37.8 51.1L52.4 50L52.6 49L48.8 37.6L47.2 27.4L47.2 14.9L48 9.8L49 7.7L49.7 9L50.1 12.9L50.4 35.8L51.1 42.2L51.8 43.6L53.1 44.2L58.3 42.8L60.4 43.2"/><path stroke="#ffc446" d="M51.2 45.4L49.9 47.8L49.7 51.8L50.7 55.5L52.5 57.2L53.4 56.7L53.7 55.5L52.1 52.6L49.1 50.4L41.2 46.1L57.8 49.2L59.4 48.9L60.1 48.1L59.7 46.6L58.5 45.6L57.2 45.5L55.5 46.1L52.4 49.7L53 50.7L58.3 50.2L56.5 51L55.8 52.2L61.5 50.1L68.2 48.9L76.8 48.8L79.8 49.3L81 50L79.8 50.7L76.8 51.2L68.2 51.1L61.5 49.9L55.8 47.8L56.5 49L58.3 49.8L53 49.3L52.4 50.3L55.5 53.9L57.2 54.5L58.5 54.4L59.7 53.4L60.1 51.9L59.4 51.1L57.8 50.8L41.2 53.9L49.1 49.6L52.1 47.4L53.7 44.5L53.4 43.3L52.5 42.8L50.7 44.5L49.7 48.2L49.9 52.2L51.2 54.6"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 2, 1, 2, 1, 3 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M41.3 58.6L41.2 59L39.8 57.7L38.9 58L31.2 68.6L23.3 76.7L20.9 78.3L20.3 78.1L23.9 72.9L26.5 70.8L27.2 70.6L27.4 71L26.4 73.4L23.7 77L17.3 83.4L15.2 84.6L14.8 84.6L14.7 83.9L17.7 79.8L22.1 75.9L23.6 75.3L24.1 75.7L22.2 79.2L16.9 84.7L14.6 86.4L13.3 86.7L13.6 85.4L15.3 83.1L20.8 77.8L24.3 75.9L24.7 76.4L24.1 77.9L20.2 82.3L16.1 85.3L15.4 85.2L15.4 84.8L16.6 82.7L23 76.3L26.6 73.6L29 72.6L29.4 72.8L29.2 73.5L27.1 76.1L21.9 79.7L21.7 79.1L23.3 76.7L31.4 68.8L42 61.1L42.3 60.2L41 58.8L41.4 58.7"/><path stroke="#6e98ff" d="M41.1 59.1L21.7 78.6L14.3 84.2L13.6 84.4L13.5 84L15.4 81.6L20.3 78.1L20.4 79.1L18.9 81.3L14.1 86.6L8.6 91.3L6.6 92.6L5.9 92.5L8.7 88.8L13.9 84.6L14.7 84.4L14.9 84.8L14.3 86L10.1 91.1L4.9 95.7L3.3 96.5L3.1 95.9L6.8 91.3L12.3 86.8L13.4 86.6L13.1 87.9L8 93.9L5 96.4L3.5 96.9L6.3 92.6L12.7 86.5L14.9 85.2L15.6 85.7L12.2 90.4L7.9 94L7.3 93.8L8.1 92.2L12.4 87L17.9 81.8L20.7 79.7L21.9 79.7L18.6 84.4L16.1 86.4L15.6 86.5L15.8 85.7L21.3 78.4L40.9 58.9"/><path stroke="#ffc446" d="M41.3 58.6L56.4 45.8L71.5 31.4L90 12.1L95.5 5.6L97 3L94.4 4.5L87.9 10L68.6 28.5L54.2 43.6L41.4 58.7"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k2">3</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 2, 1, 3, 1, 3 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M57.3 42.5L71.1 29.9L81 19.7L88.1 10.4L88.3 9.6L87.5 9.7L84.1 12.6L81 16.2L79.7 18.7L80.8 18.9L84 16.8L92.5 8.7L95.4 4.9L96.2 3.1L94.3 3.9L90.6 7L84.5 14.3L84.2 15.8L86 15.3L92.8 9.6L97 4.3L96.4 3.8L94.1 5.2L87.4 11.2L81.9 17.6L80.9 19.7L81.3 20.3L81.8 20.1L87.9 15.4L90.4 12.3L90.4 11.7L89.5 11.9L80.2 19.1L70.1 28.9L57.5 42.7"/><path stroke="#6e98ff" d="M57.1 43.2L55.9 44L40.9 61.7L27.7 75.5L10.6 91.5L5.3 95.8L3.1 96.9L4.2 94.7L8.5 89.4L24.5 72.3L38.3 59.1L56 44.1L56.8 42.9"/><path stroke="#ffc446" d="M57.3 42.5L57.1 43.1L55.9 41.2L56.1 40.1L65.6 33.9L73.7 27.1L77.8 22.9L80 19.7L80.1 19.2L79.5 18.8L76.9 20.2L71.7 24.9L69.5 28.7L70.1 29.2L71.7 28.7L77 25.1L82.6 19.2L84.2 16.8L84.4 15.6L83.2 15.8L80.8 17.4L74.9 23L71.3 28.3L70.8 29.9L71.3 30.5L75.1 28.3L79.8 23.1L81.2 20.5L80.8 19.9L80.3 20L77.1 22.2L72.9 26.3L66.1 34.4L59.9 43.9L58.8 44.1L56.9 42.9L57.5 42.7"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k2">3</i><i class="k0">1</i><i class="k2">3</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 2, 1, 3, 2, 3 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M30.2 54.5L30 50.9L31.7 47L35.1 43.4L39.7 40.4L32.4 40.8L13.3 40.4L18.5 42L39.3 46.2L42.2 47.5L44.4 49.7L45.5 48.3L45.8 45.2L45.3 41.1L44.3 40.1L38.2 47L33.9 50.5L28.5 52.9L23.1 53.4L18.6 51.9L16.2 48.9L16 47L16.5 45.2L19.5 42.4L23.6 41.8L27.3 43.3L29.9 46.4L30.7 50.5L29.4 54.5L26.5 57.3L22.5 58.2L18.6 57.1L17 55.6L16.1 53.8L16 51.8L16.8 49.9L20.4 47.2L25.6 46.6L29.8 47.5L34 49.5L38.4 53.2L43.8 59.6L44.7 59.9L45.3 59.1L45.8 53.4L45.1 50.8L44.4 50.3L42.2 52.5L39.5 53.7L17.7 58.2L13.5 59.7L31.9 59.2L39.7 59.6L35.1 56.6L31.7 53L30 49.1L30.2 45.5"/><path stroke="#6e98ff" d="M44 49.9L56.4 82.9L48.5 56.3L46.8 52.4L44.8 49.8L42.1 52.2L36.1 53.3L27.8 53.4L20.2 52.1L14.2 49.5L10.8 46.2L10.3 44.3L10.8 42.8L12.4 41.7L14.5 41.3L18.9 42.5L21.6 45.7L21.9 47.5L21.6 49.5L19.1 52.8L14.4 54.8L9.1 55L4.7 53.1L3.4 51.7L3 50L3.4 48.3L4.7 46.9L9.1 45L14.4 45.2L19.1 47.2L21.6 50.5L21.9 52.5L21.6 54.3L18.9 57.5L14.5 58.7L12.4 58.3L10.8 57.2L10.3 55.7L10.8 53.8L14.2 50.5L20.2 47.9L27.8 46.6L36.1 46.7L42.1 47.8L44.8 50.2L46.8 47.6L48.5 43.7L56.4 17.1L44 50.1"/><path stroke="#ffc446" d="M56.5 45.7L54.3 42.5L50.4 40.4L45 39.5L39.8 40.3L44.8 37.9L57.7 28.5L60.8 26.9L60.9 27.6L59.9 29.6L54 37.4L44.7 48.2L41.5 50.6L43 50.3L50.3 53.9L58.1 56.3L65.7 57.5L73.5 57.9L82.2 57.2L90 55.4L95.2 52.9L96.5 51.5L97 50L96.5 48.5L95.2 47.1L90 44.6L82.2 42.8L73.5 42.1L65.7 42.5L58.1 43.7L50.3 46.1L43 49.7L41.5 49.4L44.7 51.8L54 62.6L59.9 70.4L60.9 72.4L60.8 73.1L57.7 71.5L44.8 62.1L39.8 59.7L45 60.5L50.4 59.6L54.3 57.5L56.5 54.3"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k2">3</i><i class="k1">2</i><i class="k2">3</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 3, 2, 1, 2, 3 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M51.8 49.4L87.5 26.5L97 19.7L91.8 22.4L65.3 38.6L54.8 43.8L50.1 45L46.5 44.5L43.5 42.5L42.4 39.5L43.4 38.8L45.4 39.8L58.6 52.6L63.5 56.1L68.7 58.6L74.6 60.2L80.2 60.5L85.4 59.6L89.6 57.4L92.2 54.8L93.5 51.7L93.5 48.3L92.2 45.2L89.7 42.6L86.2 40.8L82.1 39.7L77.4 39.5L70.3 40.9L63.4 44L56.4 49.2L45.7 60L43.3 61.2L42.4 60.2L43.8 57.2L46.8 55.3L50.5 55.1L55 56.2L65.3 61.4L91.9 77.7L97 80.3L87.3 73.3L51.8 50.6"/><path stroke="#6e98ff" d="M45.2 37.8L42.2 40.9L40.6 45.6L40.7 51.6L42.4 56.5L41.7 54.8L39.1 51.8L31.6 45.7L23.4 41.1L20.9 40.4L19.7 40.9L20.4 44.3L29 59.3L30.8 63.3L30.8 64.7L29 62.1L26.7 57.3L24.3 48.5L24.7 42.1L25.9 39.6L27.7 37.6L32 35.1L37.8 34L43.9 34.3L48.9 36.1L51.2 38.1L53 40.8L54.4 45.2L55.9 54.7L56.7 55.8L58.4 56L62.9 53.9L67.9 50.3L71.7 46.3L74.3 42.1L75.6 37.7L75.3 33.8L73.5 30.9L70.6 29.9L68.2 30.5L65.8 32.2L63.7 34.8L62 38.2L60.1 46.4L60.3 55.2L61.3 59.9L63.1 64L65.3 67.2L67.9 69.3L70.7 70.1L73.3 69.3L75 67L75.7 63.7L74.3 57.9L70.3 52.1L63.7 46.6L60 44.6L57.6 43.9L56.3 44.6L55.8 45.7L54.5 54.4L53.3 58.6L51.7 61.3L49.4 63.5L45.1 65.4L39.5 66.1L33.7 65.4L29.1 63.5L26.7 61.5L25.2 59.1L24.3 56.1L24.2 52.6L24.8 48.2L26.4 43.4L28.9 38.1L30.8 35.3L30.8 36.7L29 40.7L20.4 55.7L19.7 59.1L20.9 59.6L23.4 58.9L31.6 54.3L39.1 48.2L41.7 45.2L42.4 43.5L40.7 48.4L40.6 54.4L42.2 59.1L45.2 62.2"/><path stroke="#ffc446" d="M59.6 62.8L55.9 63.8L51.6 63L47.1 60.6L42.8 56.6L44.2 67.3L44.4 78L43.4 85.5L42.5 87.3L41.3 87.8L39.2 85.8L36.5 80.7L31.9 68.6L31 64.6L39 75.2L42.9 79.3L46.9 81.8L50.5 81.8L52.7 80.4L54.8 78.1L57.9 70.9L59.1 61.7L58.8 57.4L57.8 55L57 54.5L55.4 54.8L45.6 59.8L38.8 62.2L32.2 63.3L25.4 63.2L16.6 61.5L9.2 58.4L4.6 54.5L3.4 52.3L3 50L3.4 47.7L4.6 45.5L9.2 41.6L16.6 38.5L25.4 36.8L32.2 36.7L38.8 37.8L45.6 40.2L55.4 45.2L57 45.5L57.8 45L58.8 42.6L59.1 38.3L57.9 29.1L54.8 21.9L52.7 19.6L50.5 18.2L46.9 18.2L42.9 20.7L39 24.8L31 35.4L31.9 31.4L36.5 19.3L39.2 14.2L41.3 12.2L42.5 12.7L43.4 14.5L44.4 22L44.2 32.7L42.8 43.4L47.1 39.4L51.6 37L55.9 36.2L59.6 37.2"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k2">3</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k2">3</i></span><em class="neuf" aria-hidden="true">Inédit</em></li></ol>
+<p><strong>Le piège.</strong> Un ordinateur arrondit les nombres, et dans un mouvement chaotique la plus petite erreur finit par tout changer. Ici, chaque arrondi a été compté, et il reste assez de marge pour être certain.</p>
+<p><strong>Avant.</strong> Parmi les quinze danses les plus courtes, on n'était sûr que d'une seule, à ma connaissance : le huit.</p>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
 <p>Voici un ballet à masses égales pour chacune. La suite affichée est celle qui reste une fois les doublons effacés. Le résultat X donne depuis une danse à toutes les familles, mais longue de plusieurs milliers d'alignements. Celles-ci sont courtes.</p>
-  <ol class="galerie"><li aria-label="Famille 1, 2, 1, 2 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M54.6 45.2L73.8 28L86.6 15L92.6 8.1L95.3 3.8L95.1 3L93.9 3.4L89.1 7.4L81 16.8L79.9 19.7L81.2 20L85.3 17.5L90.9 12.7L95.6 7.5L96.9 4.7L95.2 5.2L91.6 7.7L80.8 17.2L70.2 28.1L54.8 45.4"/><path stroke="#6e98ff" d="M54.2 46.2L53.9 46L52.7 47.2L37.2 65.4L23 80.5L9.6 92.8L5.1 96.2L3.1 96.9L3.8 94.9L7.2 90.4L19.5 77L34.6 62.8L52.8 47.3L54 46.1L53.8 45.8"/><path stroke="#ffc446" d="M54.6 45.2L54.3 46L52.3 43.1L52.3 42.3L61 39L69 33.6L77.5 25.3L80 21.7L80.3 19.7L78.3 20L74.7 22.5L66.4 31L61 39L57.7 47.7L56.9 47.7L54 45.7L54.8 45.4"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 3 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M49.7 50.9L49.2 50.6L47.4 52.3L31.3 71.2L18.6 84.7L8.2 94.1L4.8 96.5L3.1 96.9L3.5 95.2L5.9 91.8L15.3 81.4L28.8 68.7L47.7 52.6L49.4 50.8L49.1 50.3"/><path stroke="#6e98ff" d="M50.1 49.6L71.2 31.3L83 20.2L93.6 8.8L96.4 4.9L96.9 3.1L95.1 3.6L91.2 6.4L79.8 17L68.7 28.8L50.4 49.9"/><path stroke="#ffc446" d="M50.1 49.5L49.5 50.6L50 50.5L49.9 50.1L46.7 46.7L53.3 53.3L49.9 50.1L49.5 50L49.4 50.5L50.5 49.9"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k2">3</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 2, 1, 2 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M51.5 45.6L56.6 54.2L73.4 79.5L77.7 84.9L76.8 81.3L68.5 60.5L64.5 48.6L61.3 57L58.4 61.8L54.4 65.3L50 66.5L45.5 65.3L41.5 61.7L38.4 56.4L35.9 48.6L23.3 80.9L22.4 84.9L25.4 81.3L41.9 56.6L48.5 45.6"/><path stroke="#6e98ff" d="M32.1 55.7L31.1 51.2L32.4 46.1L35.3 41.2L41.3 34.6L3.1 39.5L7.4 40.7L41.6 44.3L50.3 44.7L59.2 44.2L92.2 40.7L97 39.6L93.4 38.8L71.1 36.4L58.7 34.6L64.7 41.2L67.6 46.1L68.9 51.2L67.9 55.7"/><path stroke="#ffc446" d="M66.4 37.8L64.8 35.6L62.4 33.8L56.1 31.7L48.1 32L44.1 33.1L41.5 34.5L43.2 34.2L46.7 32.1L62.7 17.9L65.9 15.8L68.1 15.1L69.5 16.2L69.7 19.5L64.4 41.5L63.9 46.4L64.4 48.4L64.5 45.5L63.6 41.4L60.2 34.1L55.4 29.5L52.7 28.3L50 27.9L47.3 28.3L44.6 29.5L39.8 34.1L36.4 41.4L35.5 45.5L35.6 48.4L36.1 46.5L35.6 41.6L30.2 19L30.7 15.6L31.6 15.1L33 15.3L38 18.5L52.9 31.7L56.7 34.2L58.5 34.5L55.9 33.1L51.9 32L43.9 31.7L37.6 33.8L35.2 35.6L33.6 37.8"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 2, 1, 3 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M55.8 44.1L71.6 29.7L82.6 18.4L87.8 12.3L90.4 8.3L90.4 7.5L89.5 7.7L85.6 11L81.8 15.2L79.8 18.5L80.3 19.4L83.3 17.9L92.6 9.5L96.1 5.2L96.9 3.1L94.8 3.9L90.5 7.4L82.1 16.7L80.6 19.7L81.5 20.2L84.8 18.2L89 14.4L92.3 10.5L92.5 9.6L91.7 9.6L87.7 12.2L81.6 17.4L70.3 28.4L55.9 44.2"/><path stroke="#6e98ff" d="M55.5 44.9L54 45.9L38 64.7L25.6 77.7L10.4 91.8L5.2 95.9L3.1 96.9L4 94.8L8.2 89.6L22.3 74.4L35.3 62L54.1 46L55.1 44.5"/><path stroke="#ffc446" d="M55.8 44.1L55.4 44.6L54.2 42.6L54.2 41.4L63 36.5L70.7 30.6L78.1 23.1L80 20.3L80 19L78.4 19.4L75.6 21.3L69.4 27.4L67.5 30.2L66.8 32.3L67.5 33.2L69.4 32.7L75.2 28.3L80.3 22.1L81 20L79 20.4L70.8 27.8L64 36.3L58.6 45.8L57.4 45.9L55.4 44.6L55.9 44.2"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k2">3</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 2, 1, 2, 1, 2 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M53.2 47.8L54.9 45.8L61 34.4L72.2 16.6L74 12.9L73.9 11.6L71.2 13.6L66.9 18.6L59.4 30.4L57.1 35.6L55.7 40.5L55.4 44.4L56.1 47.1L57.4 48.3L59.8 49.3L58.8 50.2L82.5 49.2L92.8 49.7L97 50.7L95 51.3L90.1 51.5L81.5 50.5L80.8 50L81.2 49.6L83 49.1L91.9 48.5L96.2 48.9L97 49.2L96.7 49.6L86.8 50.7L72.6 50.7L58.8 49.8L59.8 50.7L57.4 51.7L56.1 52.9L55.4 55.6L55.7 59.5L57.1 64.4L59.4 69.6L66.8 81.4L71.2 86.4L73.9 88.4L74 87.1L72.2 83.4L61 65.6L54.9 54.2L53.2 52.2"/><path stroke="#6e98ff" d="M60.4 56.8L58.3 57.2L53.1 55.8L51.8 56.4L51.1 57.8L50.4 64.2L50.1 87.1L49.7 91L49 92.3L48 90.2L47.2 85.1L47.2 72.6L48.8 62.4L52.6 51L52.4 50L37.8 48.9L22.6 48.5L8.9 48.9L3 50L8.9 51.1L22.6 51.5L37.8 51.1L52.4 50L52.6 49L48.8 37.6L47.2 27.4L47.2 14.9L48 9.8L49 7.7L49.7 9L50.1 12.9L50.4 35.8L51.1 42.2L51.8 43.6L53.1 44.2L58.3 42.8L60.4 43.2"/><path stroke="#ffc446" d="M51.2 45.4L49.9 47.8L49.7 51.8L50.7 55.5L52.5 57.2L53.4 56.7L53.7 55.5L52.1 52.6L49.1 50.4L41.2 46.1L57.8 49.2L59.4 48.9L60.1 48.1L59.7 46.6L58.5 45.6L57.2 45.5L55.5 46.1L52.4 49.7L53 50.7L58.3 50.2L56.5 51L55.8 52.2L61.5 50.1L68.2 48.9L76.8 48.8L79.8 49.3L81 50L79.8 50.7L76.8 51.2L68.2 51.1L61.5 49.9L55.8 47.8L56.5 49L58.3 49.8L53 49.3L52.4 50.3L55.5 53.9L57.2 54.5L58.5 54.4L59.7 53.4L60.1 51.9L59.4 51.1L57.8 50.8L41.2 53.9L49.1 49.6L52.1 47.4L53.7 44.5L53.4 43.3L52.5 42.8L50.7 44.5L49.7 48.2L49.9 52.2L51.2 54.6"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 2, 1, 2, 1, 3 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M41.3 58.6L41.2 59L39.8 57.7L38.9 58L31.2 68.6L23.3 76.7L20.9 78.3L20.3 78.1L23.9 72.9L26.5 70.8L27.2 70.6L27.4 71L26.4 73.4L23.7 77L17.3 83.4L15.2 84.6L14.8 84.6L14.7 83.9L17.7 79.8L22.1 75.9L23.6 75.3L24.1 75.7L22.2 79.2L16.9 84.7L14.6 86.4L13.3 86.7L13.6 85.4L15.3 83.1L20.8 77.8L24.3 75.9L24.7 76.4L24.1 77.9L20.2 82.3L16.1 85.3L15.4 85.2L15.4 84.8L16.6 82.7L23 76.3L26.6 73.6L29 72.6L29.4 72.8L29.2 73.5L27.1 76.1L21.9 79.7L21.7 79.1L23.3 76.7L31.4 68.8L42 61.1L42.3 60.2L41 58.8L41.4 58.7"/><path stroke="#6e98ff" d="M41.1 59.1L21.7 78.6L14.3 84.2L13.6 84.4L13.5 84L15.4 81.6L20.3 78.1L20.4 79.1L18.9 81.3L14.1 86.6L8.6 91.3L6.6 92.6L5.9 92.5L8.7 88.8L13.9 84.6L14.7 84.4L14.9 84.8L14.3 86L10.1 91.1L4.9 95.7L3.3 96.5L3.1 95.9L6.8 91.3L12.3 86.8L13.4 86.6L13.1 87.9L8 93.9L5 96.4L3.5 96.9L6.3 92.6L12.7 86.5L14.9 85.2L15.6 85.7L12.2 90.4L7.9 94L7.3 93.8L8.1 92.2L12.4 87L17.9 81.8L20.7 79.7L21.9 79.7L18.6 84.4L16.1 86.4L15.6 86.5L15.8 85.7L21.3 78.4L40.9 58.9"/><path stroke="#ffc446" d="M41.3 58.6L56.4 45.8L71.5 31.4L90 12.1L95.5 5.6L97 3L94.4 4.5L87.9 10L68.6 28.5L54.2 43.6L41.4 58.7"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k2">3</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 2, 1, 3, 1, 3 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M57.3 42.5L71.1 29.9L81 19.7L88.1 10.4L88.3 9.6L87.5 9.7L84.1 12.6L81 16.2L79.7 18.7L80.8 18.9L84 16.8L92.5 8.7L95.4 4.9L96.2 3.1L94.3 3.9L90.6 7L84.5 14.3L84.2 15.8L86 15.3L92.8 9.6L97 4.3L96.4 3.8L94.1 5.2L87.4 11.2L81.9 17.6L80.9 19.7L81.3 20.3L81.8 20.1L87.9 15.4L90.4 12.3L90.4 11.7L89.5 11.9L80.2 19.1L70.1 28.9L57.5 42.7"/><path stroke="#6e98ff" d="M57.1 43.2L55.9 44L40.9 61.7L27.7 75.5L10.6 91.5L5.3 95.8L3.1 96.9L4.2 94.7L8.5 89.4L24.5 72.3L38.3 59.1L56 44.1L56.8 42.9"/><path stroke="#ffc446" d="M57.3 42.5L57.1 43.1L55.9 41.2L56.1 40.1L65.6 33.9L73.7 27.1L77.8 22.9L80 19.7L80.1 19.2L79.5 18.8L76.9 20.2L71.7 24.9L69.5 28.7L70.1 29.2L71.7 28.7L77 25.1L82.6 19.2L84.2 16.8L84.4 15.6L83.2 15.8L80.8 17.4L74.9 23L71.3 28.3L70.8 29.9L71.3 30.5L75.1 28.3L79.8 23.1L81.2 20.5L80.8 19.9L80.3 20L77.1 22.2L72.9 26.3L66.1 34.4L59.9 43.9L58.8 44.1L56.9 42.9L57.5 42.7"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k2">3</i><i class="k0">1</i><i class="k2">3</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 2, 1, 3, 2, 3 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M30.2 54.5L30 50.9L31.7 47L35.1 43.4L39.7 40.4L32.4 40.8L13.3 40.4L18.5 42L39.3 46.2L42.2 47.5L44.4 49.7L45.5 48.3L45.8 45.2L45.3 41.1L44.3 40.1L38.2 47L33.9 50.5L28.5 52.9L23.1 53.4L18.6 51.9L16.2 48.9L16 47L16.5 45.2L19.5 42.4L23.6 41.8L27.3 43.3L29.9 46.4L30.7 50.5L29.4 54.5L26.5 57.3L22.5 58.2L18.6 57.1L17 55.6L16.1 53.8L16 51.8L16.8 49.9L20.4 47.2L25.6 46.6L29.8 47.5L34 49.5L38.4 53.2L43.8 59.6L44.7 59.9L45.3 59.1L45.8 53.4L45.1 50.8L44.4 50.3L42.2 52.5L39.5 53.7L17.7 58.2L13.5 59.7L31.9 59.2L39.7 59.6L35.1 56.6L31.7 53L30 49.1L30.2 45.5"/><path stroke="#6e98ff" d="M44 49.9L56.4 82.9L48.5 56.3L46.8 52.4L44.8 49.8L42.1 52.2L36.1 53.3L27.8 53.4L20.2 52.1L14.2 49.5L10.8 46.2L10.3 44.3L10.8 42.8L12.4 41.7L14.5 41.3L18.9 42.5L21.6 45.7L21.9 47.5L21.6 49.5L19.1 52.8L14.4 54.8L9.1 55L4.7 53.1L3.4 51.7L3 50L3.4 48.3L4.7 46.9L9.1 45L14.4 45.2L19.1 47.2L21.6 50.5L21.9 52.5L21.6 54.3L18.9 57.5L14.5 58.7L12.4 58.3L10.8 57.2L10.3 55.7L10.8 53.8L14.2 50.5L20.2 47.9L27.8 46.6L36.1 46.7L42.1 47.8L44.8 50.2L46.8 47.6L48.5 43.7L56.4 17.1L44 50.1"/><path stroke="#ffc446" d="M56.5 45.7L54.3 42.5L50.4 40.4L45 39.5L39.8 40.3L44.8 37.9L57.7 28.5L60.8 26.9L60.9 27.6L59.9 29.6L54 37.4L44.7 48.2L41.5 50.6L43 50.3L50.3 53.9L58.1 56.3L65.7 57.5L73.5 57.9L82.2 57.2L90 55.4L95.2 52.9L96.5 51.5L97 50L96.5 48.5L95.2 47.1L90 44.6L82.2 42.8L73.5 42.1L65.7 42.5L58.1 43.7L50.3 46.1L43 49.7L41.5 49.4L44.7 51.8L54 62.6L59.9 70.4L60.9 72.4L60.8 73.1L57.7 71.5L44.8 62.1L39.8 59.7L45 60.5L50.4 59.6L54.3 57.5L56.5 54.3"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k2">3</i><i class="k1">2</i><i class="k2">3</i></span><em class="neuf" aria-hidden="true">Inédit</em></li><li aria-label="Famille 1, 2, 1, 3, 2, 1, 2, 3 : preuve a priori inédite"><svg viewBox="0 0 100 100" aria-hidden="true"><path stroke="#ff4660" d="M51.8 49.4L87.5 26.5L97 19.7L91.8 22.4L65.3 38.6L54.8 43.8L50.1 45L46.5 44.5L43.5 42.5L42.4 39.5L43.4 38.8L45.4 39.8L58.6 52.6L63.5 56.1L68.7 58.6L74.6 60.2L80.2 60.5L85.4 59.6L89.6 57.4L92.2 54.8L93.5 51.7L93.5 48.3L92.2 45.2L89.7 42.6L86.2 40.8L82.1 39.7L77.4 39.5L70.3 40.9L63.4 44L56.4 49.2L45.7 60L43.3 61.2L42.4 60.2L43.8 57.2L46.8 55.3L50.5 55.1L55 56.2L65.3 61.4L91.9 77.7L97 80.3L87.3 73.3L51.8 50.6"/><path stroke="#6e98ff" d="M45.2 37.8L42.2 40.9L40.6 45.6L40.7 51.6L42.4 56.5L41.7 54.8L39.1 51.8L31.6 45.7L23.4 41.1L20.9 40.4L19.7 40.9L20.4 44.3L29 59.3L30.8 63.3L30.8 64.7L29 62.1L26.7 57.3L24.3 48.5L24.7 42.1L25.9 39.6L27.7 37.6L32 35.1L37.8 34L43.9 34.3L48.9 36.1L51.2 38.1L53 40.8L54.4 45.2L55.9 54.7L56.7 55.8L58.4 56L62.9 53.9L67.9 50.3L71.7 46.3L74.3 42.1L75.6 37.7L75.3 33.8L73.5 30.9L70.6 29.9L68.2 30.5L65.8 32.2L63.7 34.8L62 38.2L60.1 46.4L60.3 55.2L61.3 59.9L63.1 64L65.3 67.2L67.9 69.3L70.7 70.1L73.3 69.3L75 67L75.7 63.7L74.3 57.9L70.3 52.1L63.7 46.6L60 44.6L57.6 43.9L56.3 44.6L55.8 45.7L54.5 54.4L53.3 58.6L51.7 61.3L49.4 63.5L45.1 65.4L39.5 66.1L33.7 65.4L29.1 63.5L26.7 61.5L25.2 59.1L24.3 56.1L24.2 52.6L24.8 48.2L26.4 43.4L28.9 38.1L30.8 35.3L30.8 36.7L29 40.7L20.4 55.7L19.7 59.1L20.9 59.6L23.4 58.9L31.6 54.3L39.1 48.2L41.7 45.2L42.4 43.5L40.7 48.4L40.6 54.4L42.2 59.1L45.2 62.2"/><path stroke="#ffc446" d="M59.6 62.8L55.9 63.8L51.6 63L47.1 60.6L42.8 56.6L44.2 67.3L44.4 78L43.4 85.5L42.5 87.3L41.3 87.8L39.2 85.8L36.5 80.7L31.9 68.6L31 64.6L39 75.2L42.9 79.3L46.9 81.8L50.5 81.8L52.7 80.4L54.8 78.1L57.9 70.9L59.1 61.7L58.8 57.4L57.8 55L57 54.5L55.4 54.8L45.6 59.8L38.8 62.2L32.2 63.3L25.4 63.2L16.6 61.5L9.2 58.4L4.6 54.5L3.4 52.3L3 50L3.4 47.7L4.6 45.5L9.2 41.6L16.6 38.5L25.4 36.8L32.2 36.7L38.8 37.8L45.6 40.2L55.4 45.2L57 45.5L57.8 45L58.8 42.6L59.1 38.3L57.9 29.1L54.8 21.9L52.7 19.6L50.5 18.2L46.9 18.2L42.9 20.7L39 24.8L31 35.4L31.9 31.4L36.5 19.3L39.2 14.2L41.3 12.2L42.5 12.7L43.4 14.5L44.4 22L44.2 32.7L42.8 43.4L47.1 39.4L51.6 37L55.9 36.2L59.6 37.2"/></svg><span aria-hidden="true"><i class="k0">1</i><i class="k1">2</i><i class="k0">1</i><i class="k2">3</i><i class="k1">2</i><i class="k0">1</i><i class="k1">2</i><i class="k2">3</i></span><em class="neuf" aria-hidden="true">Inédit</em></li></ol>
+  
   <p class="avant"><strong>Ce qu'on savait avant.</strong> Pour <span class="u">1, 2, 1, 3,</span> Montgomery avait tenté une preuve. Guowei Yu l'a <a href="https://arxiv.org/abs/1507.02892">obtenue en 2017</a> pour des attractions un peu plus fortes, de près, que celle de Newton. Pour celle de Newton, il lui restait une condition à vérifier. Pour les huit autres familles, je n'ai trouvé aucune preuve. Mais certaines ont peut-être déjà été vues à l'ordinateur : la thèse de Danya Rose décrit plus de 300 ballets simulés, et je n'ai pas pu l'ouvrir.</p>
   <details class="volet"><summary>Les six autres familles d'au plus huit lettres</summary><div>
   <p>En effaçant les doublons, et sans distinguer la numérotation, le sens ou le point de départ, il y a quinze familles d'au plus huit lettres. Avec les neuf ci-dessus et le ballet du résultat III, dix ont une preuve a priori inédite. Le huit est prouvé depuis 2000. Une autre n'est que simulée, et une ne vient que d'un ballet dansé deux fois. Deux m'ont échappé : je n'ai trouvé pour elles aucun ballet court. Le résultat X leur donne une danse à toutes, mais très longue.</p>
@@ -595,15 +644,19 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Pourquoi 2 et pas 3.</strong> Neuf exemples ne font pas une règle, et le résultat X donne une danse à toutes les familles. Celles-ci gardent un avantage : elles sont courtes.</p>
    </div></details>
    </div></details>
-  <details class="resultat" id="r8"><summary><b class="rom" aria-hidden="true">VIII</b><span><strong>2 375 ballets prouvés</strong>Des chercheurs avaient trouvé ces danses à l'ordinateur. Mais un calcul arrondit, et une danse peut n'être qu'une illusion. Chacune est maintenant démontrée, une par une.<span class="etat"><span class="demi">En partie connu</span><span class="ctl">Calcul certifié</span></span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i></span><span class="sr">Niveau 2 sur 6</span></span></summary>
+   </div></details>
+  <details class="resultat" id="r8"><summary><strong>2 375 danses vérifiées une par une</strong><span class="court">Un superordinateur les avait trouvées. Mais une image à l'écran n'est pas une preuve. Chacune a maintenant la sienne.</span><span class="etat"><span class="demi">En partie connu</span><span class="ctl">Calcul vérifié</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i></span><span class="sr">Niveau 2 sur 6</span><span class="num">résultat VIII</span></span></summary>
    <div class="corps">
+<p><strong>Ce qui manquait.</strong> Trouver une danse par le calcul, c'est comme apercevoir une île à l'horizon : il reste à vérifier que ce n'est pas un mirage. Les 2 375 sont bien là.</p>
+<dl class="cle chiffres">
+   <dt>1 620</dt><dd>danses vraiment différentes, une fois les détours effacés</dd>
+   <dt>17</dt><dd>danses où les trois étoiles se suivent sur un seul chemin</dd>
+   <dt>438</dt><dd>passages au milieu dans un tour de la plus longue</dd>
+  </dl>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
 <p class="grand">Les 695 ballets publiés par Li et Liao en 2017 existent bel et bien. 1 680 autres aussi.</p>
   <p>Un supercalculateur les avait trouvés, avec beaucoup de décimales. Mais une simulation ne dit pas si la courbe se referme vraiment, ou si elle se manque d'un cheveu. Ici, un calcul par intervalles démontre pour chacun qu'un vrai ballet, sans collision, passe tout près de la courbe simulée.</p>
-  <dl class="cle chiffres">
-   <dt>1 620</dt><dd>familles différentes, une fois les doublons effacés</dd>
-   <dt>17</dt><dd>ballets où les trois astres suivent une seule et même courbe</dd>
-   <dt>438</dt><dd>alignements dans un tour du plus long</dd>
-  </dl>
+  
   <p class="avant"><strong>Ce qu'on savait avant.</strong> Le huit est prouvé depuis 2000. En décembre 2026, un <a href="https://github.com/OpenRSI-Foundation/physics-commons/issues/866">premier lot de 33 ballets</a> du même type l'a été, avec une méthode voisine. Le même mois, un <a href="https://arxiv.org/abs/2612.37210">autre article</a> a prouvé 154 mouvements périodiques qui sortent du plan. Pour les ballets de ces deux catalogues, hors du huit et de ce premier lot, je n'ai trouvé aucune preuve.</p>
    <details class="volet" id="effet-8"><summary>Ce que ça change, et pourquoi le niveau 2</summary><div>
     <p><strong>Ce que ça change.</strong> On peut raisonner sur chaque ligne de ces deux catalogues sans craindre une erreur de simulation.</p>
@@ -611,20 +664,25 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Pourquoi 2 et pas 3.</strong> Les ballets étaient déjà trouvés, et la méthode est classique. D'autres en ont prouvé un premier lot le même mois. C'est un travail de fond, pas une idée neuve.</p>
    </div></details>
    </div></details>
+   </div></details>
  </div>
- <div class="theme"><h3>Et si on les lâche sans élan ?</h3><p>On pose trois astres immobiles, on les lâche, et on regarde.</p>
-  <details class="resultat" id="r9"><summary><b class="rom" aria-hidden="true">IX</b><span><strong>Lâchés sans élan</strong>Posez trois astres immobiles, lâchez-les. Ils tombent, se croisent, tourbillonnent, puis s'arrêtent au même instant et refont tout à l'envers. Une infinité de départs font cela. C'était l'une des questions posées le 18 décembre 2026.<span class="etat"><span class="neuf">A priori inédit</span><span class="ctl">Vérifié par Coq</span></span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></span><span class="sr">Niveau 3 sur 6</span></span></summary>
+ <div class="theme"><h3>Et si on les lâche sans les pousser ?</h3><p>On pose trois étoiles immobiles, on ouvre la main, et on regarde.</p>
+  <details class="resultat" id="r9"><summary><strong>Elles s'arrêtent toutes en même temps</strong><span class="court">Posez trois étoiles immobiles et lâchez-les. Elles tombent, se croisent, tourbillonnent, puis s'arrêtent toutes les trois au même instant, et refont tout à l'envers. Sans fin.</span><span class="etat"><span class="neuf">Nouveau, semble-t-il</span><span class="ctl">Preuve vérifiée</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></span><span class="sr">Niveau 3 sur 6</span><span class="num">résultat IX</span></span></summary>
    <div class="corps">
-<p class="grand">On lâche trois astres de même masse, sans élan. Pour une infinité de triangles de départ, ils tombent, dansent sans se percuter, puis s'arrêtent de nouveau, tous les trois au même instant.</p>
-  <p>Le second triangle est l'image du premier dans un miroir. Les astres refont alors tout le chemin à l'envers, reviennent au départ, et recommencent.</p>
-  <div class="film" id="chute">
-   <p class="legende" id="chute-l">Nombre d'alignements entre deux arrêts</p>
+<div class="film" id="chute">
+   <p class="legende" id="chute-l">Combien de fois elles sont en ligne entre deux arrêts</p>
    <div class="choix" role="group" aria-labelledby="chute-l"></div>
    <div class="ecran"><canvas role="img" aria-label="Trois astres partent de l'arrêt. L'un d'eux s'éloigne, revient, et tous les trois s'arrêtent de nouveau, dans la position miroir."></canvas><span class="zoom" aria-hidden="true"></span></div>
    <div class="courbe"><canvas role="img" aria-label="La distance de l'astre or au cours du temps : une bosse entre chaque arrêt."></canvas></div>
    <p class="dit"></p>
    <button class="plaque marche" type="button">Pause</button>
   </div>
+<p><strong>L'image.</strong> Lancez une balle en l'air : tout en haut, elle s'arrête un instant, puis redescend par le même chemin. Ici, ce sont trois étoiles qui doivent s'arrêter exactement ensemble. C'est bien plus rare.</p>
+<p><strong>La découverte.</strong> Une infinité de départs font cela. Des chercheurs avaient posé la question le 18 décembre 2026.</p>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
+<p class="grand">On lâche trois astres de même masse, sans élan. Pour une infinité de triangles de départ, ils tombent, dansent sans se percuter, puis s'arrêtent de nouveau, tous les trois au même instant.</p>
+  <p>Le second triangle est l'image du premier dans un miroir. Les astres refont alors tout le chemin à l'envers, reviennent au départ, et recommencent.</p>
+  
   <p>Il existe un ballet de ce genre pour chaque nombre d'alignements entre deux arrêts, à partir de 17, sans aucun trou.</p>
   <p>Coq a contrôlé qu'il y en a bien une infinité : un pour 265 alignements, un pour 281, un pour 297, et ainsi de suite, de seize en seize. Pour les autres nombres, cela reste un calcul certifié.</p>
   <p>Coq a aussi contrôlé que leur nombre explose. Il y a au moins 2 ballets différents à 843 alignements, 4 à 1 421, 8 à 1 999 : tous les 578 alignements, ce minimum double.</p>
@@ -648,18 +706,22 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Pourquoi 3 et pas 4.</strong> Les questions sont toutes récentes, et leurs auteurs jugeaient le oui probable. Il manquait la preuve, pas la surprise. Quatre autres questions restent, que je n'ai pas pu lire en entier.</p>
    </div></details>
    </div></details>
-  <details class="resultat" id="r12"><summary><b class="rom" aria-hidden="true">XII</b><span><strong>D'un arrêt à l'autre</strong>Posez trois astres immobiles et choisissez une famille. Il existe un triangle de départ d'où ils la dansent, puis s'arrêtent tous ensemble.<span class="etat"><span class="neuf">A priori inédit</span><span class="ctl">Vérifié par Coq</span></span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></span><span class="sr">Niveau 3 sur 6</span></span></summary>
+   </div></details>
+  <details class="resultat" id="r12"><summary><strong>Choisir la danse, sans pousser</strong><span class="court">Choisissez des couleurs. Il existe un endroit où poser trois étoiles immobiles pour qu'elles fassent cette danse toutes seules, puis s'arrêtent ensemble.</span><span class="etat"><span class="neuf">Nouveau, semble-t-il</span><span class="ctl">Preuve vérifiée</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></span><span class="sr">Niveau 3 sur 6</span><span class="num">résultat XII</span></span></summary>
    <div class="corps">
-<p class="grand">Posez trois astres immobiles et choisissez une famille. Il existe un triangle de départ d'où, une fois lâchés, ils la dansent, s'arrêtent tous ensemble, puis refont tout à l'envers.</p>
-  <p>Ce résultat en réunit deux. Dans le <a href="#r9">IX</a>, on partait de l'arrêt et l'on choisissait le nombre d'alignements. Dans le <a href="#r10">X</a>, on choisissait la famille. Ici, on part de l'arrêt et l'on choisit la famille, c'est-à-dire ce qui reste de la suite, d'un arrêt à l'autre, quand on efface les doublons.</p>
-  <div class="film" id="arrets">
-   <p class="legende" id="arrets-l">Nombre d'alignements entre deux arrêts</p>
+<div class="film" id="arrets">
+   <p class="legende" id="arrets-l">Combien de fois elles sont en ligne entre deux arrêts</p>
    <div class="choix" role="group" aria-labelledby="arrets-l"></div>
    <div class="ecran"><canvas role="img" aria-label="Trois astres partent de l'arrêt, dansent, s'arrêtent tous ensemble dans un autre triangle, puis reviennent par le même chemin."></canvas><span class="zoom" aria-hidden="true"></span></div>
    <div class="pile" aria-hidden="true"></div>
    <p class="dit"></p>
    <button class="plaque marche" type="button">Pause</button>
   </div>
+<p><strong>Ce que ça veut dire.</strong> Pas besoin de les lancer : l'endroit où on les pose décide de tout. Avec le bon triangle de départ, on obtient la danse que l'on veut.</p>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
+<p class="grand">Posez trois astres immobiles et choisissez une famille. Il existe un triangle de départ d'où, une fois lâchés, ils la dansent, s'arrêtent tous ensemble, puis refont tout à l'envers.</p>
+  <p>Ce résultat en réunit deux. Dans le <a href="#r9">IX</a>, on partait de l'arrêt et l'on choisissait le nombre d'alignements. Dans le <a href="#r10">X</a>, on choisissait la famille. Ici, on part de l'arrêt et l'on choisit la famille, c'est-à-dire ce qui reste de la suite, d'un arrêt à l'autre, quand on efface les doublons.</p>
+  
   <p>Sous le film, les numéros s'empilent, et les doublons s'effacent. Le premier mouvement et le dernier sont de la même famille : 7 alignements pour l'un, 27 pour l'autre, et pourtant il reste la même suite.</p>
   <p>Ces quatre-là viennent d'une simulation, et ils sont courts. Ceux que donne la preuve sont bien plus longs, et presque tous leurs alignements s'effacent. Le résultat dit qu'aucune famille n'est interdite quand on part de l'arrêt. Il ne dit pas lesquelles ont une danse courte.</p>
   <p>On peut aussi dicter une suite sans fin. Si le même numéro n'y vient jamais deux fois de suite, les trois astres la suivent pour toujours : quand on efface les doublons au fur et à mesure, le début de leur suite finit par se fixer, et c'est la vôtre. Et ils ne s'arrêtent plus jamais tous ensemble.</p>
@@ -678,14 +740,19 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Pourquoi 3 et pas 4.</strong> Il combine le IX et le X, sans idée vraiment neuve. Et les danses qu'il donne sont bien trop longues pour être montrées.</p>
    </div></details>
    </div></details>
-  <details class="resultat" id="r15"><summary><b class="rom" aria-hidden="true">XV</b><span><strong>Lâchés sans élan, et stables</strong>Trois astres partent de l'arrêt, y reviennent, et recommencent sans fin, sans qu'un petit écart ne s'emballe. C'était une autre des questions posées le 18 décembre 2026.<span class="etat"><span class="neuf">Preuve a priori inédite</span><span class="ctl">Vérifié par Coq</span></span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></span><span class="sr">Niveau 3 sur 6</span></span></summary>
+   </div></details>
+  <details class="resultat" id="r15"><summary><strong>Une danse qui résiste</strong><span class="court">Presque toutes ces danses sont fragiles : un souffle, et tout est perdu. Dans celle-ci, un petit écart ne s'emballe pas.</span><span class="etat"><span class="neuf">Preuve nouvelle, semble-t-il</span><span class="ctl">Preuve vérifiée</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></span><span class="sr">Niveau 3 sur 6</span><span class="num">résultat XV</span></span></summary>
    <div class="corps">
-<p class="grand">Trois astres lâchés sans élan dansent, s'arrêtent, reviennent sur leurs pas, et recommencent pour toujours. Et cette danse-là est stable : au premier ordre, aucun petit écart n'explose.</p>
-  <div class="film" id="navette">
+<div class="film" id="navette">
    <div class="ecran"><canvas role="img" aria-label="Un astre léger fait la navette entre deux astres plus lourds, s'arrête en même temps qu'eux, puis refait le chemin à l'envers."></canvas></div>
    <p class="dit"></p>
    <button class="plaque marche" type="button">Pause</button>
   </div>
+<p><strong>L'image.</strong> Une bille posée sur un ballon tombe au moindre souffle : c'est le cas de presque toutes les danses de cette page. Une bille au fond d'un bol se balance un peu, et reste là. Cette danse se comporte comme la seconde.</p>
+<p><strong>À quelles conditions.</strong> Les trois étoiles n'ont pas le même poids : 8, 12 et 15. Et la preuve parle des écarts minuscules : pour de vraies secousses, on ne sait pas.</p>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
+<p class="grand">Trois astres lâchés sans élan dansent, s'arrêtent, reviennent sur leurs pas, et recommencent pour toujours. Et cette danse-là est stable : au premier ordre, aucun petit écart n'explose.</p>
+  
   <p>Leurs masses sont 8, 12 et 15. Le plus léger, le rouge, fait la navette entre les deux autres : huit alignements, un arrêt complet, et retour par le même chemin. Le film ralentit quand deux astres se frôlent.</p>
   <p><strong>Pourquoi c'est à part.</strong> Dans les résultats IX à XIII, le moindre écart au départ est multiplié à chaque tour, et la danse finit par se perdre. Ici, un écart infime oscille, ou glisse lentement. Il ne se multiplie pas.</p>
   <p><strong>L'une des sept questions.</strong> Le 18 décembre 2026, Hristov, Hristova, Montgomery et Trettel ont posé <a href="https://arxiv.org/abs/2612.31057">sept questions</a> sur les mouvements partis de l'arrêt. La deuxième : ceux qui se répètent sont-ils tous instables ? La réponse est non. À la première et à la troisième, le <a href="#r9">résultat IX</a> répond oui, pour trois masses égales. À la septième, le <a href="#r16">résultat XVI</a> aussi. Les trois autres sont en cours.</p>
@@ -703,15 +770,20 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Pourquoi 3 et pas 4.</strong> C'est un seul exemple, avec des masses choisies pour cela, et la réponse était attendue. Ce qui est neuf, c'est la démonstration.</p>
    </div></details>
    </div></details>
-  <details class="resultat" id="r16"><summary><b class="rom" aria-hidden="true">XVI</b><span><strong>À côté d'une collision à trois</strong>Trois astres qui se ratent de peu restent serrés les uns contre les autres : à l'alignement suivant, puis au suivant, et ainsi de suite. C'était la septième des questions posées le 18 décembre 2026.<span class="etat"><span class="neuf">A priori inédit</span><span class="ctl">Vérifié par Coq</span></span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></span><span class="sr">Niveau 3 sur 6</span></span></summary>
+   </div></details>
+  <details class="resultat" id="r16"><summary><strong>À deux doigts du choc</strong><span class="court">Certains départs envoient les trois étoiles au même point, au même instant. Partez d'à peine à côté : elles se ratent, et restent longtemps serrées les unes contre les autres.</span><span class="etat"><span class="neuf">Nouveau, semble-t-il</span><span class="ctl">Preuve vérifiée</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></span><span class="sr">Niveau 3 sur 6</span><span class="num">résultat XVI</span></span></summary>
    <div class="corps">
-<p class="grand">Certains départs finissent mal : les trois astres tombent ensemble sur le même point. Partez d'à peine à côté, et ils se ratent. À leur prochain alignement, puis au suivant, puis au centième, le triangle est encore minuscule : aussi petit qu'on veut, si le départ est assez proche.</p>
-  <div class="film" id="rates">
-   <p class="legende" id="rates-l">De combien on déplace l'astre rouge, en parts du côté</p>
+<div class="film" id="rates">
+   <p class="legende" id="rates-l">De combien on déplace l'étoile rouge, en parts du côté</p>
    <div class="choix" role="group" aria-labelledby="rates-l"></div>
    <div class="ecran"><canvas role="img" aria-label="En haut, le triangle de départ. En dessous, les six premiers alignements, dessinés à la même échelle : plus l'écart au départ est petit, plus ils se ramassent en un point."></canvas></div>
    <p class="dit"></p>
   </div>
+<p><strong>Ce que montre le dessin.</strong> Plus on part près du choc, plus le trio est petit quand les étoiles se retrouvent en ligne : la première fois, la deuxième, et même la centième.</p>
+<p><strong>Pourquoi ce n'était pas évident.</strong> Quand trois étoiles se ratent d'aussi près, personne ne peut dire dans quel sens elles ressortent. L'une d'elles aurait pu filer très loin d'un coup. L'ordinateur a passé en revue toutes les sorties possibles : cela n'arrive jamais.</p>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
+<p class="grand">Certains départs finissent mal : les trois astres tombent ensemble sur le même point. Partez d'à peine à côté, et ils se ratent. À leur prochain alignement, puis au suivant, puis au centième, le triangle est encore minuscule : aussi petit qu'on veut, si le départ est assez proche.</p>
+  
   <p>Le plus simple de ces départs est le triangle parfait : ses trois côtés sont égaux, et il rétrécit jusqu'à disparaître. Ici, on déplace un peu l'un des astres, puis on dessine les six premiers alignements à l'échelle du départ. Quand l'écart est divisé par dix, les premiers deviennent environ sept fois plus petits.</p>
   <p><strong>Pourquoi ce n'était pas évident.</strong> Quand trois astres se ratent d'aussi près, personne ne peut dire comment ils ressortent : tout dépend de la façon dont ils se sont ratés. L'un d'eux aurait pu, qui sait, partir très loin avant l'alignement suivant. Coq a passé en revue toutes les sorties possibles. Aucune ne fait cela.</p>
   <p><strong>Une autre des sept questions.</strong> C'est la septième de celles que Hristov, Hristova, Montgomery et Trettel ont posées le 18 décembre 2026. Leurs images suggéraient que oui. C'est oui, pour trois masses égales.</p>
@@ -729,19 +801,24 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Pourquoi 3 et pas 4.</strong> La réponse était attendue, et les trois masses doivent être égales. Les images suggèrent plus encore : que ces cartes ont une pente en ces points. Cela n'est pas démontré ici.</p>
    </div></details>
    </div></details>
+   </div></details>
  </div>
- <div class="theme"><h3>Qui s'en va, et revient-il ?</h3><p>Le plus souvent, un astre finit par être chassé. Mais pas toujours, et pas toujours pour de bon.</p>
-  <details class="resultat" id="r7"><summary><b class="rom" aria-hidden="true">VII</b><span><strong>Toujours plus loin, et revenir</strong>Un astre part comme pour toujours, revient, repart plus loin encore, et ne cesse jamais. À le voir partir, impossible de savoir s'il reviendra. À masses égales, c'était le seul cas qui manquait.<span class="etat"><span class="neuf">A priori inédit</span><span class="ctl">Calcul certifié</span></span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></span><span class="sr">Niveau 4 sur 6</span></span></summary>
+ <div class="theme"><h3>Laquelle s'en va, et revient-elle ?</h3><p>Souvent, deux étoiles finissent par chasser la troisième. Mais pas toujours, et pas toujours pour de bon.</p>
+  <details class="resultat" id="r7"><summary><strong>Partir toujours plus loin, et toujours revenir</strong><span class="court">Une étoile s'éloigne, comme pour toujours. Elle revient. Elle repart plus loin encore. Et cela ne s'arrête jamais.</span><span class="etat"><span class="neuf">Nouveau, semble-t-il</span><span class="ctl">Calcul vérifié</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></span><span class="sr">Niveau 4 sur 6</span><span class="num">résultat VII</span></span></summary>
    <div class="corps">
-<p class="grand">Un des trois astres s'éloigne, revient, repart plus loin encore, et cela ne s'arrête jamais. De tels mouvements existent aussi à masses égales.</p>
-  <p>On les appelle oscillatoires. Un théorème de 2022 les donne pour toutes les masses, sauf quand les trois sont égales. Ce résultat traite le cas qui manquait. Avec les deux, ils existent donc quelles que soient les masses.</p>
-  <p>La preuve donne même plus. Pendant chaque excursion, on compte les alignements des deux astres restés ensemble avec celui qui est parti. Ce nombre se choisit à l'avance, pour chaque excursion. Toute liste convient, même infinie, à deux conditions : chaque nombre dépasse un certain seuil, et deux nombres pairs ne se suivent jamais.</p>
-  <div class="film" id="voyage">
+<div class="film" id="voyage">
    <div class="ecran"><canvas role="img" aria-label="Un astre s'éloigne pendant que les deux autres tournent l'un autour de l'autre. Il revient, les croise, et c'est un autre astre qui part."></canvas><span class="zoom" aria-hidden="true"></span></div>
    <div class="courbe"><canvas role="img" aria-label="La distance de l'astre qui part, au cours du temps : seize bosses. Chacune porte un chiffre, dans l'ordre 3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9, 7, 9, 3."></canvas></div>
    <p class="dit"></p>
    <button class="plaque marche" type="button">Pause</button>
   </div>
+<p><strong>Le suspense.</strong> En la regardant partir, impossible de savoir si elle reviendra.</p>
+<p><strong>La découverte.</strong> On savait déjà que de telles danses existent pour tous les autres poids. Il manquait un seul cas : trois étoiles qui pèsent pareil. Le voici.</p>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
+<p class="grand">Un des trois astres s'éloigne, revient, repart plus loin encore, et cela ne s'arrête jamais. De tels mouvements existent aussi à masses égales.</p>
+  <p>On les appelle oscillatoires. Un théorème de 2022 les donne pour toutes les masses, sauf quand les trois sont égales. Ce résultat traite le cas qui manquait. Avec les deux, ils existent donc quelles que soient les masses.</p>
+  <p>La preuve donne même plus. Pendant chaque excursion, on compte les alignements des deux astres restés ensemble avec celui qui est parti. Ce nombre se choisit à l'avance, pour chaque excursion. Toute liste convient, même infinie, à deux conditions : chaque nombre dépasse un certain seuil, et deux nombres pairs ne se suivent jamais.</p>
+  
   <p>Ce mouvement écrit les seize premiers chiffres de π : 21 alignements pour un 0, puis 12 de plus par unité. Touchez un chiffre pour y aller.</p>
   <p>Ce mouvement-là est lui aussi démontré, par un calcul certifié à part : une solution exacte fait ces seize excursions dans cet ordre, puis recommence, à une rotation près. Ses excursions sont courtes pour que le film se regarde. Celles du théorème doivent compter au moins 363 000 alignements.</p>
   <p>Ces nombres décident aussi qui part. Quand un astre revient, un autre s'en va. Après un nombre impair, c'est celui qui avait voyagé juste avant lui. Après un nombre pair, c'est le troisième. Les trois astres peuvent donc partir tour à tour.</p>
@@ -766,10 +843,10 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Pourquoi 4 et pas 5.</strong> Le grand théorème est celui de 2022, et ce résultat n'en est que la dernière pièce. C'est aussi l'un des moins contrôlés de la page : un calcul certifié et un raisonnement, que Coq n'a pas encore vérifiés.</p>
    </div></details>
    </div></details>
-  <details class="resultat" id="r13"><summary><b class="rom" aria-hidden="true">XIII</b><span><strong>La fin imprévisible</strong>Lâchés sans élan, trois astres finissent souvent par en chasser un. Pour certains départs, aucune mesure, si fine soit-elle, ne dit lequel.<span class="etat"><span class="neuf">A priori inédit</span><span class="ctl">Vérifié par Coq</span></span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></span><span class="sr">Niveau 4 sur 6</span></span></summary>
+   </div></details>
+  <details class="resultat" id="r13"><summary><strong>Une fin impossible à deviner</strong><span class="court">Lâchées sans élan, trois étoiles finissent souvent par en chasser une. Laquelle ? Pour certains départs, aucune mesure, aussi fine soit-elle, ne le dira.</span><span class="etat"><span class="neuf">Nouveau, semble-t-il</span><span class="ctl">Preuve vérifiée</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></span><span class="sr">Niveau 4 sur 6</span><span class="num">résultat XIII</span></span></summary>
    <div class="corps">
-<p class="grand">Lâchez trois astres immobiles : souvent, l'un d'eux finit chassé pour toujours. Lequel ? Pour certains départs, aucune mesure du triangle, si fine soit-elle, ne permet de le dire.</p>
-  <div class="film" id="fins">
+<div class="film" id="fins">
    <div class="trois">
     <figure><canvas role="img" aria-label="Premier départ : trois astres dansent, puis le rouge s'en va."></canvas><figcaption></figcaption></figure>
     <figure><canvas role="img" aria-label="Deuxième départ, presque identique : cette fois, le bleu s'en va."></canvas><figcaption></figcaption></figure>
@@ -778,6 +855,11 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
    <p class="dit"></p>
    <button class="plaque marche" type="button">Pause</button>
   </div>
+<p><strong>Regardez.</strong> Ces trois départs sont presque identiques : un dix-millième d'écart, invisible à l'œil. Et pourtant, ce n'est pas la même étoile qui s'en va.</p>
+<p><strong>La découverte.</strong> Autour de certains départs, cela reste vrai à toutes les échelles. Aussi près qu'on regarde, les trois fins sont possibles.</p>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
+<p class="grand">Lâchez trois astres immobiles : souvent, l'un d'eux finit chassé pour toujours. Lequel ? Pour certains départs, aucune mesure du triangle, si fine soit-elle, ne permet de le dire.</p>
+  
   <p>Ces trois départs se ressemblent à un dix-millième près : à l'œil, c'est le même triangle. Les trois films restent longtemps identiques, puis se séparent. Et chaque fois, c'est un autre astre qui s'en va.</p>
   <p>Ceci est une simulation. Le résultat le démontre, et va plus loin : autour de certains triangles, on trouve les trois fins <strong>aussi près qu'on veut</strong>. Mesurer mieux n'y change rien. Et si l'on tombe exactement sur le triangle du centre, personne ne s'en va, jamais.</p>
   <p><strong>La danse d'abord, la fin ensuite.</strong> Choisissez une famille de danses, et un astre. Il existe un départ à l'arrêt d'où les trois dansent cette famille, puis chassent cet astre-là.</p>
@@ -795,14 +877,12 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Pourquoi 4 et pas 5.</strong> Personne ne doutait vraiment de la réponse. Et le théorème dit que ces départs existent, un pour chaque suite infinie, mais pas quelle place ils occupent.</p>
    </div></details>
    </div></details>
+   </div></details>
  </div>
- <div class="theme"><h3>Qu'est-ce qui n'arrive jamais ?</h3><p>Des lois qui valent pour tous les mouvements, même ceux que personne ne calculera.</p>
-  <details class="resultat" id="r1"><summary><b class="rom" aria-hidden="true">I</b><span><strong>Personne n'est oublié</strong>À masses égales, et tant qu'ils restent ensemble, aucun astre ne peut éviter la place du milieu pour toujours. C'est une loi : elle vaut même pour les mouvements que personne ne calculera.<span class="etat"><span class="neuf">A priori inédit</span><span class="ctl">Vérifié par Coq</span></span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></span><span class="sr">Niveau 3 sur 6</span></span></summary>
+ <div class="theme"><h3>Qu'est-ce qui n'arrive jamais ?</h3><p>Des règles qu'aucune danse ne peut enfreindre, même celles que personne ne calculera.</p>
+  <details class="resultat" id="r1"><summary><strong>Chacune passe au milieu</strong><span class="court">Tant que les trois étoiles restent ensemble, aucune ne peut éviter d'être au milieu. Tôt ou tard, c'est son tour, encore et encore.</span><span class="etat"><span class="neuf">Nouveau, semble-t-il</span><span class="ctl">Preuve vérifiée</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></span><span class="sr">Niveau 3 sur 6</span><span class="num">résultat I</span></span></summary>
    <div class="corps">
-<p class="grand">À trois masses égales, un ballet qui se répète, sans rotation d'ensemble ni collision, fait passer chacun des trois astres au milieu.</p>
-  <div id="frise" aria-hidden="true"><b class="k1">2</b><b>3</b><b class="k1">2</b><b>3</b><b class="k1">2</b><b>3</b><b class="k1">2</b><b>3</b><b class="k1">2</b><b class="k0">1</b></div>
-  <p>Aucun ne suit donc <span class="u">2, 3, 2, 3…</span>, ni aucune suite écrite avec deux numéros seulement. C'est vrai aussi d'un mouvement qui ne se répète pas : tant que les trois astres restent ensemble sans se percuter, chacun repasse au milieu, encore et encore.</p>
-  <div id="scene"><div id="ciel"><canvas id="danse" role="img" aria-label="Trois astres en mouvement. Déplacez un astre avec le doigt puis lâchez-le pour repartir de l'arrêt."></canvas><p id="mot" aria-live="polite"></p></div><div id="cadrans" aria-label="Une horloge par astre">
+<div id="scene"><div id="ciel"><canvas id="danse" role="img" aria-label="Trois astres en mouvement. Déplacez un astre avec le doigt puis lâchez-le pour repartir de l'arrêt."></canvas><p id="mot" aria-live="polite"></p></div><div id="cadrans" aria-label="Une horloge par astre">
   <figure><canvas id="h0"></canvas><figcaption id="n0">0 passage</figcaption></figure>
   <figure><canvas id="h1"></canvas><figcaption id="n1">0 passage</figcaption></figure>
   <figure><canvas id="h2"></canvas><figcaption id="n2">0 passage</figcaption></figure>
@@ -811,7 +891,14 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   <button class="plaque" id="huit">Le huit</button>
   <button class="plaque" id="trois">32 fois sans l'or</button>
   <button class="plaque" id="pause" aria-pressed="false">Pause</button>
- </div><p id="cle">Quand l'aiguille d'un astre repasse par midi, c'est lui qui se place au milieu des deux autres. Aucune ne recule. Et tant que les trois restent ensemble, aucune ne s'arrête : chacun finit toujours par revenir au milieu.</p><p id="controle">Essayez d'en faire reculer une. <span id="mesures"></span> depuis l'ouverture.</p></div>
+ </div><p id="cle">Quand l'aiguille d'une étoile repasse par midi, c'est elle qui se place au milieu des deux autres. Aucune aiguille ne recule. Et tant que les trois étoiles restent ensemble, aucune ne s'arrête.</p><p id="controle">Essayez d'en faire reculer une. <span id="mesures"></span> depuis l'ouverture.</p></div>
+<p><strong>L'horloge cachée.</strong> Chaque étoile en porte une. Son aiguille ne recule jamais, et tant que les trois restent ensemble, elle ne s'arrête pas non plus. Or, chaque fois que l'aiguille passe par midi, l'étoile est au milieu.</p>
+<p><strong>Pourquoi c'est fort.</strong> C'est une règle, pas une observation. Elle vaut pour toutes les danses de trois étoiles de même poids, même celles que personne ne calculera jamais.</p>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
+<p class="grand">À trois masses égales, un ballet qui se répète, sans rotation d'ensemble ni collision, fait passer chacun des trois astres au milieu.</p>
+  <div id="frise" aria-hidden="true"><b class="k1">2</b><b>3</b><b class="k1">2</b><b>3</b><b class="k1">2</b><b>3</b><b class="k1">2</b><b>3</b><b class="k1">2</b><b class="k0">1</b></div>
+  <p>Aucun ne suit donc <span class="u">2, 3, 2, 3…</span>, ni aucune suite écrite avec deux numéros seulement. C'est vrai aussi d'un mouvement qui ne se répète pas : tant que les trois astres restent ensemble sans se percuter, chacun repasse au milieu, encore et encore.</p>
+  
   <p class="avant"><strong>Ce qu'on savait avant.</strong> Montgomery l'avait <a href="https://arxiv.org/abs/math/0405014">démontré en 2005</a> pour une autre loi d'attraction, en <span class="u">1/r³.</span> Pour celle de Newton, il voyait seulement <a href="https://www.scientificamerican.com/article/the-three-body-problem/">s'accumuler des indices</a>. Et il suffit que l'ensemble tourne un tout petit peu pour que <a href="https://arxiv.org/abs/1412.2263">la réponse s'inverse</a>.</p>
   <details class="volet"><summary>Pourquoi, en trois étapes</summary><div>
   <ol class="raisons">
@@ -826,8 +913,11 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Pourquoi 3 et pas 4.</strong> Montgomery l'avait démontré dès 2005 pour une autre loi d'attraction, et les indices s'accumulaient pour celle de Newton. Et la règle n'est démontrée qu'à masses égales. Dire exactement quand elle cesse d'être vraie la ferait monter.</p>
    </div></details>
    </div></details>
-  <details class="resultat" id="r2"><summary><b class="rom" aria-hidden="true">II</b><span><strong>Le milieu ne se garde pas</strong>Aucun astre ne peut non plus garder cette place pour lui seul, sauf peut-être le plus léger. Cette loi vaut quelles que soient les masses.<span class="etat"><span class="neuf">A priori inédit</span><span class="ctl">Vérifié par Coq</span></span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i></span><span class="sr">Niveau 2 sur 6</span></span></summary>
+   </div></details>
+  <details class="resultat" id="r2"><summary><strong>Personne ne garde le milieu</strong><span class="court">Aucune étoile ne peut être celle du milieu à chaque fois. Seule exception possible : la plus légère des trois.</span><span class="etat"><span class="neuf">Nouveau, semble-t-il</span><span class="ctl">Preuve vérifiée</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i></span><span class="sr">Niveau 2 sur 6</span><span class="num">résultat II</span></span></summary>
    <div class="corps">
+<p><strong>La règle.</strong> Une étoile peut passer au milieu une fois, dix fois, mille fois de suite. Mais elle finit forcément par céder la place. Et cette règle vaut quels que soient les poids des trois étoiles.</p>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
 <p class="grand">Quelles que soient les masses, un astre qui n'est pas strictement le plus léger ne garde pas le milieu pour toujours.</p>
   <p>Au moins deux des trois suites <span class="u">1, 1, 1…</span> <span class="u">2, 2, 2…</span> et <span class="u">3, 3, 3…</span> sont donc impossibles. Le mouvement doit être sans rotation d'ensemble, sans collision, et d'énergie négative, donc trop faible pour que les trois astres se dispersent.</p>
   <p class="avant"><strong>Ce qu'on savait avant.</strong> Je n'ai rien trouvé d'équivalent. Et ce résultat répond à une question écrite : dans une <a href="https://arxiv.org/abs/1305.3191">liste de problèmes ouverts</a> de 2012, Montgomery demande si toutes les suites existent. Prise à la lettre, la réponse est non, quelles que soient les masses.</p>
@@ -837,14 +927,18 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Pourquoi 2 et pas 3.</strong> C'est une mise au point. Elle précise la question, elle n'y répond pas. Et l'astre le plus léger lui échappe.</p>
    </div></details>
    </div></details>
-  <details class="resultat" id="r4"><summary><b class="rom" aria-hidden="true">IV</b><span><strong>Un astre léger peut être oublié</strong>S'il pèse deux fois moins que les autres, un astre peut éviter le milieu pour toujours. La règle du I s'arrête donc quelque part entre la moitié de la masse et la masse égale.<span class="etat"><span class="demi">En partie connu</span><span class="ctl">Vérifié par Coq</span></span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i></i><i></i><i></i><i></i><i></i></span><span class="sr">Niveau 1 sur 6</span></span></summary>
+   </div></details>
+  <details class="resultat" id="r4"><summary><strong>Une étoile légère peut se cacher</strong><span class="court">Si elle pèse deux fois moins que les deux autres, une étoile peut éviter le milieu pour toujours.</span><span class="etat"><span class="demi">En partie connu</span><span class="ctl">Preuve vérifiée</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i></i><i></i><i></i><i></i><i></i></span><span class="sr">Niveau 1 sur 6</span><span class="num">résultat IV</span></span></summary>
    <div class="corps">
-<p>Ici, l'astre 3 pèse deux fois moins que les deux autres. Il ne passe jamais au milieu, et la suite est <span class="u">1, 2, 1, 2…</span> sans rien effacer. Le résultat I ne s'étend donc pas à toutes les masses.</p>
-  <div class="film" id="leger">
+<div class="film" id="leger">
   <div class="ecran"><canvas role="img" aria-label="Ballet de trois astres dont le troisième est deux fois plus léger. Les alignements alternent 1, 2, 1, 2, sans jamais de 3."></canvas></div>
   <div class="lignes" aria-hidden="true"><span>Tout</span><div class="ruban brut"></div></div>
   <button class="plaque">Pause</button>
  </div>
+<p><strong>Ce que ça montre.</strong> La règle « chacune passe au milieu » a une limite. Elle est vraie quand les trois étoiles pèsent pareil, et fausse quand l'une pèse la moitié des autres. Quelque part entre les deux, elle cesse d'être vraie, et personne ne sait où.</p>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
+<p>Ici, l'astre 3 pèse deux fois moins que les deux autres. Il ne passe jamais au milieu, et la suite est <span class="u">1, 2, 1, 2…</span> sans rien effacer. Le résultat I ne s'étend donc pas à toutes les masses.</p>
+  
  
   <p class="avant"><strong>Ce qu'on savait avant.</strong> Connor Jackman avait <a href="https://escholarship.org/content/qt9st2w57c/qt9st2w57c.pdf">prouvé en 2018</a> que c'est possible pour un astre très léger et très lointain. Des <a href="https://www.threebodyorbits.com/papers/broucke-like-rosettes-2026">simulations du même genre</a> ont aussi paru en septembre 2026. Ce qui est nouveau a priori, c'est la preuve pour un astre proche, qui pèse la moitié des autres.</p>
    <details class="volet" id="effet-4"><summary>Ce que ça change, et pourquoi le niveau 1</summary><div>
@@ -853,17 +947,20 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Pourquoi 1 et pas 2.</strong> C'est un seul ballet, pour un seul jeu de masses. Et Connor Jackman avait prouvé en 2018 que c'est possible pour un astre très léger. Trouver le seuil exact le ferait monter.</p>
    </div></details>
    </div></details>
+   </div></details>
  </div>
  <dl class="cle">
-  <dt><span class="neuf">A priori inédit</span></dt><dd>Je n'ai trouvé cette preuve nulle part, ni dans les articles ni dans les catalogues que j'ai pu consulter. Seul un spécialiste peut le confirmer.</dd>
+  <dt><span class="neuf">Nouveau, semble-t-il</span></dt><dd>Je n'ai trouvé cette preuve nulle part, ni dans les articles ni dans les catalogues que j'ai pu lire. Seul un spécialiste peut le confirmer.</dd>
   <dt><span class="demi">En partie connu</span></dt><dd>Un cas voisin était déjà démontré.</dd>
+  <dt><span class="ctl">Preuve vérifiée</span></dt><dd>Un logiciel, Coq, a contrôlé chaque étape du raisonnement, à partir des lois de Newton.</dd>
+  <dt><span class="ctl">Calcul vérifié</span></dt><dd>Le résultat repose sur un calcul où chaque erreur d'arrondi est comptée. Coq n'a pas encore relu le raisonnement.</dd>
  </dl>
 </section>
 
 <section class="bande" id="chemin">
  <h2>Le chemin parcouru</h2>
- <p class="grand">S'approche-t-on de la réponse ? Aucun pourcentage n'aurait de sens : personne ne connaît la longueur du chemin.</p>
- <p>Mais on peut suivre la route des questions déjà posées, de la plus ancienne à la plus récente, et voir où en est chacune.</p>
+ <p class="grand">Se rapproche-t-on de la solution ?</p>
+ <p>Personne ne peut donner de pourcentage, parce que personne ne connaît la longueur du chemin. Mais on peut suivre les questions une à une, de la plus ancienne à la plus récente, et voir lesquelles ont leur réponse.</p>
  <ul class="etats">
   <li><i class="pt p-fait"></i>Réponse ici</li>
   <li><i class="pt p-demi"></i>Un morceau ici</li>
@@ -874,54 +971,54 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
  <ol class="route">
   <li><i class="pt p-autre"></i><p class="qui"><b>1890</b>Henri Poincaré</p>
    <h3>Une formule <span class="un">peut-elle</span> tout prévoir ?</h3>
-   <p>Pas par la voie habituelle, montre Poincaré. En 1912, Karl Sundman en trouve une par un autre chemin, mais elle est <a href="https://arxiv.org/abs/1508.02312">inutilisable en pratique</a>.</p></li>
+   <p>Pas avec les méthodes habituelles, montre Poincaré. En 1912, Karl Sundman en trouve une autre, mais si longue à calculer qu'elle est <a href="https://arxiv.org/abs/1508.02312">inutilisable en pratique</a>.</p></li>
   <li><i class="pt p-demi"></i><p class="qui"><b>1892</b>Henri Poincaré</p>
-   <h3>Aussi près qu'on veut de n'importe quel mouvement, y en a-t-il un qui se répète ?</h3>
-   <p><a href="https://arxiv.org/abs/2003.03208">Toujours ouverte</a>. Le <a href="#r9">résultat&nbsp;IX</a> dit oui autour d'une infinité de départs, mais ils sont très particuliers.</p></li>
+   <h3>Y a-t-il des danses qui se répètent absolument partout ?</h3>
+   <p><a href="https://arxiv.org/abs/2003.03208">Personne ne le sait</a>. Le <a href="#r9">résultat IX</a> en trouve autour d'une infinité de départs, mais ces départs sont très particuliers.</p></li>
   <li><i class="pt p-fait"></i><p class="qui"><b>1922</b>Jean Chazy</p>
-   <h3>Un astre peut-il partir toujours plus loin, et toujours revenir ?</h3>
-   <p>Oui. On le démontre dans des cas particuliers à partir de 1960, et <a href="https://arxiv.org/abs/2207.14351">en 2022</a> pour toutes les masses, sauf trois masses égales. Le <a href="#r7">résultat&nbsp;VII</a> règle ce dernier cas, par un calcul certifié.</p></li>
+   <h3>Une étoile peut-elle partir toujours plus loin, et toujours revenir ?</h3>
+   <p>Oui. C'est démontré pour quelques cas à partir de 1960, puis <a href="https://arxiv.org/abs/2207.14351">en 2022</a> pour tous les poids, sauf trois étoiles qui pèsent pareil. Le <a href="#r7">résultat VII</a> règle ce dernier cas.</p></li>
   <li><i class="pt p-demi"></i><p class="qui"><b>1927</b>George Birkhoff, puis Michael Herman</p>
-   <h3>Aussi près qu'on veut de n'importe quel départ, y en a-t-il un où un astre s'en va pour toujours ?</h3>
-   <p><a href="https://arxiv.org/abs/1305.3191">Toujours ouverte</a>. Herman l'appelait la plus vieille question du domaine. Le <a href="#r13">résultat&nbsp;XIII</a> dit oui autour d'une infinité de départs, là aussi très particuliers.</p></li>
+   <h3>Y a-t-il absolument partout des départs où une étoile s'en va pour toujours ?</h3>
+   <p><a href="https://arxiv.org/abs/1305.3191">Personne ne le sait</a>. Michael Herman l'appelait la plus vieille question du domaine. Le <a href="#r13">résultat XIII</a> en trouve autour d'une infinité de départs, là aussi très particuliers.</p></li>
   <li><i class="pt p-vide"></i><p class="qui"><b>1970</b>Vladimir Alekseev, après Andreï Kolmogorov</p>
-   <h3>Ces allers et retours sans fin, quelle part des départs les fait ?</h3>
-   <p>Une part nulle, pense-t-on. <a href="https://arxiv.org/abs/2212.05684">Personne ne l'a démontré</a>, et rien sur cette page n'en rapproche.</p></li>
+   <h3>Ces allers et retours sans fin sont-ils rares ?</h3>
+   <p>On pense que oui, et même infiniment rares. <a href="https://arxiv.org/abs/2212.05684">Personne ne l'a démontré</a>, et rien sur cette page n'en rapproche.</p></li>
   <li class="majeur"><i class="pt p-fait" aria-hidden="true">X</i><div class="pan"><p class="qui"><b>1996</b>Wu-Yi Hsiang, puis Richard Montgomery</p>
-   <h3>Toutes les familles de danses existent-elles ?</h3>
-   <p>C'est la grande question de cette page. Montgomery y a cherché une réponse, sans rotation d'ensemble, <a href="https://arxiv.org/abs/1507.07982">pendant dix-sept ans</a>. En 2014, avec Richard Moeckel, il démontre que oui, à condition d'ajouter <a href="https://arxiv.org/abs/1412.2263">un soupçon de rotation</a>. Sans elle, la question restait ouverte.</p>
-   <p class="pas"><strong>Le <a href="#r10">résultat&nbsp;X</a> répond oui, pour trois masses égales.</strong> C'est le plus grand pas de cette page : composez n'importe quelle famille, trois astres peuvent la danser. Pour des masses très différentes, la question reste ouverte.</p>
+   <h3>Toutes les danses existent-elles ?</h3>
+   <p>C'est la grande question de cette page. Richard Montgomery y a cherché une réponse <a href="https://arxiv.org/abs/1507.07982">pendant dix-sept ans</a>. En 2014, avec Richard Moeckel, il démontre que oui, à condition que l'ensemble <a href="https://arxiv.org/abs/1412.2263">tourne un tout petit peu</a>. Quand il ne tourne pas du tout, la question restait ouverte.</p>
+   <p class="pas"><strong>Le <a href="#r10">résultat X</a> répond oui, pour trois étoiles de même poids.</strong> C'est le plus grand pas de cette page. Pour des poids très différents, la question reste ouverte.</p>
    <a class="portee" href="#effet-10"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i></span><span>Niveau 5 sur 6</span></a></div></li>
   <li><i class="pt p-fait"></i><p class="qui"><b>2012</b>Richard Montgomery</p>
-   <h3>Et toutes les suites d'alignements, doublons compris ?</h3>
-   <p>Non, quelles que soient les masses : c'est le <a href="#r2">résultat&nbsp;II</a>. Le tri entre les suites possibles et les impossibles reste à faire.</p></li>
+   <h3>Et si on garde aussi les détours ?</h3>
+   <p>Alors non : certaines suites de couleurs sont impossibles, quels que soient les poids. C'est le <a href="#r2">résultat II</a>. Le tri entre les possibles et les impossibles reste à faire.</p></li>
   <li><i class="pt p-fait"></i><p class="qui"><b>Vers 2015</b>Richard Montgomery</p>
    <h3>Une certaine danse est-elle impossible ?</h3>
-   <p>Il le conjecturait. Le <a href="#r3">résultat&nbsp;III</a> en montre une.</p></li>
+   <p>Montgomery le pensait. Le <a href="#r3">résultat III</a> la montre.</p></li>
   <li><i class="pt p-fait"></i><p class="qui"><b>2024</b>Richard Montgomery, dans un livre</p>
-   <h3>Toutes les tresses à trois brins existent-elles ?</h3>
-   <p>Oui, pour trois masses égales : c'est le <a href="#r11">résultat&nbsp;XI</a>.</p></li>
+   <h3>Toutes les tresses existent-elles ?</h3>
+   <p>Oui, pour trois étoiles de même poids : c'est le <a href="#r11">résultat XI</a>.</p></li>
   <li><i class="pt p-demi"></i><p class="qui"><b>2026</b>Hristov, Hristova, Montgomery et Trettel</p>
-   <h3>Sept questions sur les astres lâchés sans élan</h3>
+   <h3>Sept questions sur les étoiles lâchées sans élan</h3>
    <ol class="sept">
-    <li><i class="pt p-fait">1</i><span>Y a-t-il une infinité de ballets sans collision ? <strong>Oui</strong>, à masses égales : <a href="#r9">résultat&nbsp;IX</a>.</span></li>
-    <li><i class="pt p-fait">2</i><span>Sont-ils tous instables ? <strong>Non</strong>, avec des masses bien choisies : <a href="#r15">résultat&nbsp;XV</a>.</span></li>
-    <li><i class="pt p-fait">3</i><span>Certains mouvements restent-ils groupés sans jamais se répéter ? <strong>Oui</strong>, à masses égales : <a href="#r9">résultat&nbsp;IX</a>.</span></li>
-    <li><i class="pt p-vide">4</i><span>Presque tous finissent-ils par chasser un astre ?</span></li>
-    <li><i class="pt p-vide">5</i><span>Les départs des ballets s'entassent-ils jusqu'à couvrir une surface ?</span></li>
+    <li><i class="pt p-fait">1</i><span>Y a-t-il une infinité de danses qui se répètent ? <strong>Oui</strong> : <a href="#r9">résultat IX</a>.</span></li>
+    <li><i class="pt p-fait">2</i><span>Sont-elles toutes fragiles ? <strong>Non</strong>, si l'on choisit bien les poids : <a href="#r15">résultat XV</a>.</span></li>
+    <li><i class="pt p-fait">3</i><span>Peut-on rester ensemble pour toujours sans jamais se répéter ? <strong>Oui</strong> : <a href="#r9">résultat IX</a>.</span></li>
+    <li><i class="pt p-vide">4</i><span>Une étoile finit-elle presque toujours chassée ?</span></li>
+    <li><i class="pt p-vide">5</i><span>Les départs parfaits sont-ils assez nombreux pour couvrir une surface ?</span></li>
     <li><i class="pt p-cours">6</i><span>Après un même début, plusieurs suites sont-elles toujours possibles ? <strong>En cours</strong>.</span></li>
-    <li><i class="pt p-fait">7</i><span>À côté d'une collision à trois, reste-t-il de l'ordre ? <strong>Oui</strong>, à masses égales : <a href="#r16">résultat&nbsp;XVI</a>.</span></li>
+    <li><i class="pt p-fait">7</i><span>À deux doigts d'un choc à trois, reste-t-il de l'ordre ? <strong>Oui</strong> : <a href="#r16">résultat XVI</a>.</span></li>
    </ol></li>
   <li class="fin"><i class="pt p-inconnu">?</i><h3>Et les questions que personne n'a encore posées</h3>
    <p>C'est à cause d'elles que la route n'a pas de longueur.</p></li>
  </ol>
- <p><strong>À lire avec prudence.</strong> L'écart entre deux points ne dit rien du travail qui reste : Birkhoff attend depuis un siècle. La plupart de ces réponses valent pour trois masses égales, sans rotation d'ensemble. Et aucun spécialiste ne les a encore relues.</p>
+ <p><strong>À lire avec prudence.</strong> L'écart entre deux points ne dit rien du travail qui reste : la question de Birkhoff attend depuis un siècle. La plupart de ces réponses valent pour trois étoiles de même poids. Et aucun spécialiste ne les a encore relues.</p>
 </section>
 <section class="bande" id="croire">
  <h2>Peut-on y croire ?</h2>
- <p class="grand">Tout vient d'une IA, et aucun spécialiste n'a encore relu.</p>
-<p>Vous n'avez pas à me croire sur parole. Douze des quinze résultats sont passés par Coq, un logiciel qui refuse le moindre saut de raisonnement, et n'importe qui peut relancer le contrôle. Les trois autres sont des calculs où chaque arrondi est compté.</p>
-  <p>Coq a pourtant une limite. Il vérifie la preuve, pas que la phrase prouvée dise bien ce que l'on croit. C'est pour cela qu'il faut encore l'œil d'un spécialiste.</p>
+ <p class="grand">Tout vient d'une intelligence artificielle, et aucun spécialiste n'a encore relu.</p>
+<p>Vous n'avez pas à me croire sur parole. Douze des quinze découvertes sont passées au crible d'un logiciel, Coq, qui refuse le moindre trou dans un raisonnement. Il ne se fatigue pas, il ne se laisse pas convaincre, et n'importe qui peut le relancer chez soi. Les trois autres sont des calculs où chaque erreur d'arrondi est comptée.</p>
+  <p>Ce logiciel a une limite. Il vérifie que la preuve est juste, pas que la phrase prouvée dit bien ce que l'on croit. Pour cela, il faut encore l'œil d'un spécialiste.</p>
  <div class="volets">
 <details class="volet"><summary>Est-ce une grande découverte ?</summary><div>
   <p>Si des spécialistes confirment, ce sera une belle série de résultats de recherche, pas une révolution. Sur une <a href="#echelle">échelle de 1 à 6</a>, où le 6 mériterait un prix, je mets le résultat X à 5 et tous les autres plus bas. Il répond, pour trois masses égales, à la question qui occupe Richard Montgomery depuis plus de vingt ans : toutes les familles existent-elles ?</p>
@@ -964,7 +1061,7 @@ Theorem conjecture_1_fausse :
  </div></details>
  </div>
 </div></details>
-<details class="volet" id="echelle"><summary>L'échelle de 1 à 6</summary><div>
+<details class="volet" id="echelle"><summary>La note de 1 à 6</summary><div>
 <p>Ces résultats parlent des lois du mouvement, pas des astres que l'on observe : dans le ciel, les masses diffèrent, et l'ensemble tourne presque toujours. Leur effet se verrait donc d'abord dans la recherche.</p>
  <p>Ces niveaux sont mon avis. L'échelle est celle d'un petit domaine, l'étude mathématique du mouvement des astres, pas celle de toute la science. Et elle suppose que chaque résultat est juste et nouveau. Un spécialiste pourrait changer un niveau, dans les deux sens.</p>
  <ol class="echelle">
@@ -1023,8 +1120,8 @@ Theorem conjecture_1_fausse :
 
 <section class="bande" id="reste">
  <h2>Ce qui reste ouvert</h2>
- <p class="grand">Le problème à trois corps lui-même n'est pas résolu.</p>
- <p>Aucune formule utilisable ne donne la position des astres pour n'importe quel départ. Un <a href="https://arxiv.org/abs/2612.22767">article du 14 décembre 2026</a> démontre même que la prédire est, en général, un problème PSPACE-difficile : sauf énorme surprise, aucun programme ne le fera toujours vite.</p>
+ <p class="grand">Le problème à trois corps n'est pas résolu.</p>
+ <p>Aucune formule ne dit où seront trois étoiles dans mille ans. Un <a href="https://arxiv.org/abs/2612.22767">article du 14 décembre 2026</a> démontre même qu'aucun programme ne saura toujours le prédire vite, sauf énorme surprise.</p>
  <div class="volets">
 <details class="volet"><summary>D'autres masses</summary><div>
 <p>La réponse du résultat X vaut pour trois masses égales. Elle s'étend à des masses presque égales, par un raisonnement à la main que Coq n'a pas contrôlé. Pour des masses très différentes, la question reste entière.</p>
@@ -1978,7 +2075,7 @@ function famille(){
   /* la saisie : deux fois le même numéro de suite s'efface */
   const rond=u=>{u=[...u];while(u.length>1&&u[0]===u[u.length-1]){u.pop();u.shift()}return u},compte=u=>u.reduce((s,c)=>s+VRAI[c],0);
   function montre(){mot.replaceChildren(...tape.map(carre));const n=tape.length,u=rond(tape);danse.disabled=n<2||n%2===1||!u.length;
-    verdict.textContent=!n?'Touchez les numéros, dans l\'ordre que vous voulez.':n%2?'Il en faut un nombre pair : ajoutez-en un.':u.length<n?(u.length?'La suite se lit en rond : le premier et le dernier s\'effacent.':'Tout s\'efface. Essayez une autre suite.'):`Cette danse existe. Trois astres peuvent la faire en ${fr(compte(u)).replace(/\u202f/g,'\u00a0')} alignements, détours compris.`}
+    verdict.textContent=!n?'Touchez les couleurs, dans l\'ordre que vous voulez.':n%2?'Il en faut un nombre pair\u00a0: ajoutez une couleur.':u.length<n?(u.length?'La danse tourne en boucle\u00a0: la première couleur et la dernière sont les mêmes, elles s\'annulent.':'Tout s\'annule. Essayez d\'autres couleurs.'):(F.querySelector('.compte').textContent=fr(compte(u)).replace(/\u202f/g,'\u00a0'),'Oui, cette danse existe.')}
   function touche(c){if(tape.length&&tape[tape.length-1]===c)tape.pop();else if(tape.length<8)tape.push(c);montre()}
   F.querySelectorAll('.touches button').forEach((b,i)=>b.onclick=()=>{if(i<3)touche(i);else{tape.pop();montre()}arret()});
   function arret(){if(marche&&B.length){marche=false;etiq()}}
