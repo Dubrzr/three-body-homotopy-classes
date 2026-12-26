@@ -420,6 +420,17 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
 .volet.plus>summary{color:#cfc8b8}
 .volet.plus .volet>summary{font-size:19px}
 @media(min-width:860px) and (min-height:560px){#haut #famille .regle{grid-column:2;margin-top:20px}#haut #famille .ecran{grid-row:1/span 10}}
+/* le film du haut, fait pour etre lu */
+#haut #famille .vue{width:100%;display:grid;justify-items:center}
+#haut #famille .ecran{margin:0;width:min(100%,56svh);aspect-ratio:1/.74}
+#famille .lire{margin:4px 0 0;min-height:2.7em;display:grid;place-items:center;text-align:center;text-wrap:balance;color:#fff;font-size:19px;line-height:1.35}
+#famille .lu{display:flex;gap:6px;justify-content:center;min-height:40px;margin-top:6px}
+#famille .lu b{display:grid;place-items:center;width:32px;height:40px;padding-top:4px;color:#fff;font:700 25px/1 "Old Standard TT","Times New Roman",serif;font-variant-numeric:lining-nums}
+#famille .lu .vide{background:none;color:transparent!important;box-shadow:inset 0 0 0 1.5px #6d6658}
+#famille .lu .neuve{animation:neuve .5s ease-out}
+@keyframes neuve{0%{transform:translateY(-34px) scale(1.5);opacity:0}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#famille .lu .neuve{animation:none}}
+@media(min-width:860px) and (min-height:560px){#haut #famille .vue{grid-column:1;grid-row:1/span 10;position:sticky;top:24px}#haut #famille .ecran{width:100%}}
 </style>
 </head>
 <body>
@@ -429,7 +440,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   <p>Trois étoiles s'attirent dans le vide. Elles tourbillonnent, se frôlent, repartent, et personne ne sait prévoir leur danse longtemps à l'avance. Pourtant, vous pouvez en inventer une : elle existe.</p>
  </header>
  <div class="film" id="famille">
-   <div class="ecran"><canvas role="img" aria-label="Trois astres tournent sur un manège, le quittent pour une figure, y reviennent, vont jusqu'à l'arrêt, refont le chemin à l'envers, et recommencent."></canvas></div>
+   <div class="vue"><div class="ecran"><canvas role="img" aria-label="Trois étoiles dansent. Chaque fois qu'elles sont en ligne, l'image se fige, un trait les relie, et celle du milieu est entourée."></canvas></div><p class="lire"></p><div class="lu" aria-hidden="true"></div></div>
    <ol class="regle">
     <li><svg viewBox="0 0 120 84" aria-hidden="true"><g fill="none" stroke-width="2" stroke-linecap="round"><path stroke="#c8102e" d="M58 66C34 74 16 60 24 42"/><path stroke="#3f74ff" d="M70 20C96 22 108 42 96 58"/><path stroke="#f2a010" d="M40 36C38 22 46 14 58 14"/></g><circle cx="58" cy="66" r="8" fill="#c8102e" stroke="#fff" stroke-width="1.6"/><circle cx="96" cy="58" r="8" fill="#1240be" stroke="#fff" stroke-width="1.6"/><circle cx="60" cy="14" r="8" fill="#f2a010" stroke="#fff" stroke-width="1.6"/></svg><span>Trois étoiles s'attirent et tournent.</span></li>
     <li><svg viewBox="0 0 120 84" aria-hidden="true"><path stroke="#8b8272" stroke-width="2" d="M8 22H112"/><path stroke="#fff" stroke-width="2" d="M60 32V50" stroke-dasharray="3 4"/><circle cx="20" cy="22" r="8" fill="#c8102e" stroke="#fff" stroke-width="1.6"/><circle cx="60" cy="22" r="8" fill="#f2a010" stroke="#fff" stroke-width="1.6"/><circle cx="100" cy="22" r="8" fill="#1240be" stroke="#fff" stroke-width="1.6"/><rect x="49" y="54" width="22" height="22" fill="#f2a010"/><text x="60.0" y="70.72" text-anchor="middle" fill="#120c00">3</text></svg><span>Quand elles sont en ligne, on note la couleur de celle du milieu.</span></li>
@@ -2039,56 +2050,76 @@ function famille(){
   const F=$('#famille'),cv=F.querySelector('.ecran canvas'),g=cv.getContext('2d'),cc=F.querySelector('.courbe canvas'),h2=cc.getContext('2d'),dit=F.querySelector('.dit'),mot=F.querySelector('.mot'),verdict=F.querySelector('.verdict'),pile=F.querySelector('.pile'),danse=F.querySelector('.fort'),bouton=F.querySelector('.marche');
   const carre=c=>{const b=document.createElement('b');b.className='k'+c;b.textContent=c+1;return b};
   let tape=[],mots=[],B=[],tot=0,t0=0,AN=UN,base=UN,E=[],haut=[],col=[],temps=1,x=0,t=0,ne=0,st=[],acquis=0,vu=false,marche=!CALME,fin=0,fond=null,cle='';
-  const NP=1400,T=new Float32Array(7*NP),z=new Float32Array(6);let nt=0;
+  const z=new Float32Array(6),o3=new Float32Array(6),NS=36,tr=new Float32Array(6*(NS+1)),PI3=Math.PI/3,CO=Math.cos(.5),SI=-Math.sin(.5);
+  /* la lecture : le film avance au ralenti, se fige quand les trois sont en ligne, et la couleur du milieu s'inscrit ; entre deux couleurs choisies, les detours sont coupes */
+  const PASSE=1.75,OEIL=2.3,GEL=1.5,COUPE=1.9,FINI=3.6,lire=F.querySelector('.lire'),lu=F.querySelector('.lu');
+  let mode='huit',et='va',te=0,ang=0,k=0,gx=[],ombre=0;
+  const doux=u=>u*u*(3-2*u),dire=s=>{if(lire.textContent!==s)lire.textContent=s};
+  const huit=(a,o)=>{for(let c=0;c<3;c++){const b=a+2*c*PI3,X=-.95336*Math.cos(b)+.55042*Math.sin(b)-.02199*Math.cos(5*b)-.0127*Math.sin(5*b)+.00509*Math.cos(7*b)-.00294*Math.sin(7*b),Y=.29342*Math.cos(2*b)+.16941*Math.sin(2*b)-.04847*Math.cos(4*b)+.02798*Math.sin(4*b)-.0026*Math.cos(8*b)-.0015*Math.sin(8*b);o[2*c]=X*CO-Y*SI;o[2*c+1]=X*SI+Y*CO}};
+  const cases=l=>lu.replaceChildren(...l.map(c=>{const b=carre(c);b.className+=' vide';return b}));
+  function inscrit(i,c){const b=lu.children[i];b.classList.remove('vide');b.classList.add('neuve');dire(`En ligne\u00a0: ${['la rouge','la bleue','la dorée'][c]} est au milieu.`+(mode==='huit'?'':` Couleur ${i+1} sur ${gx.length}.`))}
+  function detour(){const e=gx[k],n=fr(VRAI[e.c]-1).replace(/\u202f/g,'\u00a0');et='coupe';te=0;x=e.p-COUPE;suit(true);dire(`Détour coupé au montage\u00a0: ${n} passages qui s'annulent.`)}
+  function debut(){te=0;k=0;if(mode==='huit'){ang=0;et='va';cases([0,1,2,0,1,2]);dire(`Voici le huit, une danse célèbre. Attendez que les trois soient en ligne.`)}else{cases(gx.map(e=>e.c));detour()}}
+  function lecture(dt){te+=dt;
+    if(mode==='huit'){if(et==='va'){const u=Math.min(1,te/PASSE);ang=(k+doux(u))*PI3;if(u===1){et='gel';te=0;inscrit(k,k%3)}}
+      else if(et==='gel'){if(te>GEL){te=0;if(++k===6){et='fin';dire(`Rouge, bleu, or, rouge, bleu, or\u00a0: voilà sa danse. Puis elle recommence.`)}else et='va'}}else if(te>FINI)debut()}
+    else{const e=gx[k];if(et==='coupe'){x=Math.min(e.p,x+dt);if(te>=COUPE){et='lent';te=0;x=e.p;dire(`Au ralenti… Qui va passer au milieu\u00a0?`)}}
+      else if(et==='lent'){const u=Math.min(1,te/OEIL);x=e.p+(e.x-e.p)*doux(u);if(u===1){et='gel';te=0;inscrit(k,e.c)}}
+      else if(et==='gel'){if(te>GEL){te=0;if(++k===gx.length){et='fin';dire(`Vos couleurs y sont toutes, dans l'ordre. La danse peut recommencer sans fin.`)}else detour()}}else if(te>FINI){debut();return}
+      suit()}
+    ombre+=((et==='coupe'?1:0)-ombre)*Math.min(1,7*dt)}
   /* une suite dictée devient une liste de morceaux ; on lit ses alignements, puis on choisit où commencer la lecture pour qu'il reste la suite dictée elle-même */
   function compose(u){mots=[...u];B=[];let a=UN,p=[0,1,2],s=0;const e=[],debut=[];
     for(const c of u){debut.push(e.length);for(const k of RECETTE[c]){const m=M[k];B.push({k,m,a,p,s});let i=0;for(const[r,b]of m.v){i=Math.min(m.L-1,Math.floor(r));e.push([s+m.t[i]+(r-i)*(m.t[i+1]-m.t[i]),p[b]])}s+=m.t[m.L];a=mul(a,m.N);if(k!=='T')p=[p[1],p[0],p[2]]}}
     // chaque recette commence par le même détour de 39 lettres, et finit par le même à l'envers : on lit à partir de la fin du premier détour
     tot=s;AN=a;base=UN;const lis=(w,c)=>{w.length&&w[w.length-1]===c?w.pop():w.push(c)},w=[],G=38;t0=e[G][0]+1e-6;col=[...debut.slice(1).map(i=>e[i+G][0]-t0),tot];
     E=[...e.slice(G+1),...e.slice(0,G+1).map(([a,c])=>[a+tot,c])].map(([a,c])=>[a-t0,c]);haut=E.map(([,c])=>{lis(w,c);return w.length});
-    temps=Math.min(2,Math.max(1,tot/75));x=0;t=0;ne=0;st=[];nt=0;fin=0;trace();suit(true)}
+    {const p=[];E.forEach(([,c],i)=>{p.length&&E[p[p.length-1]][1]===c?p.pop():p.push(i)});gx=p.map(i=>({x:E[i][0],p:i?E[i-1][0]:E[i][0]-.25,c:E[i][1]}))}x=0;ne=0;st=[];trace();suit(true)}
   function lieu(q,o,i){let y=t0+q,w=base;if(y>=tot){y-=tot;w=mul(base,AN)}let a=0,b=B.length-1;while(a<b){const c=a+b+1>>1;B[c].s<=y?a=c:b=c-1}const D=B[a],m=D.m,r=y-D.s;let j=0,k=m.L-1;while(j<k){const c=j+k+1>>1;m.t[c]<=r?j=c:k=c-1}
     const s=Math.min(m.L,j+Math.min(1,(r-m.t[j])/(m.t[j+1]-m.t[j]))),dos=s>m.n,v=dos?2*m.n-s:s,I=Math.min(m.n-1,Math.floor(v)),f=v-I;let N=mul(w,D.a);const R=N;if(dos)N=mul(N,m.S);
     for(let l=0;l<3;l++){const e=6*I+2*l,X=m.P[e]*(1-f)+m.P[e+6]*f,Y=m.P[e+1]*(1-f)+m.P[e+7]*f,c=i+2*D.p[l];o[c]=N[0]*X+N[1]*Y;o[c+1]=N[2]*X+N[3]*Y}
     return{k:D.k,s,n:m.n,R,S:mul(R,m.N)}}
   const lis=c=>{if(st.length&&st[st.length-1]===c){st.pop();pile.lastChild.remove()}else{st.push(c);const b=carre(c);if(st.length<=acquis)b.className+=' acquis';pile.append(b)}};
-  function suit(tout){let k=0;while(k<col.length&&x>=col[k]-1e-9)k++;acquis=k;if(tout){st=[];ne=0;pile.replaceChildren()}while(ne<E.length&&E[ne][0]<=x+1e-9)lis(E[ne++][1]);
+  function suit(tout){let k=0;while(k<gx.length&&x>=gx[k].x-1e-9)k++;acquis=k;if(tout){st=[];ne=0;pile.replaceChildren()}while(ne<E.length&&E[ne][0]<=x+1e-9)lis(E[ne++][1]);
     if(k&&pile.children[k-1]&&!pile.children[k-1].classList.contains('acquis'))for(let i=0;i<k&&i<pile.children.length;i++)pile.children[i].classList.add('acquis');[...mot.children].forEach((b,i)=>b.classList.toggle('dite',i<k));
-    const D=lieu(Math.min(x,tot-1e-4),z,0),u=Math.abs(D.s-D.n)/NL,c=fin>0?'f':D.k==='T'||u>1.2?'m':D.k+(D.s>D.n?1:0)+(u<.06?'x':'');if(c!==cle){cle=c;dit.textContent=c==='f'?'Il ne reste que votre suite':c==='m'?'Ils tournent sur le manège':c[0]==='F'?(c.endsWith('x')?'À l\'arrêt, ou presque':c[1]==='1'?'Ils refont le chemin à l\'envers':'Ils vont vers l\'arrêt'):`Figure ${c[0]==='Y'?'A':'B'}`+(c[1]==='1'?', la moitié en miroir':'')}
-    pile.classList.toggle('finie',fin>0)}
-  function avance(dt){if(fin>0){fin-=dt;if(fin<=0){base=mul(base,AN);x=0;ne=0;st=[];acquis=0;pile.replaceChildren();nt=0}suit();return}
-    const n=3;for(let i=0;i<n;i++){t+=dt/n;x+=dt*temps/n;if(x>=tot){x=tot;fin=2.2;break}const o=7*(nt++%NP);T[o]=t;lieu(x,T,o+1)}suit()}
+    const D=lieu(Math.min(x,tot-1e-4),z,0),u=Math.abs(D.s-D.n)/NL,c=et==='fin'?'f':D.k==='T'||u>1.2?'m':D.k+(D.s>D.n?1:0)+(u<.06?'x':'');if(c!==cle){cle=c;dit.textContent=c==='f'?'Il ne reste que votre suite':c==='m'?'Ils tournent sur le manège':c[0]==='F'?(c.endsWith('x')?'À l\'arrêt, ou presque':c[1]==='1'?'Ils refont le chemin à l\'envers':'Ils vont vers l\'arrêt'):`Figure ${c[0]==='Y'?'A':'B'}`+(c[1]==='1'?', la moitié en miroir':'')}
+    pile.classList.toggle('finie',et==='fin')}
   let rail=null;
-  function rails(N,a){if(a<=.01||!rail)return;const s=cv.width,m=s/2,h=m/2.72;g.save();g.setTransform(h*N[0],-h*N[2],h*N[1],-h*N[3],m,m);g.globalAlpha=a;g.lineWidth=1.5*ppp()/h;g.strokeStyle='#7d7668';g.stroke(rail);g.restore()}
-  function dessine(){const s=cv.width;if(!s||!B.length)return;const q=ppp(),m=s/2,h=m/2.72;const D=lieu(Math.min(x,tot-1e-4),z,0);
-    g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,s,s);
-    const u=(D.s-D.n)/NL,w=D.k==='Y'||D.k==='Z'?Math.max(0,Math.min(1,.5+u/.8)):0;rails(D.R,1-w);rails(D.S,w);
-    g.globalCompositeOperation='lighter';g.lineJoin='round';g.lineCap='butt';const DU=.5;let n=0;for(let i=nt-1;i>=0&&i>nt-NP&&t-T[7*(i%NP)]<DU;i--)n++;const C=9;
-    if(n>2)for(let c=0;c<3;c++)for(let l=0;l<C;l++){const a=Math.floor(l*(n-1)/C),e=Math.floor((l+1)*(n-1)/C),y=(l+1)/C;if(e<=a)continue;g.beginPath();for(let i=a;i<=e;i++){const o=7*((nt-n+i)%NP)+1+2*c,X=m+h*T[o],Y=m-h*T[o+1];i>a?g.lineTo(X,Y):g.moveTo(X,Y)}g.strokeStyle=`rgba(${LUEUR[c]},${.95*y*y})`;g.lineWidth=q*(1+2.2*y);g.stroke()}
-    g.globalCompositeOperation='source-over';for(let c=0;c<3;c++){const w=48*q;g.drawImage(sprites[c],m+h*z[2*c]-w/2,m-h*z[2*c+1]-w/2,w,w)}
+  function rails(N,a,h,X,Y){if(a<=.01||!rail)return;g.save();g.setTransform(h*N[0],-h*N[2],h*N[1],-h*N[3],X,Y);g.globalAlpha=a;g.lineWidth=1.5*ppp()/h;g.strokeStyle='#5f594d';g.stroke(rail);g.restore()}
+  function dessine(){const w=cv.width,hh=cv.height;if(!w)return;const q=ppp(),mx=w/2,my=hh/2,H=mode==='huit',h=H?Math.min(mx/1.16,my/.78):Math.min(mx/2.3,my/1.95),X=a=>mx+h*a,Y=a=>my-h*a,ici=H?ang:Math.min(x,tot-1e-4);
+    g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,w,hh);
+    if(H){g.strokeStyle='#6d6658';g.lineWidth=1.6*q;g.beginPath();for(let i=0;i<=180;i++){huit(i*TAU/180,o3);i?g.lineTo(X(o3[0]),Y(o3[1])):g.moveTo(X(o3[0]),Y(o3[1]))}g.stroke();huit(ici,z)}
+    else{const D=lieu(ici,z,0),u=(D.s-D.n)/NL,v=D.k==='Y'||D.k==='Z'?Math.max(0,Math.min(1,.5+u/.8)):0;rails(D.R,1-v,h,mx,my);rails(D.S,v,h,mx,my)}
+    const LT=H?1.05:.4,C=9;for(let i=0;i<=NS;i++){const u=ici-LT*(1-i/NS);H?huit(u,o3):lieu(u,o3,0);tr.set(o3,6*i)}
+    g.globalCompositeOperation='lighter';g.lineJoin='round';g.lineCap='butt';for(let c=0;c<3;c++)for(let l=0;l<C;l++){const y=(l+1)/C;g.beginPath();for(let i=4*l;i<=4*l+4;i++){const o=6*i+2*c;i>4*l?g.lineTo(X(tr[o]),Y(tr[o+1])):g.moveTo(X(tr[o]),Y(tr[o+1]))}g.strokeStyle=`rgba(${LUEUR[c]},${.95*y*y})`;g.lineWidth=q*(1.2+2.8*y);g.stroke()}
+    g.globalCompositeOperation='source-over';const gele=et==='gel',c=H?k%3:gx[k]?gx[k].c:0;
+    if(gele){const a=(c+1)%3,b=(c+2)%3,ax=X(z[2*a]),ay=Y(z[2*a+1]),bx=X(z[2*b]),by=Y(z[2*b+1]),d=Math.hypot(bx-ax,by-ay)||1,e=34*q*Math.min(1,te/.25)/d;g.globalAlpha=Math.min(1,te/.15);g.strokeStyle='#fff';g.lineWidth=2.4*q;g.beginPath();g.moveTo(ax-(bx-ax)*e,ay-(by-ay)*e);g.lineTo(bx+(bx-ax)*e,by+(by-ay)*e);g.stroke();g.globalAlpha=1}
+    for(let i=0;i<3;i++){const S=(H?60:52)*q;g.drawImage(sprites[i],X(z[2*i])-S/2,Y(z[2*i+1])-S/2,S,S)}
+    if(gele){const u=Math.min(1,te/.3);g.strokeStyle='#fff';g.lineWidth=3*q;g.globalAlpha=u;g.beginPath();g.arc(X(z[2*c]),Y(z[2*c+1]),q*(19+16*(1-doux(u))),0,TAU);g.stroke();g.globalAlpha=1}
+    if(ombre>.02){g.fillStyle=`rgba(0,0,0,${.6*ombre})`;g.fillRect(0,0,w,hh)}
     curseur()}
   /* la longueur de ce qui reste : on monte pendant un détour, on redescend quand il s'efface */
   function trace(){const W=cc.width,H=cc.height;if(!W||!E.length)return;const d=ppp(),HM=Math.max(...haut),X=a=>6*d+(W-12*d)*a/tot,Y=v=>H-4*d-(H-30*d)*v/HM;fond=document.createElement('canvas');fond.width=W;fond.height=H;const p=fond.getContext('2d');p.beginPath();p.moveTo(X(0),Y(0));E.forEach(([a],i)=>p.lineTo(X(a),Y(haut[i])));p.lineTo(X(tot),Y(mots.length));p.lineTo(X(tot),H);p.lineTo(X(0),H);p.closePath();p.fillStyle='#37332b';p.fill();
     p.font=`700 ${17*d}px "Alegreya Sans",system-ui,sans-serif`;p.textAlign='center';p.textBaseline='middle';col.forEach((a,k)=>{const c=mots[k],w=9.5*d,y=12*d,o=Math.max(w+d,Math.min(W-w-d,X(a)));p.fillStyle=PLEIN[c];p.fillRect(X(a)-d*.75,y,1.5*d,H-y);p.fillRect(o-w,y-w,2*w,2*w);p.fillStyle=c===2?'#120c00':'#fff';p.fillText(c+1,o,y+d)})}
   function curseur(){const W=cc.width,H=cc.height;if(!W||!fond)return;const d=ppp();h2.clearRect(0,0,W,H);h2.drawImage(fond,0,0);h2.fillStyle='#fff';h2.fillRect(6*d+(W-12*d)*Math.min(1,x/tot)-d,0,2*d,H)}
-  function taille(){const d=ppp(),s=Math.round(cv.clientWidth*d);if(!s)return;if(cv.width!==s)cv.width=cv.height=s;const a=Math.round(cc.clientWidth*d),b=Math.round(cc.clientHeight*d);if(cc.width!==a||cc.height!==b){cc.width=a;cc.height=b;trace()}if(!rail){rail=new Path2D();for(let r=0;r<3;r++){for(let i=0;i<NL;i++){const X=M.T.P[6*i+2*r],Y=M.T.P[6*i+2*r+1];i?rail.lineTo(X,Y):rail.moveTo(X,Y)}rail.closePath()}}dessine()}
+  function taille(){const d=ppp(),s=Math.round(cv.clientWidth*d),hs=Math.round(cv.clientHeight*d);if(!s)return;if(cv.width!==s||cv.height!==hs){cv.width=s;cv.height=hs}const a=Math.round(cc.clientWidth*d),b=Math.round(cc.clientHeight*d);if(cc.width!==a||cc.height!==b){cc.width=a;cc.height=b;trace()}if(!rail){rail=new Path2D();for(let r=0;r<3;r++){for(let i=0;i<NL;i++){const X=M.T.P[6*i+2*r],Y=M.T.P[6*i+2*r+1];i?rail.lineTo(X,Y):rail.moveTo(X,Y)}rail.closePath()}}dessine()}
   /* la saisie : deux fois le même numéro de suite s'efface */
   const rond=u=>{u=[...u];while(u.length>1&&u[0]===u[u.length-1]){u.pop();u.shift()}return u},compte=u=>u.reduce((s,c)=>s+VRAI[c],0);
   function montre(){mot.replaceChildren(...tape.map(carre));const n=tape.length,u=rond(tape);danse.disabled=n<2||n%2===1||!u.length;
     verdict.textContent=!n?'Touchez les couleurs, dans l\'ordre que vous voulez.':n%2?'Il en faut un nombre pair\u00a0: ajoutez une couleur.':u.length<n?(u.length?'La danse tourne en boucle\u00a0: la première couleur et la dernière sont les mêmes, elles s\'annulent.':'Tout s\'annule. Essayez d\'autres couleurs.'):(F.querySelector('.compte').textContent=fr(compte(u)).replace(/\u202f/g,'\u00a0'),'Oui, cette danse existe.')}
   function touche(c){if(tape.length&&tape[tape.length-1]===c)tape.pop();else if(tape.length<8)tape.push(c);montre()}
-  F.querySelectorAll('.touches button').forEach((b,i)=>b.onclick=()=>{if(i<3)touche(i);else{tape.pop();montre()}arret()});
-  function arret(){if(marche&&B.length){marche=false;etiq()}}
-  const etiq=()=>bouton.textContent=marche?'Pause':t?'Reprendre':'Lancer';
-  function lance(){tape=rond(tape);montre();compose(tape);marche=true;etiq();taille()}
-  danse.onclick=()=>{lance();cv.scrollIntoView({block:'center',behavior:CALME?'auto':'smooth'})};
-  F.querySelectorAll('.idees button').forEach(b=>b.onclick=()=>{tape=[...b.dataset.u].map(c=>c-1);lance()});
-  bouton.onclick=()=>{if(marche){marche=false;etiq()}else{const u=rond(tape);if(u.length&&u.length%2===0){if(String(u)!==String(mots))lance();else{marche=true;etiq()}}}};
-  cc.onclick=e=>{const r=cc.getBoundingClientRect(),p=Math.max(0,Math.min(1,((e.clientX-r.left)-6)/(r.width-12)));x=Math.min(tot-1e-3,p*tot);fin=0;nt=0;suit(true);dessine()};
-  tape=[0,2];montre();compose(tape);etiq();
+  F.querySelectorAll('.touches button').forEach((b,i)=>b.onclick=()=>{if(i<3)touche(i);else{tape.pop();montre()}});
+  const etiq=()=>bouton.textContent=marche?'Pause':'Reprendre';
+  function lance(){tape=rond(tape);montre();if(!tape.length||tape.length%2)return;mode=tape.length===6&&'01201201'.includes(tape.join(''))?'huit':'danse';compose(tape);marche=true;etiq();debut();taille()}
+  const voir=()=>cv.scrollIntoView({block:'center',behavior:CALME?'auto':'smooth'});
+  danse.onclick=()=>{lance();voir()};
+  F.querySelectorAll('.idees button').forEach(b=>b.onclick=()=>{tape=[...b.dataset.u].map(c=>c-1);lance();voir()});
+  bouton.onclick=()=>{marche=!marche;etiq()};
+  cc.onclick=e=>{if(mode==='huit')return;const r=cc.getBoundingClientRect(),a=tot*Math.max(0,Math.min(1,((e.clientX-r.left)-6)/(r.width-12)));cases(gx.map(e=>e.c));k=0;while(k<gx.length-1&&gx[k].x<a)lu.children[k++].classList.remove('vide');detour();dessine()};
+  tape=[0,2];montre();compose(tape);debut();etiq();
   new IntersectionObserver(e=>{vu=e[e.length-1].isIntersecting;if(vu)taille()},{rootMargin:'80px'}).observe(cv);addEventListener('resize',()=>setTimeout(taille,140));
-  if(CALME){x=tot*.98;suit(true)}
-  return{image(dt){if(vu&&marche){avance(dt);dessine()}},va(s){for(let i=0;i<s*60;i++)avance(1/60);taille()},taille,lieu,compose(u){tape=u;montre();compose(u)},get etat(){return{x,mots,tot,E,haut,col,B:B.length,st:[...st],t0,AN,temps,fin}},get bords(){return B.map(b=>(b.s-t0+tot)%tot).filter(x=>x>1e-5&&x<tot-1e-5)},saute(p){x=p*tot;nt=0;suit(true);taille()}}}
+  if(CALME){ang=PI3;et='gel';te=1;inscrit(0,0)}
+  return{image(dt){if(vu&&marche){lecture(dt);dessine()}},va(s){for(let i=0;i<s*60;i++)lecture(1/60);taille()},taille,lieu,get etat(){return{mode,et,k,x,gx,mots,tot,n:E.length}}}}
 films.push(famille());
 
 /* ---------- la carte de tous les départs : on touche un point, l'or part de là, avec un double décalé d'un millième ---------- */
