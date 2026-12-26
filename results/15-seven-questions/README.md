@@ -22,7 +22,8 @@ On 18 December 2026, Hristov, Hristova, Montgomery and Trettel asked seven quest
 | 1 | Are there infinitely many periodic brake orbits without collision, for equal masses? | Probably yes | **Yes** ([IX](../09-dropped-at-rest), [XII](../12-from-rest-to-rest)) |
 | 2 | Is every periodic brake orbit linearly unstable? | No, for some unequal masses | **No** (this result) |
 | 3 | Are there brake orbits that stay bounded and never repeat? | Yes | **Yes**, for equal masses ([IX](../09-dropped-at-rest)) |
-| 4 to 7 | | | not treated yet |
+| 4, 5, 6 | | | not treated yet |
+| 7 | Do the maps "start → k-th alignment" extend continuously to the starts which end in a triple collision? | The pictures suggest yes | **Yes**, for equal masses ([XVI](../16-next-to-a-triple-collision)) |
 
 ## What was known
 
