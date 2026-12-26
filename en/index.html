@@ -219,6 +219,13 @@ code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#fff}
 .route p{margin:0}
 .route .un{white-space:nowrap}
 .route>li>.p-inconnu{left:-4px;top:-3px;width:31px;height:31px;border:0;color:#fff;font:700 31px/1 "Old Standard TT","Times New Roman",serif}
+.route>.majeur{padding-bottom:36px}
+.route>.majeur>.pt{left:-12px;top:14px;width:47px;height:47px;padding-top:3px;color:#120c00;font:700 27px/1 "Old Standard TT","Times New Roman",serif;z-index:1}
+.route .pan{margin-left:4px;padding:15px 18px 19px;background:var(--canard);color:#fff}
+.route .pan .qui{color:#fff}
+.route .pan h3{margin:5px 0 9px;font-size:clamp(26px,7vw,32px);line-height:1.12}
+.route .pan .pas{margin:13px 0 15px}
+.route .pan p a{white-space:nowrap}
 .sept{margin:12px 0 0;padding:0;list-style:none}
 .sept li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 11px;margin:0 0 11px}
 .sept .pt{width:30px;height:30px;padding-top:2px;color:#fff;font:700 19px/1 "Old Standard TT","Times New Roman",serif;font-variant-numeric:lining-nums}
@@ -440,9 +447,11 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   <li><i class="pt p-vide"></i><p class="qui"><b>1970</b>Vladimir Alekseev, after Andrey Kolmogorov</p>
    <h3>What share of the starts makes these endless trips out and back?</h3>
    <p>A zero share, it is believed. <a href="https://arxiv.org/abs/2212.05684">Nobody has proved it</a>, and nothing on this page brings it closer.</p></li>
-  <li><i class="pt p-fait"></i><p class="qui"><b>1996</b>Wu-Yi Hsiang, then Richard Montgomery</p>
+  <li class="majeur"><i class="pt p-fait" aria-hidden="true">X</i><div class="pan"><p class="qui"><b>1996</b>Wu-Yi Hsiang, then Richard Montgomery</p>
    <h3>Do all the families of dances exist?</h3>
-   <p>Yes, with a hint of overall rotation: Moeckel and Montgomery proved it <a href="https://arxiv.org/abs/1412.2263">in 2014</a>. Yes without rotation, for three equal masses: this is <a href="#r10">result X</a>. For very different masses, it remains open.</p></li>
+   <p>It is the great question of this page. Montgomery looked for an answer, without overall rotation, <a href="https://arxiv.org/abs/1507.07982">for seventeen years</a>. In 2014, with Richard Moeckel, he proved that the answer is yes, if one adds <a href="https://arxiv.org/abs/1412.2263">a hint of rotation</a>. Without it, the question remained open.</p>
+   <p class="pas"><strong>Now, <a href="#r10">result X</a> says yes, for three equal masses.</strong> It is the biggest step of this page: compose any family, three bodies can dance it. For very different masses, the question remains open.</p>
+   <a class="portee" href="#effet-10"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i></span><span>Level 5 of 6</span></a></div></li>
   <li><i class="pt p-fait"></i><p class="qui"><b>2012</b>Richard Montgomery</p>
    <h3>And all the sequences of alignments, repeats included?</h3>
    <p>No, whatever the masses: this is <a href="#r2">result II</a>. Sorting the possible sequences from the impossible ones remains to be done.</p></li>
@@ -624,7 +633,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
    <button class="plaque marche" type="button">Pause</button>
   </div>
   <p>Here, each body leaves three times, and each journey is longer than the one before. The numbers tell who is leaving. This motion is certified separately as well.</p>
-  <p class="avant"><strong>What was known before.</strong> The <a href="https://arxiv.org/abs/2207.14351">theorem of 2022</a>, by Guardia, Martín, Paradela and Seara, explicitly leaves out three equal masses. For a very small but non-zero overall rotation, Moeckel <a href="https://www-users.cse.umn.edu/~rmoeckel/research/SymDyn5.pdf">treated in 2007</a> almost all masses. He points out that a useful condition had never been verified directly: it is this condition that the computation verifies here. Without rotation and with equal masses, Tanikawa and Umehara had <a href="https://link.springer.com/article/10.1023/A:1008301405839">announced these motions in 1998</a>, from simulations, without proof.</p>
+  <p class="avant"><strong>What was known before.</strong> Now, <a href="https://arxiv.org/abs/2207.14351">theorem of 2022</a>, by Guardia, Martín, Paradela and Seara, explicitly leaves out three equal masses. For a very small but non-zero overall rotation, Moeckel <a href="https://www-users.cse.umn.edu/~rmoeckel/research/SymDyn5.pdf">treated in 2007</a> almost all masses. He points out that a useful condition had never been verified directly: it is this condition that the computation verifies here. Without rotation and with equal masses, Tanikawa and Umehara had <a href="https://link.springer.com/article/10.1023/A:1008301405839">announced these motions in 1998</a>, from simulations, without proof.</p>
   <details class="volet"><summary>Why, in three steps</summary><div>
   <ol class="raisons">
    <li><h3>A one-way trip</h3>There is a symmetric motion in which a body comes from infinity, crosses the two others, then one of them leaves for infinity in its turn. It slows down endlessly, without ever stopping.</li>

@@ -218,6 +218,13 @@ code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#fff}
 .route p{margin:0}
 .route .un{white-space:nowrap}
 .route>li>.p-inconnu{left:-4px;top:-3px;width:31px;height:31px;border:0;color:#fff;font:700 31px/1 "Old Standard TT","Times New Roman",serif}
+.route>.majeur{padding-bottom:36px}
+.route>.majeur>.pt{left:-12px;top:14px;width:47px;height:47px;padding-top:3px;color:#120c00;font:700 27px/1 "Old Standard TT","Times New Roman",serif;z-index:1}
+.route .pan{margin-left:4px;padding:15px 18px 19px;background:var(--canard);color:#fff}
+.route .pan .qui{color:#fff}
+.route .pan h3{margin:5px 0 9px;font-size:clamp(26px,7vw,32px);line-height:1.12}
+.route .pan .pas{margin:13px 0 15px}
+.route .pan p a{white-space:nowrap}
 .sept{margin:12px 0 0;padding:0;list-style:none}
 .sept li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 11px;margin:0 0 11px}
 .sept .pt{width:30px;height:30px;padding-top:2px;color:#fff;font:700 19px/1 "Old Standard TT","Times New Roman",serif;font-variant-numeric:lining-nums}
@@ -439,9 +446,11 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   <li><i class="pt p-vide"></i><p class="qui"><b>1970</b>Vladimir Alekseev, après Andreï Kolmogorov</p>
    <h3>Ces allers et retours sans fin, quelle part des départs les fait ?</h3>
    <p>Une part nulle, pense-t-on. <a href="https://arxiv.org/abs/2212.05684">Personne ne l'a démontré</a>, et rien sur cette page n'en rapproche.</p></li>
-  <li><i class="pt p-fait"></i><p class="qui"><b>1996</b>Wu-Yi Hsiang, puis Richard Montgomery</p>
+  <li class="majeur"><i class="pt p-fait" aria-hidden="true">X</i><div class="pan"><p class="qui"><b>1996</b>Wu-Yi Hsiang, puis Richard Montgomery</p>
    <h3>Toutes les familles de danses existent-elles ?</h3>
-   <p>Oui, avec un soupçon de rotation d'ensemble : Moeckel et Montgomery le démontrent <a href="https://arxiv.org/abs/1412.2263">en 2014</a>. Oui sans rotation, pour trois masses égales : c'est le <a href="#r10">résultat&nbsp;X</a>. Pour des masses très différentes, elle reste ouverte.</p></li>
+   <p>C'est la grande question de cette page. Montgomery y a cherché une réponse, sans rotation d'ensemble, <a href="https://arxiv.org/abs/1507.07982">pendant dix-sept ans</a>. En 2014, avec Richard Moeckel, il démontre que oui, à condition d'ajouter <a href="https://arxiv.org/abs/1412.2263">un soupçon de rotation</a>. Sans elle, la question restait ouverte.</p>
+   <p class="pas"><strong>Le <a href="#r10">résultat&nbsp;X</a> répond oui, pour trois masses égales.</strong> C'est le plus grand pas de cette page : composez n'importe quelle famille, trois astres peuvent la danser. Pour des masses très différentes, la question reste ouverte.</p>
+   <a class="portee" href="#effet-10"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i></span><span>Niveau 5 sur 6</span></a></div></li>
   <li><i class="pt p-fait"></i><p class="qui"><b>2012</b>Richard Montgomery</p>
    <h3>Et toutes les suites d'alignements, doublons compris ?</h3>
    <p>Non, quelles que soient les masses : c'est le <a href="#r2">résultat&nbsp;II</a>. Le tri entre les suites possibles et les impossibles reste à faire.</p></li>
